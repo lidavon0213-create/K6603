@@ -1,0 +1,1 @@
+"..\..\..\Library\Source\lib_sys.c" OMF2 OPTIMIZE (8,SPEED) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\lib_sys.lst) TABS (2) OBJECT(.\lib_sys.obj)

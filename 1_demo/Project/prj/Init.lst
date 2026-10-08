@@ -1,0 +1,178 @@
+C51 COMPILER V9.52.0.0   INIT                                                              09/30/2026 16:38:05 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE INIT
+OBJECT MODULE PLACED IN .\Init.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\Init.c OMF2 OPTIMIZE(8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..
+                    -\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\Init.lst) TABS(2) OBJECT(.\Init.obj)
+
+line level    source
+
+   1          #include "Init.h"
+   2          #include "sleep_game.h"
+   3          void system_init()
+   4          {
+   5   1        delay_1ms(1); 
+   6   1        SYSCK_DIV8; 
+   7   1        //SYSCK_DIV2;                 // 16M/2 = 8M
+   8   1       // SYSCK_DIV1;
+   9   1        WKUP_T_8US;
+  10   1        WDT_LRC_2560MS;
+  11   1        //WDT_LRC_500MS;
+  12   1      }
+  13          
+  14          void clr_port(void)
+  15          {
+  16   1      
+  17   1         P13_IN_DIS;P13_OUT_EN;P13_CLR;
+  18   1         P07_IN_DIS;P07_OUT_EN;P07_CLR;
+  19   1         P05_IN_DIS;P05_OUT_EN;P05_CLR;
+  20   1         
+  21   1         P16_IN_DIS;P16_OUT_EN;P16_CLR;
+  22   1         P17_IN_DIS;P17_OUT_EN;P17_CLR;
+  23   1         P20_IN_DIS;P20_OUT_EN;P20_CLR;
+  24   1         P10_IN_DIS;P10_OUT_EN;P10_CLR;
+  25   1         P06_IN_DIS;P06_OUT_EN;P06_CLR;
+  26   1         P02_IN_DIS;P02_OUT_EN;P02_CLR;
+  27   1      
+  28   1         P03_CLR;
+  29   1         
+  30   1      }
+  31          
+  32          void Uart_Pin_Init()
+  33          {
+  34   1        P21_SET;
+  35   1          P21_OUT_DIS;        
+  36   1          P21_IN_EN;
+  37   1        P21_PD_DIS;
+  38   1        P21_PU_EN;
+  39   1        CLR_WDT;CLR_WDT;
+  40   1      }
+  41          
+  42          void PORT_Init()
+  43          {
+  44   1      //Check_Light_pin 
+  45   1      
+  46   1        P00_OUT_DIS;
+  47   1        P00_IN_DIS;
+  48   1        P00_PD_DIS;
+  49   1        P00_PU_DIS;
+  50   1      
+  51   1      //摇杆
+  52   1        P05_OUT_DIS;
+  53   1        P05_IN_DIS;
+  54   1        P05_PD_DIS;
+C51 COMPILER V9.52.0.0   INIT                                                              09/30/2026 16:38:05 PAGE 2   
+
+  55   1        P05_PU_DIS;
+  56   1        
+  57   1        P06_OUT_DIS;
+  58   1        P06_IN_DIS;
+  59   1        P06_PD_DIS;
+  60   1        P06_PU_DIS;
+  61   1      
+  62   1        P11_OUT_DIS;
+  63   1        P11_IN_DIS;
+  64   1        P11_PD_DIS;
+  65   1        P11_PU_DIS;
+  66   1        
+  67   1        P13_OUT_DIS;
+  68   1        P13_IN_DIS;
+  69   1        P13_PD_DIS;
+  70   1        P13_PU_DIS;
+  71   1        
+  72   1        P10_OUT_EN;
+  73   1        P10_IN_DIS;
+  74   1        P10_SET;
+  75   1      
+  76   1      }
+  77          
+  78          void UART_Init()     
+  79          {
+  80   1        P21_SET;
+  81   1          P21_OUT_EN;         //TX
+  82   1          P21_FUN_TX0;      //uart FUN
+  83   1      
+  84   1        UART0_RX8;           //八位数据接收
+  85   1        UART0_TX8_1S;        //发送为发送一个stop位
+  86   1        //UART0_BRR_WR(138);    //115200
+  87   1        //UART0_BRR_WR(69);   //115200
+  88   1        UART0_BRR_WR(17);
+  89   1        //UART0_BRR_WR(35);   //115200
+  90   1        //UART0_RX0_INT_EN;    //接收中断使能
+  91   1        //INT5_EN;             //UART所属中断使能
+  92   1        GIE_EN;              //总中断开启，接收到数据后进中断，数据加1后发送出来
+  93   1      
+  94   1      }
+  95          
+  96          void ADC_Init()               
+  97          {
+  98   1          ADC_EN;
+  99   1        VREF_EN;        //ADC参考使用配置
+ 100   1        ADC_RVDD_AVG2;    
+ 101   1        ADC_C2 &= 0xf8;
+ 102   1        ADC_C2 |= 0x02;   //采用时间
+ 103   1        delay_1ms(1);
+ 104   1      }
+ 105          
+ 106          void tim3_init()  //对码灯
+ 107          {
+ 108   1        TMR3_GE_H_DIS;
+ 109   1        TMR3_GE_L_DIS;
+ 110   1      
+ 111   1        TMR3_CYH = 0X7F;     //周期设置为0X7FFF
+ 112   1        TMR3_CYL = 0XFF;
+ 113   1        TMR3_DIV8_EN;        //八分频关闭
+ 114   1        TMR3_PST_4;          //后分频为1
+ 115   1        TMR3_EN;             //tmr使能
+ 116   1        TMR3_INT_EN;         //中断使能
+C51 COMPILER V9.52.0.0   INIT                                                              09/30/2026 16:38:05 PAGE 3   
+
+ 117   1        INT2_EN;             //所属中断使能
+ 118   1        GIE_EN;              //总中断使能
+ 119   1      }
+ 120          
+ 121          void tim2_init(void)  //工作状态下，休眠唤醒
+ 122          {
+ 123   1        
+ 124   1        TMR2_CY = 0x14;      //周期设置为0X7F
+ 125   1        TMR2_DIV8_DIS;       //八分频关闭
+ 126   1        TMR2_LRC10MS;
+ 127   1        TMR2_PST_1;      //后分频为16
+ 128   1        
+ 129   1        TMR2_DIS;             //tmr使能
+ 130   1        TMR2_INT_EN;         //中断使能
+ 131   1        INT3_EN;           //所属中断使能
+ 132   1        GIE_EN;              //总中断使能
+ 133   1      }
+ 134          
+ 135          void tim1_init(void)  //休眠计数
+ 136          {
+ 137   1        TMR1_CY = 0X7F;      //周期设置为0X7F
+ 138   1        TMR1_DIV8_EN;    //八分频关闭
+ 139   1        TMR1_PST_16;     //后分频为1
+ 140   1        TMR1_EN;       //tmr使能
+ 141   1        TMR1_INT_EN;     //中断使能
+ 142   1        INT1_EN;         //所属中断使能
+ 143   1        GIE_EN;        //总中断使能
+ 144   1      
+ 145   1      }
+ 146          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    399    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

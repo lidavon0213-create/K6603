@@ -1,0 +1,397 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        02/11/2020  13:51:47  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\SOFTWARE\KEIL_51\C51\BIN\BL51.EXE .\STARTUP_F06.obj, .\user_com.obj, .\main.obj, .\int.obj TO io_test RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\STARTUP_F06.obj (?C_STARTUP)
+  .\user_com.obj (USER_COM)
+  .\main.obj (MAIN)
+  .\int.obj (INT)
+
+
+LINK MAP OF MODULE:  io_test (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         ?DT?MAIN
+            DATA    000AH     0001H     UNIT         ?DT?_KEY_AND_DIS?USER_COM
+            IDATA   000BH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     0008H     UNIT         ?PR?INT1INTERRUPT?INT
+            CODE    000EH     0001H     UNIT         ?PR?INT0INTERRUPT?INT
+                    000FH     0004H                  *** GAP ***
+            CODE    0013H     0003H     ABSOLUTE     
+            CODE    0016H     0027H     UNIT         ?PR?_DELAY_1MS?USER_COM
+                    003DH     0006H                  *** GAP ***
+            CODE    0043H     0003H     ABSOLUTE     
+            CODE    0046H     00E3H     UNIT         ?PR?MAIN?MAIN
+            CODE    0129H     004AH     UNIT         ?PR?_KEY_AND_DIS?USER_COM
+            CODE    0173H     0039H     UNIT         ?PR?KEY_BIT?USER_COM
+            CODE    01ACH     0020H     UNIT         ?PR?_STEP_DIS?USER_COM
+            CODE    01CCH     0012H     UNIT         ?C_C51STARTUP
+            CODE    01DEH     0008H     UNIT         ?PR?INT3INTERRUPT?INT
+
+
+
+OVERLAY MAP OF MODULE:   io_test (?C_STARTUP)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN
+  +--> ?PR?KEY_BIT?USER_COM
+
+?PR?KEY_BIT?USER_COM
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 2
+
+
+  +--> ?PR?_DELAY_1MS?USER_COM
+
+
+
+SYMBOL TABLE OF MODULE:  io_test (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:01CCH         SEGMENT       ?C_C51STARTUP
+  I:000BH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0100H         SYMBOL        IDATALEN
+  C:01D2H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:01CCH         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:01CCH         LINE#         131
+  C:01CFH         LINE#         134
+  C:01D1H         LINE#         135
+  C:01D2H         LINE#         136
+  C:01D3H         LINE#         137
+  C:01D5H         LINE#         186
+  C:01D8H         LINE#         199
+  C:01DBH         LINE#         244
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        USER_COM
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00C0H         PUBLIC        AN_IF
+  D:0090H         PUBLIC        P1
+  C:0129H         PUBLIC        _key_and_dis
+  C:001AH         PUBLIC        _delay_1ms
+  B:0090H.2       PUBLIC        P1_2
+  D:0098H         PUBLIC        IOINT0_IF
+  D:00B8H         PUBLIC        UART_IF
+  D:00C8H         PUBLIC        CAPn_IF
+  D:0080H         PUBLIC        P0_DAT
+  D:0090H         PUBLIC        P1_DAT
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 3
+
+
+  D:00A0H         PUBLIC        P2_DAT
+  D:00B8H         PUBLIC        IIC_IF
+  D:00E8H         PUBLIC        INT_IE
+  D:0088H         PUBLIC        INT_IF
+  C:01ACH         PUBLIC        _step_dis
+  D:00A8H         PUBLIC        TMR_IF
+  D:00C8H         PUBLIC        PWM_IF
+  D:00F8H         PUBLIC        INT_IP
+  C:0173H         PUBLIC        key_bit
+  D:0085H         PUBLIC        WDT_OP
+  D:00D0H         PUBLIC        PSW
+  C:0016H         SYMBOL        L?0041
+  -------         PROC          L?0040
+  -------         ENDPROC       L?0040
+  C:0016H         SYMBOL        L?0041
+  -------         PROC          _DELAY_1MS
+  D:0006H         SYMBOL        q
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:001AH         LINE#         12
+  C:001AH         LINE#         13
+  C:001AH         LINE#         15
+  C:0024H         LINE#         16
+  C:0039H         LINE#         17
+  C:003CH         LINE#         18
+  -------         ENDPROC       _DELAY_1MS
+  -------         PROC          _KEY_AND_DIS
+  D:000AH         SYMBOL        q
+  -------         DO            
+  D:0006H         SYMBOL        i
+  D:0001H         SYMBOL        j
+  -------         ENDDO         
+  C:0129H         LINE#         21
+  C:012BH         LINE#         22
+  C:012BH         LINE#         25
+  C:012DH         LINE#         26
+  C:0134H         LINE#         27
+  C:0137H         LINE#         28
+  C:013DH         LINE#         29
+  C:013FH         LINE#         30
+  C:0143H         LINE#         31
+  C:014BH         LINE#         32
+  C:014EH         LINE#         33
+  C:014FH         LINE#         34
+  C:014FH         LINE#         35
+  C:0152H         LINE#         36
+  C:0156H         LINE#         37
+  C:0156H         LINE#         38
+  C:0158H         LINE#         39
+  C:015EH         LINE#         40
+  C:0160H         LINE#         41
+  C:0167H         LINE#         42
+  C:016AH         LINE#         43
+  C:016BH         LINE#         44
+  C:016BH         LINE#         45
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 4
+
+
+  C:016EH         LINE#         46
+  C:0172H         LINE#         47
+  C:0172H         LINE#         48
+  -------         ENDPROC       _KEY_AND_DIS
+  -------         PROC          _STEP_DIS
+  D:0001H         SYMBOL        q
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:01ACH         LINE#         51
+  C:01AEH         LINE#         53
+  C:01B3H         LINE#         54
+  C:01B6H         LINE#         55
+  C:01BDH         LINE#         56
+  C:01C0H         LINE#         57
+  C:01C7H         LINE#         58
+  C:01CBH         LINE#         59
+  -------         ENDPROC       _STEP_DIS
+  -------         PROC          KEY_BIT
+  -------         DO            
+  D:0007H         SYMBOL        i
+  D:0001H         SYMBOL        j
+  -------         ENDDO         
+  C:0173H         LINE#         62
+  C:0173H         LINE#         63
+  C:0173H         LINE#         66
+  C:0175H         LINE#         67
+  C:017BH         LINE#         68
+  C:017DH         LINE#         69
+  C:0184H         LINE#         70
+  C:0187H         LINE#         71
+  C:0188H         LINE#         72
+  C:0188H         LINE#         73
+  C:018BH         LINE#         74
+  C:018FH         LINE#         75
+  C:018FH         LINE#         76
+  C:0191H         LINE#         77
+  C:0197H         LINE#         78
+  C:0199H         LINE#         79
+  C:01A0H         LINE#         80
+  C:01A3H         LINE#         81
+  C:01A4H         LINE#         82
+  C:01A4H         LINE#         83
+  C:01A7H         LINE#         84
+  C:01ABH         LINE#         85
+  C:01ABH         LINE#         86
+  -------         ENDPROC       KEY_BIT
+  -------         ENDMOD        USER_COM
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00C0H         PUBLIC        AN_IF
+  D:0080H         PUBLIC        P0
+  B:00E8H.3       PUBLIC        INT3_IE
+  D:0098H         PUBLIC        IOINT0_IF
+  C:0046H         PUBLIC        main
+  D:00B8H         PUBLIC        UART_IF
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 5
+
+
+  D:00C8H         PUBLIC        CAPn_IF
+  D:0080H         PUBLIC        P0_DAT
+  D:0093H         PUBLIC        P1_PDE
+  D:0090H         PUBLIC        P1_DAT
+  D:00A0H         PUBLIC        P2_DAT
+  D:00B8H         PUBLIC        IIC_IF
+  D:0008H         PUBLIC        err_flag
+  D:009DH         PUBLIC        TMRn_IE
+  B:00E8H.7       PUBLIC        GIE
+  D:00E8H         PUBLIC        INT_IE
+  D:0088H         PUBLIC        INT_IF
+  D:00A8H         PUBLIC        TMR_IF
+  D:00C8H         PUBLIC        PWM_IF
+  D:0009H         PUBLIC        step_cnt
+  D:00F8H         PUBLIC        INT_IP
+  D:00B4H         PUBLIC        TMR3_CYH
+  D:0085H         PUBLIC        WDT_OP
+  D:00B3H         PUBLIC        TMR3_CYL
+  D:008BH         PUBLIC        P0_OE
+  D:008DH         PUBLIC        P2_OE
+  D:00A5H         PUBLIC        TMR2_C0
+  D:00AEH         PUBLIC        TMR3_C0
+  D:00D0H         PUBLIC        PSW
+  D:00A3H         PUBLIC        TMR3_C1
+  -------         PROC          MAIN
+  C:0046H         LINE#         22
+  C:0046H         LINE#         23
+  C:0046H         LINE#         25
+  C:0049H         LINE#         26
+  C:004BH         LINE#         27
+  C:004BH         LINE#         28
+  C:004BH         LINE#         29
+  C:004EH         LINE#         31
+  C:0051H         LINE#         32
+  C:0054H         LINE#         33
+  C:0056H         LINE#         34
+  C:0059H         LINE#         35
+  C:005CH         LINE#         36
+  C:005FH         LINE#         37
+  C:0062H         LINE#         38
+  C:0065H         LINE#         39
+  C:0068H         LINE#         40
+  C:006BH         LINE#         41
+  C:006DH         LINE#         42
+  C:006FH         LINE#         43
+  C:007AH         LINE#         44
+  C:007DH         LINE#         45
+  C:0080H         LINE#         46
+  C:0083H         LINE#         50
+  C:0086H         LINE#         51
+  C:0089H         LINE#         52
+  C:008CH         LINE#         53
+  C:008FH         LINE#         54
+  C:0092H         LINE#         58
+  C:0095H         LINE#         59
+  C:0098H         LINE#         60
+  C:009EH         LINE#         61
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 6
+
+
+  C:00A1H         LINE#         65
+  C:00A4H         LINE#         66
+  C:00A7H         LINE#         67
+  C:00ADH         LINE#         68
+  C:00B0H         LINE#         72
+  C:00B3H         LINE#         73
+  C:00B6H         LINE#         74
+  C:00BCH         LINE#         75
+  C:00BFH         LINE#         79
+  C:00C2H         LINE#         80
+  C:00C5H         LINE#         81
+  C:00C8H         LINE#         82
+  C:00CBH         LINE#         83
+  C:00CEH         LINE#         84
+  C:00D4H         LINE#         85
+  C:00D7H         LINE#         86
+  C:00DAH         LINE#         90
+  C:00DDH         LINE#         91
+  C:00E3H         LINE#         92
+  C:00E6H         LINE#         93
+  C:00E9H         LINE#         97
+  C:00ECH         LINE#         98
+  C:00F2H         LINE#         99
+  C:00F5H         LINE#         100
+  C:00F8H         LINE#         104
+  C:00FBH         LINE#         105
+  C:00FEH         LINE#         106
+  C:0101H         LINE#         107
+  C:010CH         LINE#         108
+  C:010FH         LINE#         111
+  C:0112H         LINE#         112
+  C:0115H         LINE#         113
+  C:0118H         LINE#         114
+  C:0123H         LINE#         115
+  C:0126H         LINE#         116
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        INT
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00C0H         PUBLIC        AN_IF
+  B:00A8H.1       PUBLIC        TMR1_IF
+  B:00A8H.2       PUBLIC        TMR2_IF
+  D:0098H         PUBLIC        IOINT0_IF
+  D:00B8H         PUBLIC        UART_IF
+  B:00A0H.1       PUBLIC        P21
+  D:00C8H         PUBLIC        CAPn_IF
+  D:0080H         PUBLIC        P0_DAT
+  D:0090H         PUBLIC        P1_DAT
+  D:00A0H         PUBLIC        P2_DAT
+  D:00B8H         PUBLIC        IIC_IF
+  D:00E8H         PUBLIC        INT_IE
+  D:0088H         PUBLIC        INT_IF
+  D:00A8H         PUBLIC        TMR_IF
+  D:00C8H         PUBLIC        PWM_IF
+  D:00F8H         PUBLIC        INT_IP
+  C:000EH         PUBLIC        INT0Interrupt
+BL51 BANKED LINKER/LOCATER V6.22                                                      02/11/2020  13:51:47  PAGE 7
+
+
+  C:0006H         PUBLIC        INT1Interrupt
+  C:01DEH         PUBLIC        INT3Interrupt
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          INT0INTERRUPT
+  C:000EH         LINE#         4
+  C:000EH         LINE#         6
+  -------         ENDPROC       INT0INTERRUPT
+  -------         PROC          INT1INTERRUPT
+  C:0006H         LINE#         8
+  C:0006H         LINE#         10
+  C:0009H         LINE#         11
+  C:000BH         LINE#         12
+  C:000DH         LINE#         13
+  C:000DH         LINE#         14
+  -------         ENDPROC       INT1INTERRUPT
+  -------         PROC          INT3INTERRUPT
+  C:01DEH         LINE#         16
+  C:01DEH         LINE#         18
+  C:01E1H         LINE#         19
+  C:01E3H         LINE#         20
+  C:01E5H         LINE#         21
+  C:01E5H         LINE#         22
+  -------         ENDPROC       INT3INTERRUPT
+  -------         ENDMOD        INT
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_KEY_AND_DIS?USER_COM
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_STEP_DIS?USER_COM
+
+Program Size: data=12.0 xdata=0 code=476
+LINK/LOCATE RUN COMPLETE.  2 WARNING(S),  0 ERROR(S)

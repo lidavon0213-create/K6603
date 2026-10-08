@@ -1,0 +1,1 @@
+"..\src\Init.c" OMF2 OPTIMIZE (8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\Init.lst) TABS (2) OBJECT(.\Init.obj)

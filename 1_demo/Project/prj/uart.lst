@@ -1,0 +1,33 @@
+C51 COMPILER V9.52.0.0   UART                                                              06/21/2025 21:02:12 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE UART
+OBJECT MODULE PLACED IN .\uart.obj
+COMPILER INVOKED BY: D:\C51\BIN\C51.EXE ..\src\uart.c OMF2 OPTIMIZE(8,SPEED) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Lib
+                    -rary\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\uart.lst) TABS(2) OBJECT(.\uart.obj)
+
+line level    source
+
+   1          #include "uart0.h"
+   2          
+   3          void uart_init(void)
+   4          {
+   5   1        P16_SET;
+   6   1        P16_FUN_TX0;         //P16设置为UART发送
+   7   1        P16_OUT_EN;          //该管脚设置成输出
+   8   1      
+   9   1        P17_OUT_DIS;         //UART接收管脚关闭输出，输入为上电默认使能
+  10   1        P17_PU_EN;           //使能该管脚上拉
+  11   1        P17_FUN_RX0;         //P17设置为UART接收
+  12   1      
+  13   1        UART0_RX8;           //八位数据接收
+  14   1        UART0_TX8_1S;        //发送为发送一个stop位
+  15   1        UART0_BRR_WR(832);  //8M/(832+1)=9600 8M为系统时钟
+*** WARNING C206 IN LINE 15 OF ..\src\uart.c: 'UART0_BRR_WR': missing function-prototype
+*** ERROR C267 IN LINE 15 OF ..\src\uart.c: 'UART0_BRR_WR': requires ANSI-style prototype
+  16   1        UART0_RX0_INT_EN;    //接收中断使能
+  17   1        INT5_EN;             //UART所属中断使能
+  18   1        GIE_EN;              //总中断开启，接收到数据后进中断，数据加1后发送出来
+  19   1      }
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)

@@ -1,0 +1,124 @@
+C51 COMPILER V9.52.0.0   1710_2_4G_TX                                                      07/08/2025 15:47:43 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE 1710_2_4G_TX
+OBJECT MODULE PLACED IN .\1710_2.4g_Tx.obj
+COMPILER INVOKED BY: D:\C51\BIN\C51.EXE ..\src\1710_2.4g_Tx.c OMF2 OPTIMIZE(8,SPEED) BROWSE INCDIR(..\..\..\2_CMSIS;..\.
+                    -.\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\1710_2.4g_Tx.lst) TABS(2) OBJECT(.\1710_2.4g_Tx.obj)
+
+line level    source
+
+   1          #include "1710_2.4g_Tx.h"
+   2          #include "spi_init.h"
+   3          
+   4          
+   5          
+   6          
+   7          void Send_Data_100ms_24G(u8* data_buff,u8 len,u8 channe)
+   8          {
+   9   1        
+  10   1        BMR710_write_reg(W_REGISTER + CONFIG,0x76); 
+  11   1          BMR710_write_reg(W_REGISTER + RF_CH,channe);
+  12   1          BMR710_write_reg(FLUSH_TX,0x00);
+  13   1       
+  14   1        BMR710_send_data_24G(data_buff,len);
+  15   1        BMR710_write_reg(CE_FSPI_ON,0x00);    //CE = 1;
+  16   1          delay_1ms(3);
+  17   1        BMR710_write_reg(FLUSH_TX,0x00);
+  18   1          BMR710_write_reg(CE_FSPI_OFF,0x00);
+  19   1        delay_1ms(3);
+  20   1      }
+  21          
+  22          void BMR710_send_data_24G(u8* data_buff,u8 len)
+  23          {
+  24   1        u8 i= 0x00;
+  25   1          send_data_init_24G();
+  26   1          for(i = 0; i < len; i++)
+  27   1          {
+  28   2              BMR710_write_byte(data_buff[i]);
+  29   2          }
+  30   1          CSN_OUT_H();
+  31   1      }
+  32          
+  33          void BLE_Tx_mode_Init_24G(void)
+  34          {
+  35   1        u8 data_buff[10] = {0x00};
+  36   1          BMR710_write_reg(CE_FSPI_OFF,0x00);//CE = 0;
+  37   1      
+  38   1        BMR710_write_reg(RST_FSPI_HOLD,0x5A); //reset work
+  39   1      
+  40   1        BMR710_write_reg(RST_FSPI_HOLD,0xA5); //jion work
+  41   1      
+  42   1        BMR710_write_reg(FLUSH_TX,0x00);    //clear tx fifo
+  43   1      
+  44   1        BMR710_write_reg(W_REGISTER + FEATURE,0x20);  //Ce control to software
+  45   1      
+  46   1          //top level power mode
+  47   1          data_buff[0] = 0x43;
+  48   1          data_buff[1] = 0x31;
+  49   1          data_buff[2] = 0x40;
+  50   1          data_buff[3] = 0xa0;
+  51   1      
+  52   1          data_buff[4] = 0xf3;
+  53   1          data_buff[5] = 0x08;
+  54   1        BMR710_write_buf(data_buff,W_REGISTER + AFE,6);
+C51 COMPILER V9.52.0.0   1710_2_4G_TX                                                      07/08/2025 15:47:43 PAGE 2   
+
+  55   1      
+  56   1        BMR710_write_reg(W_REGISTER + EN_AA, 0x00); //disable AA
+  57   1      
+  58   1        BMR710_write_reg(W_REGISTER + EN_RXADDR,0x00);  //disable Rx channel
+  59   1      
+  60   1        BMR710_write_reg(W_REGISTER + SETUP_AW,0x02); //Tx addr width is 4byte
+  61   1      
+  62   1        BMR710_write_reg(W_REGISTER + SETUP_RETR,0x00);//disalbe automatic repeat
+  63   1      
+  64   1        BMR710_write_reg(W_REGISTER + RF_SETUP,0xc8); //set 1Mbps and 0dbm
+  65   1        //BMR710_write_reg(W_REGISTER + RF_SETUP,0x10);//250kbps 0dbm
+  66   1      
+  67   1        //set Tx address
+  68   1        //data_buff[0] = addr1_24g;
+  69   1        //data_buff[1] = addr2_24g;
+  70   1        //data_buff[2] = addr3_24g;
+  71   1        //data_buff[3] = addr4_24g;
+  72   1        
+  73   1        data_buff[0] = 0x12;
+  74   1        data_buff[1] = 0x34;
+  75   1        data_buff[2] = 0x56;
+  76   1        data_buff[3] = 0x78;
+  77   1        BMR710_write_buf(data_buff,W_REGISTER + TX_ADDR,4);
+  78   1      
+  79   1        //FOFI width set 64 byte 
+  80   1        data_buff[0] = 0x29;
+  81   1        BMR710_write_reg(W_REGISTER +  FEATURE,data_buff[0]); 
+  82   1      }
+  83          
+  84          void send_data_init_24G(void)
+  85          {
+  86   1          BMR710_SPI_GPIO_Init();
+  87   1          CSN_OUT_H();
+  88   1          CSN_OUT_L();
+  89   1          BMR710_write_byte(W_TX_PAYLOAD);
+  90   1      }
+  91          
+  92          
+  93          
+  94          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    306    ----
+   CONSTANT SIZE    =     10    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      20
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

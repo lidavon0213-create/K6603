@@ -1,0 +1,49 @@
+C51 COMPILER V9.52.0.0   DATA                                                              09/30/2026 16:38:05 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE DATA
+OBJECT MODULE PLACED IN .\data.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\data.c OMF2 OPTIMIZE(8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..
+                    -\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\data.lst) TABS(2) OBJECT(.\data.obj)
+
+line level    source
+
+   1          #include "data.h"
+   2          
+   3          
+   4          
+   5          u8 data_adc_num1 = 0;
+   6          u8 data_adc_num2 = 0;
+   7          
+   8          
+   9          extern u8 send_data_len;
+  10          
+  11          
+  12          void send_data(u8* data_buff)
+  13          {
+  14   1        u8 i = 0x00;
+  15   1        //u8 j = 0x00;
+  16   1        for(i = 0; i < send_data_len; i++)
+  17   1        {
+  18   2          UART0_TX_DAT(data_buff[i]);
+  19   2          //j++;j++;
+  20   2        }
+  21   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     42    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

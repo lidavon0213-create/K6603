@@ -1,0 +1,1020 @@
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\main.OBJ
+ASSEMBLER INVOKED BY: F:\keil_51_v5\C51\BIN\A51.EXE .\main.src PR(.\main.ls1) EP DEBUG
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ; .\main.SRC generated from: ..\src\main.c
+                       2     ; COMPILER INVOKED BY:
+                       3     ;        F:\keil_51_v5\C51\BIN\C51.EXE ..\src\main.c OMF2 OPTIMIZE(8,SPEED) BROWSE INCDIR(.
+                             ./../../Library/Include;../../../Library/Source;../../../2_CMSIS;../../../user_com) DEBUG P
+                             RINT(.\main.lst) TABS(2) SRC(.\main.SRC)
+                       4     
+                       5     $nomod51 
+                       6     
+                       7     NAME    MAIN
+                       8     
+  00C0                 9     AN_IF   DATA    0C0H
+  0089                10     HRC_TRML        DATA    089H
+  0080                11     P0      DATA    080H
+  0090                12     P1      DATA    090H
+  00DE                13     IIC0_DATA       DATA    0DEH
+  00A0                14     P2      DATA    0A0H
+  00DD                15     IIC0_ADDR       DATA    0DDH
+  00D6                16     AC      BIT     0D0H.6
+  00E8                17     INT0_IE BIT     0E8H.0
+  00E9                18     INT1_IE BIT     0E8H.1
+  0088                19     INT0_IF BIT     088H.0
+  00EA                20     INT2_IE BIT     0E8H.2
+  0089                21     INT1_IF BIT     088H.1
+  00EB                22     INT3_IE BIT     0E8H.3
+  008A                23     INT2_IF BIT     088H.2
+  00EC                24     INT4_IE BIT     0E8H.4
+  00C1                25     TK_IF   BIT     0C0H.1
+  008B                26     INT3_IF BIT     088H.3
+  00ED                27     INT5_IE BIT     0E8H.5
+  008C                28     INT4_IF BIT     088H.4
+  0080                29     P0_0    BIT     080H.0
+  00EE                30     INT6_IE BIT     0E8H.6
+  008D                31     INT5_IF BIT     088H.5
+  0090                32     P1_0    BIT     090H.0
+  0081                33     P0_1    BIT     080H.1
+  008E                34     INT6_IF BIT     088H.6
+  00A0                35     P2_0    BIT     0A0H.0
+  0091                36     P1_1    BIT     090H.1
+  0082                37     P0_2    BIT     080H.2
+  00A1                38     P2_1    BIT     0A0H.1
+  0092                39     P1_2    BIT     090H.2
+  0083                40     P0_3    BIT     080H.3
+  0084                41     WDT_C   DATA    084H
+  00A8                42     TMR0_IF BIT     0A8H.0
+  0093                43     P1_3    BIT     090H.3
+  0084                44     P0_4    BIT     080H.4
+  00C8                45     PWM0_IF BIT     0C8H.0
+  00A9                46     TMR1_IF BIT     0A8H.1
+  0094                47     P1_4    BIT     090H.4
+  0085                48     P0_5    BIT     080H.5
+  00F8                49     INT0_IP BIT     0F8H.0
+  00C9                50     PWM1_IF BIT     0C8H.1
+  00AA                51     TMR2_IF BIT     0A8H.2
+  0095                52     P1_5    BIT     090H.5
+  0086                53     P0_6    BIT     080H.6
+  00F9                54     INT1_IP BIT     0F8H.1
+  00CA                55     PWM2_IF BIT     0C8H.2
+  00AB                56     TMR3_IF BIT     0A8H.3
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     2
+
+  0096                57     P1_6    BIT     090H.6
+  0087                58     P0_7    BIT     080H.7
+  00FA                59     INT2_IP BIT     0F8H.2
+  00CC                60     STP0_IF BIT     0C8H.4
+  0097                61     P1_7    BIT     090H.7
+  0086                62     UART_TXM        DATA    086H
+  00FB                63     INT3_IP BIT     0F8H.3
+  00CD                64     STP1_IF BIT     0C8H.5
+  00ED                65     TK_CHEH DATA    0EDH
+  00FC                66     INT4_IP BIT     0F8H.4
+  00CE                67     STP2_IF BIT     0C8H.6
+  0086                68     PORT_C0 DATA    086H
+  00FD                69     INT5_IP BIT     0F8H.5
+  00FE                70     INT6_IP BIT     0F8H.6
+  00D7                71     CY      BIT     0D0H.7
+  00E1                72     ADC_C0  DATA    0E1H
+  00EC                73     TK_CHEL DATA    0ECH
+  00E2                74     ADC_C1  DATA    0E2H
+  00DD                75     IIC_BRR DATA    0DDH
+  009F                76     SERC_IE DATA    09FH
+  00ED                77     TK_CHEM DATA    0EDH
+  00E3                78     ADC_C2  DATA    0E3H
+  00BF                79     PWM0_DT DATA    0BFH
+  00B8                80     SERC_IF DATA    0B8H
+  00DC                81     IIC_STA DATA    0DCH
+  00C7                82     PWM1_DT DATA    0C7H
+  00CF                83     PWM2_DT DATA    0CFH
+  00A6                84     TMR0_CY DATA    0A6H
+  00AD                85     TMR1_CY DATA    0ADH
+  00AB                86     TMR2_CY DATA    0ABH
+  0081                87     SP      DATA    081H
+  00A4                88     TMR0    DATA    0A4H
+  00D2                89     OV      BIT     0D0H.2
+  00AA                90     TMR1    DATA    0AAH
+  0098                91     IOINT0_IF       DATA    098H
+  00A7                92     TMR2    DATA    0A7H
+  00E7                93     ACP_C0  DATA    0E7H
+  00E9                94     ACP_C1  DATA    0E9H
+  00DA                95     IIC_C0  DATA    0DAH
+  00EB                96     ACP_C2  DATA    0EBH
+  00DB                97     IIC_C1  DATA    0DBH
+  00CB                98     CAP2_C  DATA    0CBH
+  00D4                99     UART0_BRH       DATA    0D4H
+  009F               100     UART_IE DATA    09FH
+  00B8               101     UART_IF DATA    0B8H
+  00F2               102     TK_CNTH DATA    0F2H
+  00D3               103     UART0_BRL       DATA    0D3H
+  0080               104     P00     BIT     080H.0
+  0090               105     P10     BIT     090H.0
+  0081               106     P01     BIT     080H.1
+  0087               107     PCON    DATA    087H
+  00A0               108     P20     BIT     0A0H.0
+  0091               109     P11     BIT     090H.1
+  0082               110     P02     BIT     080H.2
+  00F1               111     TK_CNTL DATA    0F1H
+  009E               112     CAPn_IE DATA    09EH
+  00A1               113     P21     BIT     0A0H.1
+  0092               114     P12     BIT     090H.2
+  0083               115     P03     BIT     080H.3
+  00C8               116     CAPn_IF DATA    0C8H
+  0093               117     P13     BIT     090H.3
+  0084               118     P04     BIT     080H.4
+  0094               119     P14     BIT     090H.4
+  0085               120     P05     BIT     080H.5
+  00E5               121     ADC_DH  DATA    0E5H
+  0095               122     P15     BIT     090H.5
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     3
+
+  0086               123     P06     BIT     080H.6
+  0096               124     P16     BIT     090H.6
+  0087               125     P07     BIT     080H.7
+  00C0               126     ADC_IF  BIT     0C0H.0
+  0097               127     P17     BIT     090H.7
+  00E4               128     ADC_DL  DATA    0E4H
+  0095               129     P0_ODE  DATA    095H
+  00F3               130     LVD_C0  DATA    0F3H
+  0096               131     P1_ODE  DATA    096H
+  0092               132     P0_PDE  DATA    092H
+  0080               133     P0_DAT  DATA    080H
+  00D6               134     UART0_RXB       DATA    0D6H
+  0097               135     P2_ODE  DATA    097H
+  0093               136     P1_PDE  DATA    093H
+  0090               137     P1_DAT  DATA    090H
+  00D5               138     UART0_RXC       DATA    0D5H
+  0094               139     P2_PDE  DATA    094H
+  00A0               140     P2_DAT  DATA    0A0H
+  00D9               141     UART0_TXB       DATA    0D9H
+  00D7               142     UART0_TXC       DATA    0D7H
+  00A1               143     ANA_IE  DATA    0A1H
+  00C0               144     ANA_IF  DATA    0C0H
+  00F0               145     B       DATA    0F0H
+  009E               146     CAP_IE  DATA    09EH
+  00C1               147     ACP_IF  BIT     0C0H.1
+  009F               148     IIC_IE  DATA    09FH
+  00C8               149     CAP_IF  DATA    0C8H
+  00B8               150     IIC_IF  DATA    0B8H
+  00E0               151     ACC     DATA    0E0H
+  00E8               152     INTn_IE DATA    0E8H
+  00B8               153     RX0_IF  BIT     0B8H.0
+  0088               154     INTn_IF DATA    088H
+  008E               155     P0_PUE  DATA    08EH
+  00B9               156     TX0_IF  BIT     0B8H.1
+  008F               157     P1_PUE  DATA    08FH
+  00DD               158     IIC0_BRR        DATA    0DDH
+  0091               159     P2_PUE  DATA    091H
+  00D0               160     P       BIT     0D0H.0
+  00DC               161     IIC0_STA        DATA    0DCH
+  00BE               162     PWM0_R0H        DATA    0BEH
+  00DE               163     IIC_DATA        DATA    0DEH
+  00C6               164     PWM1_R0H        DATA    0C6H
+  00C2               165     PWM0_R1H        DATA    0C2H
+  009D               166     TMRn_IE DATA    09DH
+  00DD               167     IIC_ADDR        DATA    0DDH
+  00CE               168     PWM2_R0H        DATA    0CEH
+  00CA               169     PWM1_R1H        DATA    0CAH
+  009E               170     PWMn_IE DATA    09EH
+  00A8               171     TMRn_IF DATA    0A8H
+  00D2               172     PWM2_R1H        DATA    0D2H
+  00C8               173     PWMn_IF DATA    0C8H
+  00BD               174     PWM0_R0L        DATA    0BDH
+  00F8               175     INTn_IP DATA    0F8H
+  0098               176     IOINT00_IF      BIT     098H.0
+  00EF               177     GIE     BIT     0E8H.7
+  00D3               178     RS0     BIT     0D0H.3
+  00C5               179     PWM1_R0L        DATA    0C5H
+  00C1               180     PWM0_R1L        DATA    0C1H
+  0099               181     IOINT01_IF      BIT     098H.1
+  00D4               182     RS1     BIT     0D0H.4
+  00C2               183     LVD_IF  BIT     0C0H.2
+  00CD               184     PWM2_R0L        DATA    0CDH
+  00C9               185     PWM1_R1L        DATA    0C9H
+  009A               186     IOINT02_IF      BIT     098H.2
+  00EF               187     VREF_C  DATA    0EFH
+  00D1               188     PWM2_R1L        DATA    0D1H
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     4
+
+  009B               189     IOINT03_IF      BIT     098H.3
+  009C               190     IOINT04_IF      BIT     098H.4
+  00C7               191     KEY_IF  BIT     0C0H.7
+  00DA               192     IIC0_C0 DATA    0DAH
+  009D               193     IOINT05_IF      BIT     098H.5
+  00DB               194     IIC0_C1 DATA    0DBH
+  00E8               195     INT_IE  DATA    0E8H
+  009E               196     IOINT06_IF      BIT     098H.6
+  0088               197     INT_IF  DATA    088H
+  009F               198     IOINT07_IF      BIT     098H.7
+  0083               199     DPH     DATA    083H
+  00FE               200     KEYS_C  DATA    0FEH
+  0082               201     DPL     DATA    082H
+  00FF               202     KEYS_D  DATA    0FFH
+  009D               203     TMR_IE  DATA    09DH
+  009E               204     PWM_IE  DATA    09EH
+  00A8               205     TMR_IF  DATA    0A8H
+  00C8               206     PWM_IF  DATA    0C8H
+  00FB               207     P1_SMITE        DATA    0FBH
+  00F8               208     INT_IP  DATA    0F8H
+  00B4               209     TMR3_CYH        DATA    0B4H
+  00B2               210     TMR3H   DATA    0B2H
+  0085               211     WDT_OP  DATA    085H
+  00B3               212     TMR3_CYL        DATA    0B3H
+  00EA               213     TK_C0   DATA    0EAH
+  00E9               214     TK_C1   DATA    0E9H
+  00CE               215     CAP2_DH DATA    0CEH
+  00B1               216     TMR3L   DATA    0B1H
+  00EB               217     TK_C2   DATA    0EBH
+  008B               218     P0_OE   DATA    08BH
+  00D5               219     F0      BIT     0D0H.5
+  00BC               220     IIC0_IF BIT     0B8H.4
+  00B7               221     RST_FLAG        DATA    0B7H
+  008C               222     P1_OE   DATA    08CH
+  00CA               223     CAP2_IF BIT     0C8H.2
+  008D               224     P2_OE   DATA    08DH
+  00CD               225     CAP2_DL DATA    0CDH
+  00A2               226     TMR0_C0 DATA    0A2H
+  00BB               227     PWM0_C0 DATA    0BBH
+  00A9               228     TMR1_C0 DATA    0A9H
+  00C3               229     PWM1_C0 DATA    0C3H
+  00BC               230     PWM0_C1 DATA    0BCH
+  00A5               231     TMR2_C0 DATA    0A5H
+  00CB               232     PWM2_C0 DATA    0CBH
+  00C4               233     PWM1_C1 DATA    0C4H
+  00AE               234     TMR3_C0 DATA    0AEH
+  008A               235     HRC_TRMH        DATA    08AH
+  00D0               236     PSW     DATA    0D0H
+  00CC               237     PWM2_C1 DATA    0CCH
+  00A3               238     TMR3_C1 DATA    0A3H
+  00A1               239     AN_IE   DATA    0A1H
+                     240     ?PR?main?MAIN        SEGMENT CODE 
+                     241     ?DT?MAIN             SEGMENT DATA 
+                     242             EXTRN   CODE (_key_and_dis)
+                     243             EXTRN   CODE (IAP_UNLOCK)
+                     244             EXTRN   CODE (_IAP_DATA_RD)
+                     245             EXTRN   CODE (IAP_LOCK)
+                     246             EXTRN   CODE (_IAP_PROG)
+                     247             EXTRN   CODE (?C_STARTUP)
+                     248             PUBLIC  step_cnt
+                     249             PUBLIC  tmp_data
+                     250             PUBLIC  data2
+                     251             PUBLIC  data1
+                     252             PUBLIC  err_flag
+                     253             PUBLIC  cnt
+                     254             PUBLIC  main
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     5
+
+                     255     
+----                 256             RSEG  ?DT?MAIN
+0000                 257                 cnt:   DS   2
+0002                 258            err_flag:   DS   1
+0003                 259               data1:   DS   1
+0004                 260               data2:   DS   1
+0005                 261            tmp_data:   DS   2
+0007                 262            step_cnt:   DS   1
+                     263     ; /*********************************************************
+                     264     ; *Copyright (C)
+                     265     ; *ÎÄ¼þÃû:
+                     266     ; *×÷  Õß:
+                     267     ; *°æ  ±¾:      V1.00
+                     268     ; *ÈÕ  ÆÚ:
+                     269     ; *Ãè  Êö:      
+                     270     ; *±¸  ×¢:     
+                     271     ; **********************************************************/
+                     272     ; #include "main.h"
+                     273     ; #include "lib_iap.h"
+                     274     ; unsigned char  step_cnt;
+                     275     ; unsigned char  err_flag;
+                     276     ; unsigned int   cnt;
+                     277     ; unsigned int   tmp_data; 
+                     278     ; unsigned char  data1; 
+                     279     ; unsigned char  data2; 
+                     280     ; /*********************************************************
+                     281     ; º¯ÊÃû:        void main(void) 
+                     282     ; Ãè  Êö:       
+                     283     ; ÊäÈëÖµ: ÎÞ
+                     284     ; Êä³öÖµ: ÎÞ
+                     285     ; ·µ»ØÖµ: ÎÞ 
+                     286     ; **********************************************************/
+                     287     ; 
+                     288     ; void main()
+                     289     
+----                 290             RSEG  ?PR?main?MAIN
+0000                 291     main:
+                     292             USING   0
+                     293                             ; SOURCE LINE # 26
+                     294     ; {
+                     295                             ; SOURCE LINE # 27
+                     296     ; //#pragma ASM
+                     297     ; //   MOV A,#0FFH 
+                     298     ; //#pragma ENDASM
+                     299     ;       
+                     300     ;   step_cnt = 0x00;
+                     301                             ; SOURCE LINE # 32
+0000 E4              302             CLR     A
+0001 F500     F      303             MOV     step_cnt,A
+                     304     ;       err_flag = 0;
+                     305                             ; SOURCE LINE # 33
+0003 F500     F      306             MOV     err_flag,A
+                     307     ;       SYSCK_DIV2;
+                     308                             ; SOURCE LINE # 34
+0005 909020          309             MOV     DPTR,#09020H
+0008 74A5            310             MOV     A,#0A5H
+000A F0              311             MOVX    @DPTR,A
+000B A3              312             INC     DPTR
+000C E0              313             MOVX    A,@DPTR
+000D 9000FF          314             MOV     DPTR,#0FFH
+0010 F0              315             MOVX    @DPTR,A
+0011 E0              316             MOVX    A,@DPTR
+0012 54F0            317             ANL     A,#0F0H
+0014 F0              318             MOVX    @DPTR,A
+0015 E0              319             MOVX    A,@DPTR
+0016 4401            320             ORL     A,#01H
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     6
+
+0018 F0              321             MOVX    @DPTR,A
+0019 E0              322             MOVX    A,@DPTR
+001A 909021          323             MOV     DPTR,#09021H
+001D F0              324             MOVX    @DPTR,A
+001E 909020          325             MOV     DPTR,#09020H
+0021 745A            326             MOV     A,#05AH
+0023 F0              327             MOVX    @DPTR,A
+0024                 328     ?C0001:
+                     329     ;       while(1)
+                     330                             ; SOURCE LINE # 35
+                     331     ;       {
+                     332                             ; SOURCE LINE # 36
+                     333     ;               tmp_data = 0;
+                     334                             ; SOURCE LINE # 37
+0024 E4              335             CLR     A
+0025 F500     F      336             MOV     tmp_data,A
+0027 F500     F      337             MOV     tmp_data+01H,A
+                     338     ;               CLR_WDT;
+                     339                             ; SOURCE LINE # 38
+0029 75855A          340             MOV     WDT_OP,#05AH
+                     341     ; //STEP 1 
+                     342     ;     P0 = 0x10;  //step 1
+                     343                             ; SOURCE LINE # 40
+002C 758010          344             MOV     P0,#010H
+                     345     ;               P0_OE = 0xf0;
+                     346                             ; SOURCE LINE # 41
+002F 758BF0          347             MOV     P0_OE,#0F0H
+                     348     ;               
+                     349     ;               IAP_UNLOCK();    //½âËø
+                     350                             ; SOURCE LINE # 43
+0032 120000   F      351             LCALL   IAP_UNLOCK
+                     352     ;               for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {  
+                     353                             ; SOURCE LINE # 44
+0035 75001F   F      354             MOV     cnt,#01FH
+0038 750000   F      355             MOV     cnt+01H,#00H
+003B                 356     ?C0003:
+                     357     ;                       IAP_PROG(cnt,0x55);                    //0X1F00~0X1FFFÐ´0X55
+                     358                             ; SOURCE LINE # 45
+003B 7D55            359             MOV     R5,#055H
+003D AF00     F      360             MOV     R7,cnt+01H
+003F AE00     F      361             MOV     R6,cnt
+0041 120000   F      362             LCALL   _IAP_PROG
+                     363     ;               }
+                     364                             ; SOURCE LINE # 46
+0044 0500     F      365             INC     cnt+01H
+0046 E500     F      366             MOV     A,cnt+01H
+0048 7002            367             JNZ     ?C0036
+004A 0500     F      368             INC     cnt
+004C                 369     ?C0036:
+004C C3              370             CLR     C
+004D 94FF            371             SUBB    A,#0FFH
+004F E500     F      372             MOV     A,cnt
+0051 941F            373             SUBB    A,#01FH
+0053 40E6            374             JC      ?C0003
+0055                 375     ?C0004:
+                     376     ;               IAP_LOCK();      //Ëø¶¨          
+                     377                             ; SOURCE LINE # 47
+0055 120000   F      378             LCALL   IAP_LOCK
+                     379     ;               
+                     380     ;               for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {
+                     381                             ; SOURCE LINE # 49
+0058 75001F   F      382             MOV     cnt,#01FH
+005B 750000   F      383             MOV     cnt+01H,#00H
+005E                 384     ?C0006:
+                     385     ;                 data1 = IAP_DATA_RD(cnt);
+                     386                             ; SOURCE LINE # 50
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     7
+
+005E AF00     F      387             MOV     R7,cnt+01H
+0060 AE00     F      388             MOV     R6,cnt
+0062 120000   F      389             LCALL   _IAP_DATA_RD
+0065 8F00     F      390             MOV     data1,R7
+                     391     ;                       if(data1 != 0x55) {                    //¶Á³öÈ·ÈÏÊÇ·ñÕÈ·
+                     392                             ; SOURCE LINE # 51
+0067 EF              393             MOV     A,R7
+0068 6455            394             XRL     A,#055H
+006A 6003            395             JZ      ?C0008
+                     396     ;                               err_flag = 1;
+                     397                             ; SOURCE LINE # 52
+006C 750001   F      398             MOV     err_flag,#01H
+                     399     ;                       }
+                     400                             ; SOURCE LINE # 53
+                     401     ;               }               
+                     402                             ; SOURCE LINE # 54
+006F                 403     ?C0008:
+006F 0500     F      404             INC     cnt+01H
+0071 E500     F      405             MOV     A,cnt+01H
+0073 7002            406             JNZ     ?C0037
+0075 0500     F      407             INC     cnt
+0077                 408     ?C0037:
+0077 C3              409             CLR     C
+0078 94FF            410             SUBB    A,#0FFH
+007A E500     F      411             MOV     A,cnt
+007C 941F            412             SUBB    A,#01FH
+007E 40DE            413             JC      ?C0006
+0080                 414     ?C0007:
+                     415     ;               
+                     416     ;               IAP_UNLOCK();    //½âËø   
+                     417                             ; SOURCE LINE # 56
+0080 120000   F      418             LCALL   IAP_UNLOCK
+                     419     ;               for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {
+                     420                             ; SOURCE LINE # 57
+0083 75001F   F      421             MOV     cnt,#01FH
+0086 750000   F      422             MOV     cnt+01H,#00H
+0089                 423     ?C0010:
+                     424     ;       data1 = cnt;
+                     425                             ; SOURCE LINE # 58
+0089 850000   F      426             MOV     data1,cnt+01H
+                     427     ;                       IAP_PROG(cnt,data1);                  //0X1F00~0X1FFFÐ´0x00~0xff   
+                                      
+                     428                             ; SOURCE LINE # 59
+008C AD00     F      429             MOV     R5,data1
+008E AF00     F      430             MOV     R7,cnt+01H
+0090 AE00     F      431             MOV     R6,cnt
+0092 120000   F      432             LCALL   _IAP_PROG
+                     433     ;               }
+                     434                             ; SOURCE LINE # 60
+0095 0500     F      435             INC     cnt+01H
+0097 E500     F      436             MOV     A,cnt+01H
+0099 7002            437             JNZ     ?C0038
+009B 0500     F      438             INC     cnt
+009D                 439     ?C0038:
+009D C3              440             CLR     C
+009E 94FF            441             SUBB    A,#0FFH
+00A0 E500     F      442             MOV     A,cnt
+00A2 941F            443             SUBB    A,#01FH
+00A4 40E3            444             JC      ?C0010
+00A6                 445     ?C0011:
+                     446     ;               IAP_LOCK();     //Ëø¶¨  
+                     447                             ; SOURCE LINE # 61
+00A6 120000   F      448             LCALL   IAP_LOCK
+                     449     ;               
+                     450     ;               for(cnt=0x1f00;cnt<0x1fff;cnt=cnt+1) {
+                     451                             ; SOURCE LINE # 63
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     8
+
+00A9 75001F   F      452             MOV     cnt,#01FH
+00AC 750000   F      453             MOV     cnt+01H,#00H
+00AF                 454     ?C0013:
+                     455     ;                 data1 = IAP_DATA_RD(cnt);
+                     456                             ; SOURCE LINE # 64
+00AF AF00     F      457             MOV     R7,cnt+01H
+00B1 AE00     F      458             MOV     R6,cnt
+00B3 120000   F      459             LCALL   _IAP_DATA_RD
+00B6 8F00     F      460             MOV     data1,R7
+                     461     ;                       data2 = cnt;
+                     462                             ; SOURCE LINE # 65
+00B8 850000   F      463             MOV     data2,cnt+01H
+                     464     ;                       if(data1 != data2) {                 //¶Á³öÅÐ¶Ï
+                     465                             ; SOURCE LINE # 66
+00BB E500     F      466             MOV     A,data1
+00BD 6500     F      467             XRL     A,data2
+00BF 6003            468             JZ      ?C0015
+                     469     ;                               err_flag = 1;
+                     470                             ; SOURCE LINE # 67
+00C1 750001   F      471             MOV     err_flag,#01H
+                     472     ;                       }
+                     473                             ; SOURCE LINE # 68
+                     474     ;               }
+                     475                             ; SOURCE LINE # 69
+00C4                 476     ?C0015:
+00C4 0500     F      477             INC     cnt+01H
+00C6 E500     F      478             MOV     A,cnt+01H
+00C8 7002            479             JNZ     ?C0039
+00CA 0500     F      480             INC     cnt
+00CC                 481     ?C0039:
+00CC C3              482             CLR     C
+00CD 94FF            483             SUBB    A,#0FFH
+00CF E500     F      484             MOV     A,cnt
+00D1 941F            485             SUBB    A,#01FH
+00D3 40DA            486             JC      ?C0013
+00D5                 487     ?C0014:
+                     488     ;               if(err_flag) {          //p12°´¼ü
+                     489                             ; SOURCE LINE # 70
+00D5 E500     F      490             MOV     A,err_flag
+00D7 6004            491             JZ      ?C0017
+                     492     ;       key_and_dis(0x0f);    //´íÎóÏÔÊ¾    
+                     493                             ; SOURCE LINE # 71
+00D9 7F0F            494             MOV     R7,#0FH
+                     495     ;               }
+                     496                             ; SOURCE LINE # 72
+00DB 8002            497             SJMP    ?C0044
+00DD                 498     ?C0017:
+                     499     ;               else {
+                     500                             ; SOURCE LINE # 73
+                     501     ;       key_and_dis(0x01);    //ÕÈ·ÏÔÊ¾
+                     502                             ; SOURCE LINE # 74
+00DD 7F01            503             MOV     R7,#01H
+00DF                 504     ?C0044:
+00DF 120000   F      505             LCALL   _key_and_dis
+                     506     ;               }
+                     507                             ; SOURCE LINE # 75
+00E2                 508     ?C0018:
+                     509     ; 
+                     510     ; //step1 end
+                     511     ; 
+                     512     ; //STEP2  eeprom
+                     513     ;     P0 = 0x20;  //step 1
+                     514                             ; SOURCE LINE # 80
+00E2 758020          515             MOV     P0,#020H
+                     516     ;               P0_OE = 0xf0;
+                     517                             ; SOURCE LINE # 81
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE     9
+
+00E5 758BF0          518             MOV     P0_OE,#0F0H
+                     519     ;               err_flag = 0;
+                     520                             ; SOURCE LINE # 82
+00E8 E4              521             CLR     A
+00E9 F500     F      522             MOV     err_flag,A
+                     523     ;               IAP_UNLOCK();       //½âËø
+                     524                             ; SOURCE LINE # 83
+00EB 120000   F      525             LCALL   IAP_UNLOCK
+                     526     ;               for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) {   //eeprom 128byteÐ´0X55
+                     527                             ; SOURCE LINE # 84
+00EE 750082   F      528             MOV     cnt,#082H
+00F1 750000   F      529             MOV     cnt+01H,#00H
+00F4                 530     ?C0019:
+                     531     ;                       IAP_PROG(cnt,0x55);
+                     532                             ; SOURCE LINE # 85
+00F4 7D55            533             MOV     R5,#055H
+00F6 AF00     F      534             MOV     R7,cnt+01H
+00F8 AE00     F      535             MOV     R6,cnt
+00FA 120000   F      536             LCALL   _IAP_PROG
+                     537     ;               }
+                     538                             ; SOURCE LINE # 86
+00FD 0500     F      539             INC     cnt+01H
+00FF E500     F      540             MOV     A,cnt+01H
+0101 7002            541             JNZ     ?C0040
+0103 0500     F      542             INC     cnt
+0105                 543     ?C0040:
+0105 C3              544             CLR     C
+0106 9480            545             SUBB    A,#080H
+0108 E500     F      546             MOV     A,cnt
+010A 9482            547             SUBB    A,#082H
+010C 40E6            548             JC      ?C0019
+010E                 549     ?C0020:
+                     550     ;               IAP_LOCK();       //Ëø¶¨  
+                     551                             ; SOURCE LINE # 87
+010E 120000   F      552             LCALL   IAP_LOCK
+                     553     ;               
+                     554     ;               for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) {
+                     555                             ; SOURCE LINE # 89
+0111 750082   F      556             MOV     cnt,#082H
+0114 750000   F      557             MOV     cnt+01H,#00H
+0117                 558     ?C0022:
+                     559     ;                 data1 = IAP_DATA_RD(cnt);               //¶Á³öÑéÖ¤
+                     560                             ; SOURCE LINE # 90
+0117 AF00     F      561             MOV     R7,cnt+01H
+0119 AE00     F      562             MOV     R6,cnt
+011B 120000   F      563             LCALL   _IAP_DATA_RD
+011E 8F00     F      564             MOV     data1,R7
+                     565     ;                       if(data1 != 0x55) {
+                     566                             ; SOURCE LINE # 91
+0120 EF              567             MOV     A,R7
+0121 6455            568             XRL     A,#055H
+0123 6003            569             JZ      ?C0024
+                     570     ;                               err_flag = 1;
+                     571                             ; SOURCE LINE # 92
+0125 750001   F      572             MOV     err_flag,#01H
+                     573     ;                       }
+                     574                             ; SOURCE LINE # 93
+                     575     ;               }               
+                     576                             ; SOURCE LINE # 94
+0128                 577     ?C0024:
+0128 0500     F      578             INC     cnt+01H
+012A E500     F      579             MOV     A,cnt+01H
+012C 7002            580             JNZ     ?C0041
+012E 0500     F      581             INC     cnt
+0130                 582     ?C0041:
+0130 C3              583             CLR     C
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    10
+
+0131 9480            584             SUBB    A,#080H
+0133 E500     F      585             MOV     A,cnt
+0135 9482            586             SUBB    A,#082H
+0137 40DE            587             JC      ?C0022
+0139                 588     ?C0023:
+                     589     ;               
+                     590     ;               IAP_UNLOCK();       //½âËø
+                     591                             ; SOURCE LINE # 96
+0139 120000   F      592             LCALL   IAP_UNLOCK
+                     593     ;               for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) { //eeprom 128byteÐ´0X00~0x7f
+                     594                             ; SOURCE LINE # 97
+013C 750082   F      595             MOV     cnt,#082H
+013F 750000   F      596             MOV     cnt+01H,#00H
+0142                 597     ?C0026:
+                     598     ;       data1 = cnt;
+                     599                             ; SOURCE LINE # 98
+0142 850000   F      600             MOV     data1,cnt+01H
+                     601     ;                       IAP_PROG(cnt,data1);     
+                     602                             ; SOURCE LINE # 99
+0145 AD00     F      603             MOV     R5,data1
+0147 AF00     F      604             MOV     R7,cnt+01H
+0149 AE00     F      605             MOV     R6,cnt
+014B 120000   F      606             LCALL   _IAP_PROG
+                     607     ;               }
+                     608                             ; SOURCE LINE # 100
+014E 0500     F      609             INC     cnt+01H
+0150 E500     F      610             MOV     A,cnt+01H
+0152 7002            611             JNZ     ?C0042
+0154 0500     F      612             INC     cnt
+0156                 613     ?C0042:
+0156 C3              614             CLR     C
+0157 9480            615             SUBB    A,#080H
+0159 E500     F      616             MOV     A,cnt
+015B 9482            617             SUBB    A,#082H
+015D 40E3            618             JC      ?C0026
+015F                 619     ?C0027:
+                     620     ;               IAP_LOCK();     //Ëø¶¨  
+                     621                             ; SOURCE LINE # 101
+015F 120000   F      622             LCALL   IAP_LOCK
+                     623     ;               
+                     624     ;               for(cnt=0x8200;cnt<0x8280;cnt=cnt+1) {
+                     625                             ; SOURCE LINE # 103
+0162 750082   F      626             MOV     cnt,#082H
+0165 750000   F      627             MOV     cnt+01H,#00H
+0168                 628     ?C0029:
+                     629     ;                 data1 = IAP_DATA_RD(cnt);        //¶Á³öÑéÖ¤
+                     630                             ; SOURCE LINE # 104
+0168 AF00     F      631             MOV     R7,cnt+01H
+016A AE00     F      632             MOV     R6,cnt
+016C 120000   F      633             LCALL   _IAP_DATA_RD
+016F 8F00     F      634             MOV     data1,R7
+                     635     ;                       data2 = cnt;
+                     636                             ; SOURCE LINE # 105
+0171 850000   F      637             MOV     data2,cnt+01H
+                     638     ;                       if(data1 != data2) {
+                     639                             ; SOURCE LINE # 106
+0174 E500     F      640             MOV     A,data1
+0176 6500     F      641             XRL     A,data2
+0178 6003            642             JZ      ?C0031
+                     643     ;                               err_flag = 1;
+                     644                             ; SOURCE LINE # 107
+017A 750001   F      645             MOV     err_flag,#01H
+                     646     ;                       }
+                     647                             ; SOURCE LINE # 108
+                     648     ;               }               
+                     649                             ; SOURCE LINE # 109
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    11
+
+017D                 650     ?C0031:
+017D 0500     F      651             INC     cnt+01H
+017F E500     F      652             MOV     A,cnt+01H
+0181 7002            653             JNZ     ?C0043
+0183 0500     F      654             INC     cnt
+0185                 655     ?C0043:
+0185 C3              656             CLR     C
+0186 9480            657             SUBB    A,#080H
+0188 E500     F      658             MOV     A,cnt
+018A 9482            659             SUBB    A,#082H
+018C 40DA            660             JC      ?C0029
+018E                 661     ?C0030:
+                     662     ;               if(err_flag) {          //p12°´¼ü
+                     663                             ; SOURCE LINE # 110
+018E E500     F      664             MOV     A,err_flag
+0190 6008            665             JZ      ?C0033
+                     666     ;       key_and_dis(0x0f);    //´íÎóÏÔÊ¾    
+                     667                             ; SOURCE LINE # 111
+0192 7F0F            668             MOV     R7,#0FH
+0194 120000   F      669             LCALL   _key_and_dis
+                     670     ;               }
+                     671                             ; SOURCE LINE # 112
+0197 020000   F      672             LJMP    ?C0001
+019A                 673     ?C0033:
+                     674     ;               else {
+                     675                             ; SOURCE LINE # 113
+                     676     ;       key_and_dis(0x02);    //ÕÈ·ÏÔÊ¾
+                     677                             ; SOURCE LINE # 114
+019A 7F02            678             MOV     R7,#02H
+019C 120000   F      679             LCALL   _key_and_dis
+                     680     ;               }
+                     681                             ; SOURCE LINE # 115
+                     682     ;   }
+                     683                             ; SOURCE LINE # 116
+019F 020000   F      684             LJMP    ?C0001
+                     685     ; END OF main
+                     686     
+                     687             END
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    12
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+?C0001 . . . . . .  C ADDR   0024H   R   SEG=?PR?MAIN?MAIN
+?C0003 . . . . . .  C ADDR   003BH   R   SEG=?PR?MAIN?MAIN
+?C0004 . . . . . .  C ADDR   0055H   R   SEG=?PR?MAIN?MAIN
+?C0006 . . . . . .  C ADDR   005EH   R   SEG=?PR?MAIN?MAIN
+?C0007 . . . . . .  C ADDR   0080H   R   SEG=?PR?MAIN?MAIN
+?C0008 . . . . . .  C ADDR   006FH   R   SEG=?PR?MAIN?MAIN
+?C0010 . . . . . .  C ADDR   0089H   R   SEG=?PR?MAIN?MAIN
+?C0011 . . . . . .  C ADDR   00A6H   R   SEG=?PR?MAIN?MAIN
+?C0013 . . . . . .  C ADDR   00AFH   R   SEG=?PR?MAIN?MAIN
+?C0014 . . . . . .  C ADDR   00D5H   R   SEG=?PR?MAIN?MAIN
+?C0015 . . . . . .  C ADDR   00C4H   R   SEG=?PR?MAIN?MAIN
+?C0017 . . . . . .  C ADDR   00DDH   R   SEG=?PR?MAIN?MAIN
+?C0018 . . . . . .  C ADDR   00E2H   R   SEG=?PR?MAIN?MAIN
+?C0019 . . . . . .  C ADDR   00F4H   R   SEG=?PR?MAIN?MAIN
+?C0020 . . . . . .  C ADDR   010EH   R   SEG=?PR?MAIN?MAIN
+?C0022 . . . . . .  C ADDR   0117H   R   SEG=?PR?MAIN?MAIN
+?C0023 . . . . . .  C ADDR   0139H   R   SEG=?PR?MAIN?MAIN
+?C0024 . . . . . .  C ADDR   0128H   R   SEG=?PR?MAIN?MAIN
+?C0026 . . . . . .  C ADDR   0142H   R   SEG=?PR?MAIN?MAIN
+?C0027 . . . . . .  C ADDR   015FH   R   SEG=?PR?MAIN?MAIN
+?C0029 . . . . . .  C ADDR   0168H   R   SEG=?PR?MAIN?MAIN
+?C0030 . . . . . .  C ADDR   018EH   R   SEG=?PR?MAIN?MAIN
+?C0031 . . . . . .  C ADDR   017DH   R   SEG=?PR?MAIN?MAIN
+?C0033 . . . . . .  C ADDR   019AH   R   SEG=?PR?MAIN?MAIN
+?C0036 . . . . . .  C ADDR   004CH   R   SEG=?PR?MAIN?MAIN
+?C0037 . . . . . .  C ADDR   0077H   R   SEG=?PR?MAIN?MAIN
+?C0038 . . . . . .  C ADDR   009DH   R   SEG=?PR?MAIN?MAIN
+?C0039 . . . . . .  C ADDR   00CCH   R   SEG=?PR?MAIN?MAIN
+?C0040 . . . . . .  C ADDR   0105H   R   SEG=?PR?MAIN?MAIN
+?C0041 . . . . . .  C ADDR   0130H   R   SEG=?PR?MAIN?MAIN
+?C0042 . . . . . .  C ADDR   0156H   R   SEG=?PR?MAIN?MAIN
+?C0043 . . . . . .  C ADDR   0185H   R   SEG=?PR?MAIN?MAIN
+?C0044 . . . . . .  C ADDR   00DFH   R   SEG=?PR?MAIN?MAIN
+?C_STARTUP . . . .  C ADDR   -----       EXT
+?DT?MAIN . . . . .  D SEG    0008H       REL=UNIT
+?PR?MAIN?MAIN. . .  C SEG    01A2H       REL=UNIT
+AC . . . . . . . .  B ADDR   00D0H.6 A   
+ACC. . . . . . . .  D ADDR   00E0H   A   
+ACP_C0 . . . . . .  D ADDR   00E7H   A   
+ACP_C1 . . . . . .  D ADDR   00E9H   A   
+ACP_C2 . . . . . .  D ADDR   00EBH   A   
+ACP_IF . . . . . .  B ADDR   00C0H.1 A   
+ADC_C0 . . . . . .  D ADDR   00E1H   A   
+ADC_C1 . . . . . .  D ADDR   00E2H   A   
+ADC_C2 . . . . . .  D ADDR   00E3H   A   
+ADC_DH . . . . . .  D ADDR   00E5H   A   
+ADC_DL . . . . . .  D ADDR   00E4H   A   
+ADC_IF . . . . . .  B ADDR   00C0H.0 A   
+ANA_IE . . . . . .  D ADDR   00A1H   A   
+ANA_IF . . . . . .  D ADDR   00C0H   A   
+AN_IE. . . . . . .  D ADDR   00A1H   A   
+AN_IF. . . . . . .  D ADDR   00C0H   A   
+B. . . . . . . . .  D ADDR   00F0H   A   
+CAP2_C . . . . . .  D ADDR   00CBH   A   
+CAP2_DH. . . . . .  D ADDR   00CEH   A   
+CAP2_DL. . . . . .  D ADDR   00CDH   A   
+CAP2_IF. . . . . .  B ADDR   00C8H.2 A   
+CAPN_IE. . . . . .  D ADDR   009EH   A   
+CAPN_IF. . . . . .  D ADDR   00C8H   A   
+CAP_IE . . . . . .  D ADDR   009EH   A   
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    13
+
+CAP_IF . . . . . .  D ADDR   00C8H   A   
+CNT. . . . . . . .  D ADDR   0000H   R   SEG=?DT?MAIN
+CY . . . . . . . .  B ADDR   00D0H.7 A   
+DATA1. . . . . . .  D ADDR   0003H   R   SEG=?DT?MAIN
+DATA2. . . . . . .  D ADDR   0004H   R   SEG=?DT?MAIN
+DPH. . . . . . . .  D ADDR   0083H   A   
+DPL. . . . . . . .  D ADDR   0082H   A   
+ERR_FLAG . . . . .  D ADDR   0002H   R   SEG=?DT?MAIN
+F0 . . . . . . . .  B ADDR   00D0H.5 A   
+GIE. . . . . . . .  B ADDR   00E8H.7 A   
+HRC_TRMH . . . . .  D ADDR   008AH   A   
+HRC_TRML . . . . .  D ADDR   0089H   A   
+IAP_LOCK . . . . .  C ADDR   -----       EXT
+IAP_UNLOCK . . . .  C ADDR   -----       EXT
+IIC0_ADDR. . . . .  D ADDR   00DDH   A   
+IIC0_BRR . . . . .  D ADDR   00DDH   A   
+IIC0_C0. . . . . .  D ADDR   00DAH   A   
+IIC0_C1. . . . . .  D ADDR   00DBH   A   
+IIC0_DATA. . . . .  D ADDR   00DEH   A   
+IIC0_IF. . . . . .  B ADDR   00B8H.4 A   
+IIC0_STA . . . . .  D ADDR   00DCH   A   
+IIC_ADDR . . . . .  D ADDR   00DDH   A   
+IIC_BRR. . . . . .  D ADDR   00DDH   A   
+IIC_C0 . . . . . .  D ADDR   00DAH   A   
+IIC_C1 . . . . . .  D ADDR   00DBH   A   
+IIC_DATA . . . . .  D ADDR   00DEH   A   
+IIC_IE . . . . . .  D ADDR   009FH   A   
+IIC_IF . . . . . .  D ADDR   00B8H   A   
+IIC_STA. . . . . .  D ADDR   00DCH   A   
+INT0_IE. . . . . .  B ADDR   00E8H.0 A   
+INT0_IF. . . . . .  B ADDR   0088H.0 A   
+INT0_IP. . . . . .  B ADDR   00F8H.0 A   
+INT1_IE. . . . . .  B ADDR   00E8H.1 A   
+INT1_IF. . . . . .  B ADDR   0088H.1 A   
+INT1_IP. . . . . .  B ADDR   00F8H.1 A   
+INT2_IE. . . . . .  B ADDR   00E8H.2 A   
+INT2_IF. . . . . .  B ADDR   0088H.2 A   
+INT2_IP. . . . . .  B ADDR   00F8H.2 A   
+INT3_IE. . . . . .  B ADDR   00E8H.3 A   
+INT3_IF. . . . . .  B ADDR   0088H.3 A   
+INT3_IP. . . . . .  B ADDR   00F8H.3 A   
+INT4_IE. . . . . .  B ADDR   00E8H.4 A   
+INT4_IF. . . . . .  B ADDR   0088H.4 A   
+INT4_IP. . . . . .  B ADDR   00F8H.4 A   
+INT5_IE. . . . . .  B ADDR   00E8H.5 A   
+INT5_IF. . . . . .  B ADDR   0088H.5 A   
+INT5_IP. . . . . .  B ADDR   00F8H.5 A   
+INT6_IE. . . . . .  B ADDR   00E8H.6 A   
+INT6_IF. . . . . .  B ADDR   0088H.6 A   
+INT6_IP. . . . . .  B ADDR   00F8H.6 A   
+INTN_IE. . . . . .  D ADDR   00E8H   A   
+INTN_IF. . . . . .  D ADDR   0088H   A   
+INTN_IP. . . . . .  D ADDR   00F8H   A   
+INT_IE . . . . . .  D ADDR   00E8H   A   
+INT_IF . . . . . .  D ADDR   0088H   A   
+INT_IP . . . . . .  D ADDR   00F8H   A   
+IOINT00_IF . . . .  B ADDR   0098H.0 A   
+IOINT01_IF . . . .  B ADDR   0098H.1 A   
+IOINT02_IF . . . .  B ADDR   0098H.2 A   
+IOINT03_IF . . . .  B ADDR   0098H.3 A   
+IOINT04_IF . . . .  B ADDR   0098H.4 A   
+IOINT05_IF . . . .  B ADDR   0098H.5 A   
+IOINT06_IF . . . .  B ADDR   0098H.6 A   
+IOINT07_IF . . . .  B ADDR   0098H.7 A   
+IOINT0_IF. . . . .  D ADDR   0098H   A   
+KEYS_C . . . . . .  D ADDR   00FEH   A   
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    14
+
+KEYS_D . . . . . .  D ADDR   00FFH   A   
+KEY_IF . . . . . .  B ADDR   00C0H.7 A   
+LVD_C0 . . . . . .  D ADDR   00F3H   A   
+LVD_IF . . . . . .  B ADDR   00C0H.2 A   
+MAIN . . . . . . .  C ADDR   0000H   R   SEG=?PR?MAIN?MAIN
+OV . . . . . . . .  B ADDR   00D0H.2 A   
+P. . . . . . . . .  B ADDR   00D0H.0 A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P00. . . . . . . .  B ADDR   0080H.0 A   
+P01. . . . . . . .  B ADDR   0080H.1 A   
+P02. . . . . . . .  B ADDR   0080H.2 A   
+P03. . . . . . . .  B ADDR   0080H.3 A   
+P04. . . . . . . .  B ADDR   0080H.4 A   
+P05. . . . . . . .  B ADDR   0080H.5 A   
+P06. . . . . . . .  B ADDR   0080H.6 A   
+P07. . . . . . . .  B ADDR   0080H.7 A   
+P0_0 . . . . . . .  B ADDR   0080H.0 A   
+P0_1 . . . . . . .  B ADDR   0080H.1 A   
+P0_2 . . . . . . .  B ADDR   0080H.2 A   
+P0_3 . . . . . . .  B ADDR   0080H.3 A   
+P0_4 . . . . . . .  B ADDR   0080H.4 A   
+P0_5 . . . . . . .  B ADDR   0080H.5 A   
+P0_6 . . . . . . .  B ADDR   0080H.6 A   
+P0_7 . . . . . . .  B ADDR   0080H.7 A   
+P0_DAT . . . . . .  D ADDR   0080H   A   
+P0_ODE . . . . . .  D ADDR   0095H   A   
+P0_OE. . . . . . .  D ADDR   008BH   A   
+P0_PDE . . . . . .  D ADDR   0092H   A   
+P0_PUE . . . . . .  D ADDR   008EH   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+P10. . . . . . . .  B ADDR   0090H.0 A   
+P11. . . . . . . .  B ADDR   0090H.1 A   
+P12. . . . . . . .  B ADDR   0090H.2 A   
+P13. . . . . . . .  B ADDR   0090H.3 A   
+P14. . . . . . . .  B ADDR   0090H.4 A   
+P15. . . . . . . .  B ADDR   0090H.5 A   
+P16. . . . . . . .  B ADDR   0090H.6 A   
+P17. . . . . . . .  B ADDR   0090H.7 A   
+P1_0 . . . . . . .  B ADDR   0090H.0 A   
+P1_1 . . . . . . .  B ADDR   0090H.1 A   
+P1_2 . . . . . . .  B ADDR   0090H.2 A   
+P1_3 . . . . . . .  B ADDR   0090H.3 A   
+P1_4 . . . . . . .  B ADDR   0090H.4 A   
+P1_5 . . . . . . .  B ADDR   0090H.5 A   
+P1_6 . . . . . . .  B ADDR   0090H.6 A   
+P1_7 . . . . . . .  B ADDR   0090H.7 A   
+P1_DAT . . . . . .  D ADDR   0090H   A   
+P1_ODE . . . . . .  D ADDR   0096H   A   
+P1_OE. . . . . . .  D ADDR   008CH   A   
+P1_PDE . . . . . .  D ADDR   0093H   A   
+P1_PUE . . . . . .  D ADDR   008FH   A   
+P1_SMITE . . . . .  D ADDR   00FBH   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+P20. . . . . . . .  B ADDR   00A0H.0 A   
+P21. . . . . . . .  B ADDR   00A0H.1 A   
+P2_0 . . . . . . .  B ADDR   00A0H.0 A   
+P2_1 . . . . . . .  B ADDR   00A0H.1 A   
+P2_DAT . . . . . .  D ADDR   00A0H   A   
+P2_ODE . . . . . .  D ADDR   0097H   A   
+P2_OE. . . . . . .  D ADDR   008DH   A   
+P2_PDE . . . . . .  D ADDR   0094H   A   
+P2_PUE . . . . . .  D ADDR   0091H   A   
+PCON . . . . . . .  D ADDR   0087H   A   
+PORT_C0. . . . . .  D ADDR   0086H   A   
+PSW. . . . . . . .  D ADDR   00D0H   A   
+PWM0_C0. . . . . .  D ADDR   00BBH   A   
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    15
+
+PWM0_C1. . . . . .  D ADDR   00BCH   A   
+PWM0_DT. . . . . .  D ADDR   00BFH   A   
+PWM0_IF. . . . . .  B ADDR   00C8H.0 A   
+PWM0_R0H . . . . .  D ADDR   00BEH   A   
+PWM0_R0L . . . . .  D ADDR   00BDH   A   
+PWM0_R1H . . . . .  D ADDR   00C2H   A   
+PWM0_R1L . . . . .  D ADDR   00C1H   A   
+PWM1_C0. . . . . .  D ADDR   00C3H   A   
+PWM1_C1. . . . . .  D ADDR   00C4H   A   
+PWM1_DT. . . . . .  D ADDR   00C7H   A   
+PWM1_IF. . . . . .  B ADDR   00C8H.1 A   
+PWM1_R0H . . . . .  D ADDR   00C6H   A   
+PWM1_R0L . . . . .  D ADDR   00C5H   A   
+PWM1_R1H . . . . .  D ADDR   00CAH   A   
+PWM1_R1L . . . . .  D ADDR   00C9H   A   
+PWM2_C0. . . . . .  D ADDR   00CBH   A   
+PWM2_C1. . . . . .  D ADDR   00CCH   A   
+PWM2_DT. . . . . .  D ADDR   00CFH   A   
+PWM2_IF. . . . . .  B ADDR   00C8H.2 A   
+PWM2_R0H . . . . .  D ADDR   00CEH   A   
+PWM2_R0L . . . . .  D ADDR   00CDH   A   
+PWM2_R1H . . . . .  D ADDR   00D2H   A   
+PWM2_R1L . . . . .  D ADDR   00D1H   A   
+PWMN_IE. . . . . .  D ADDR   009EH   A   
+PWMN_IF. . . . . .  D ADDR   00C8H   A   
+PWM_IE . . . . . .  D ADDR   009EH   A   
+PWM_IF . . . . . .  D ADDR   00C8H   A   
+RS0. . . . . . . .  B ADDR   00D0H.3 A   
+RS1. . . . . . . .  B ADDR   00D0H.4 A   
+RST_FLAG . . . . .  D ADDR   00B7H   A   
+RX0_IF . . . . . .  B ADDR   00B8H.0 A   
+SERC_IE. . . . . .  D ADDR   009FH   A   
+SERC_IF. . . . . .  D ADDR   00B8H   A   
+SP . . . . . . . .  D ADDR   0081H   A   
+STEP_CNT . . . . .  D ADDR   0007H   R   SEG=?DT?MAIN
+STP0_IF. . . . . .  B ADDR   00C8H.4 A   
+STP1_IF. . . . . .  B ADDR   00C8H.5 A   
+STP2_IF. . . . . .  B ADDR   00C8H.6 A   
+TK_C0. . . . . . .  D ADDR   00EAH   A   
+TK_C1. . . . . . .  D ADDR   00E9H   A   
+TK_C2. . . . . . .  D ADDR   00EBH   A   
+TK_CHEH. . . . . .  D ADDR   00EDH   A   
+TK_CHEL. . . . . .  D ADDR   00ECH   A   
+TK_CHEM. . . . . .  D ADDR   00EDH   A   
+TK_CNTH. . . . . .  D ADDR   00F2H   A   
+TK_CNTL. . . . . .  D ADDR   00F1H   A   
+TK_IF. . . . . . .  B ADDR   00C0H.1 A   
+TMP_DATA . . . . .  D ADDR   0005H   R   SEG=?DT?MAIN
+TMR0 . . . . . . .  D ADDR   00A4H   A   
+TMR0_C0. . . . . .  D ADDR   00A2H   A   
+TMR0_CY. . . . . .  D ADDR   00A6H   A   
+TMR0_IF. . . . . .  B ADDR   00A8H.0 A   
+TMR1 . . . . . . .  D ADDR   00AAH   A   
+TMR1_C0. . . . . .  D ADDR   00A9H   A   
+TMR1_CY. . . . . .  D ADDR   00ADH   A   
+TMR1_IF. . . . . .  B ADDR   00A8H.1 A   
+TMR2 . . . . . . .  D ADDR   00A7H   A   
+TMR2_C0. . . . . .  D ADDR   00A5H   A   
+TMR2_CY. . . . . .  D ADDR   00ABH   A   
+TMR2_IF. . . . . .  B ADDR   00A8H.2 A   
+TMR3H. . . . . . .  D ADDR   00B2H   A   
+TMR3L. . . . . . .  D ADDR   00B1H   A   
+TMR3_C0. . . . . .  D ADDR   00AEH   A   
+TMR3_C1. . . . . .  D ADDR   00A3H   A   
+TMR3_CYH . . . . .  D ADDR   00B4H   A   
+TMR3_CYL . . . . .  D ADDR   00B3H   A   
+A51 MACRO ASSEMBLER  MAIN                                                                 09/22/2020 14:37:20 PAGE    16
+
+TMR3_IF. . . . . .  B ADDR   00A8H.3 A   
+TMRN_IE. . . . . .  D ADDR   009DH   A   
+TMRN_IF. . . . . .  D ADDR   00A8H   A   
+TMR_IE . . . . . .  D ADDR   009DH   A   
+TMR_IF . . . . . .  D ADDR   00A8H   A   
+TX0_IF . . . . . .  B ADDR   00B8H.1 A   
+UART0_BRH. . . . .  D ADDR   00D4H   A   
+UART0_BRL. . . . .  D ADDR   00D3H   A   
+UART0_RXB. . . . .  D ADDR   00D6H   A   
+UART0_RXC. . . . .  D ADDR   00D5H   A   
+UART0_TXB. . . . .  D ADDR   00D9H   A   
+UART0_TXC. . . . .  D ADDR   00D7H   A   
+UART_IE. . . . . .  D ADDR   009FH   A   
+UART_IF. . . . . .  D ADDR   00B8H   A   
+UART_TXM . . . . .  D ADDR   0086H   A   
+VREF_C . . . . . .  D ADDR   00EFH   A   
+WDT_C. . . . . . .  D ADDR   0084H   A   
+WDT_OP . . . . . .  D ADDR   0085H   A   
+_IAP_DATA_RD . . .  C ADDR   -----       EXT
+_IAP_PROG. . . . .  C ADDR   -----       EXT
+_KEY_AND_DIS . . .  C ADDR   -----       EXT
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

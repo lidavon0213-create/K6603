@@ -1,0 +1,18 @@
+".\STARTUP_F06.obj",
+".\lib_uart0.obj",
+".\user_com.obj",
+".\main.obj",
+".\int.obj",
+".\data.obj",
+".\Init.obj",
+".\key.obj",
+".\time.obj",
+".\YG_adc_num.obj",
+".\lib_adc.obj",
+".\sleep_game.obj",
+".\conmonct_light.obj",
+".\Key_New.obj",
+".\Sleep_New.obj" 
+TO "main" 
+
+REMOVEUNUSED 

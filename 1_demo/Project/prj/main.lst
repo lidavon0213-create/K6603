@@ -1,0 +1,105 @@
+C51 COMPILER V9.52.0.0   MAIN                                                              09/30/2026 16:38:05 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\main.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\main.c OMF2 OPTIMIZE(8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..
+                    -\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\main.lst) TABS(2) OBJECT(.\main.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "key.h"
+   3          #include "Key_New.h"
+   4          #include "lib_adc.h"
+   5          #include "YG_adc_num.h"
+   6          #include "stdio.h"
+   7          #include "sleep_game.h"
+   8          #include "conmonct_light.h"
+   9          #include "Sleep_New.h"
+  10          
+  11          extern unsigned char R_TxData[10];
+  12          //extern u8 wark_up_flag;
+  13          u8 commonct = 0x00;
+  14          extern u16 sleep_number;
+  15          extern u8 touch_key;
+  16          extern u8 commonct_flag_dis;
+  17          
+  18          #define s_cnt 300
+  19          #define s_cnt_timeout 500
+  20          #define light_max_cnt 300
+  21          
+  22          void main()
+  23          { 
+  24   1        u16 work_time = 0;
+  25   1        u16 light_cnt = 0;
+  26   1        u8 delay_cnt = 0;
+  27   1        u8 sleep_work_status = 0;
+  28   1        u8 sleep_work_status_1 = 0;
+  29   1        u8 check_light_status = 1;
+  30   1        system_init();
+  31   1        
+  32   1        PORT_Init();
+  33   1        UART_Init();
+  34   1        Key_New_init();
+  35   1        ADC_Init();
+  36   1        tim2_init();    //计数定时器
+  37   1        choose_first_data();
+  38   1          GIE_EN;       //全局中断
+  39   1        
+  40   1        while(1)
+  41   1        {
+  42   2          CLR_WDT;
+  43   2          if(check_light_status)
+  44   2          {
+  45   3            if(Check_Light_OnOff() == 0)//检测当前对码灯是否关闭
+  46   3            {
+  47   4              light_cnt++;
+  48   4            }
+  49   3            else
+  50   3            {
+  51   4              light_cnt = 0;
+  52   4            }
+  53   3          }
+  54   2          
+C51 COMPILER V9.52.0.0   MAIN                                                              09/30/2026 16:38:05 PAGE 2   
+
+  55   2          
+  56   2          if(light_cnt > light_max_cnt)
+  57   2          {
+  58   3            Sleep_New_init();
+  59   3          }
+  60   2          
+  61   2          Key_New_Control();
+  62   2          touch_key = 0;
+  63   2      
+  64   2        
+  65   2          //printf("ccc");
+  66   2          //key_control_choose();
+  67   2          //P11_SET;
+  68   2          //P11_CLR;
+  69   2          
+  70   2          //delay_1ms(500);
+  71   2        }
+  72   1      }
+  73          
+  74          
+  75          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     91    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      1       8
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

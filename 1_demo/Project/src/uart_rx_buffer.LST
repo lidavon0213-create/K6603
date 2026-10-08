@@ -1,0 +1,106 @@
+C51 COMPILER V9.52.0.0   UART_RX_BUFFER                                                    09/30/2026 17:08:02 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE UART_RX_BUFFER
+OBJECT MODULE PLACED IN .\tmp\uart_rx_target_probe\uart_rx_buffer.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\uart_rx_buffer.c OMF2 OPTIMIZE(8,SPEED) INCDIR(..\..\..\2_CMSIS;.
+                    -.\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG OBJECT(.\tmp\uart_rx_target_probe\uart_rx_buffer.obj)
+
+line level    source
+
+   1          #include "uart_rx_buffer.h"
+   2          
+   3          #define UART_RX_BUFFER_SIZE 256U
+   4          
+   5          #ifdef __C51__
+   6          #define UART_RX_BUFFER_MEMORY xdata
+   7          #else
+              #define UART_RX_BUFFER_MEMORY
+              #endif
+  10          
+  11          /* 环形缓冲区由串口中断写入，由主循环读取。 */
+  12          static volatile unsigned char UART_RX_BUFFER_MEMORY UART_RxBuffer_Data[UART_RX_BUFFER_SIZE];
+  13          static volatile unsigned char UART_RxBuffer_WriteIndex;
+  14          static volatile unsigned char UART_RxBuffer_ReadIndex;
+  15          static volatile unsigned char UART_RxBuffer_Full;
+  16          static volatile unsigned char UART_RxBuffer_Overflow;
+  17          
+  18          void UART_RxBuffer_Reset(void)
+  19          {
+  20   1          UART_RxBuffer_WriteIndex = 0U;
+  21   1          UART_RxBuffer_ReadIndex = 0U;
+  22   1          UART_RxBuffer_Full = 0U;
+  23   1          UART_RxBuffer_Overflow = 0U;
+  24   1      }
+  25          
+  26          void UART_RxBuffer_Push(unsigned char rx_data)
+  27          {
+  28   1          if (UART_RxBuffer_Full != 0U)
+  29   1          {
+  30   2              UART_RxBuffer_Overflow = 1U;
+  31   2              return;
+  32   2          }
+  33   1      
+  34   1          UART_RxBuffer_Data[UART_RxBuffer_WriteIndex] = rx_data;
+  35   1          ++UART_RxBuffer_WriteIndex;
+  36   1      
+  37   1          if (UART_RxBuffer_WriteIndex == UART_RxBuffer_ReadIndex)
+  38   1          {
+  39   2              UART_RxBuffer_Full = 1U;
+  40   2          }
+  41   1      }
+  42          
+  43          unsigned char UART_RxBuffer_Read(unsigned char *rx_data)
+  44          {
+  45   1          if ((UART_RxBuffer_WriteIndex == UART_RxBuffer_ReadIndex) &&
+  46   1              (UART_RxBuffer_Full == 0U))
+  47   1          {
+  48   2              return 0U;
+  49   2          }
+  50   1      
+  51   1          *rx_data = UART_RxBuffer_Data[UART_RxBuffer_ReadIndex];
+  52   1          ++UART_RxBuffer_ReadIndex;
+  53   1          UART_RxBuffer_Full = 0U;
+  54   1          return 1U;
+C51 COMPILER V9.52.0.0   UART_RX_BUFFER                                                    09/30/2026 17:08:02 PAGE 2   
+
+  55   1      }
+  56          
+  57          unsigned int UART_RxBuffer_Count(void)
+  58          {
+  59   1          if (UART_RxBuffer_Full != 0U)
+  60   1          {
+  61   2              return UART_RX_BUFFER_SIZE;
+  62   2          }
+  63   1      
+  64   1          if (UART_RxBuffer_WriteIndex >= UART_RxBuffer_ReadIndex)
+  65   1          {
+  66   2              return (unsigned int)(UART_RxBuffer_WriteIndex - UART_RxBuffer_ReadIndex);
+  67   2          }
+  68   1      
+  69   1          return UART_RX_BUFFER_SIZE - (unsigned int)UART_RxBuffer_ReadIndex +
+  70   1                 (unsigned int)UART_RxBuffer_WriteIndex;
+  71   1      }
+  72          
+  73          unsigned char UART_RxBuffer_Overflowed(void)
+  74          {
+  75   1          return UART_RxBuffer_Overflow;
+  76   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    129    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =    256    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      4    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

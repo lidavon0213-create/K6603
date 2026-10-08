@@ -1,0 +1,687 @@
+; .\main.SRC generated from: ..\src\main.c
+; COMPILER INVOKED BY:
+;        F:\keil_51_v5\C51\BIN\C51.EXE ..\src\main.c OMF2 OPTIMIZE(8,SPEED) BROWSE INCDIR(../../../Library/Include;../../../Library/Source;../../../2_CMSIS;../../../user_com) DEBUG PRINT(.\main.lst) TABS(2) SRC(.\main.SRC)
+
+$NOMOD51
+
+NAME	MAIN
+
+AN_IF	DATA	0C0H
+HRC_TRML	DATA	089H
+P0	DATA	080H
+P1	DATA	090H
+IIC0_DATA	DATA	0DEH
+P2	DATA	0A0H
+IIC0_ADDR	DATA	0DDH
+AC	BIT	0D0H.6
+INT0_IE	BIT	0E8H.0
+INT1_IE	BIT	0E8H.1
+INT0_IF	BIT	088H.0
+INT2_IE	BIT	0E8H.2
+INT1_IF	BIT	088H.1
+INT3_IE	BIT	0E8H.3
+INT2_IF	BIT	088H.2
+INT4_IE	BIT	0E8H.4
+TK_IF	BIT	0C0H.1
+INT3_IF	BIT	088H.3
+INT5_IE	BIT	0E8H.5
+INT4_IF	BIT	088H.4
+P0_0	BIT	080H.0
+INT6_IE	BIT	0E8H.6
+INT5_IF	BIT	088H.5
+P1_0	BIT	090H.0
+P0_1	BIT	080H.1
+INT6_IF	BIT	088H.6
+P2_0	BIT	0A0H.0
+P1_1	BIT	090H.1
+P0_2	BIT	080H.2
+P2_1	BIT	0A0H.1
+P1_2	BIT	090H.2
+P0_3	BIT	080H.3
+WDT_C	DATA	084H
+TMR0_IF	BIT	0A8H.0
+P1_3	BIT	090H.3
+P0_4	BIT	080H.4
+PWM0_IF	BIT	0C8H.0
+TMR1_IF	BIT	0A8H.1
+P1_4	BIT	090H.4
+P0_5	BIT	080H.5
+INT0_IP	BIT	0F8H.0
+PWM1_IF	BIT	0C8H.1
+TMR2_IF	BIT	0A8H.2
+P1_5	BIT	090H.5
+P0_6	BIT	080H.6
+INT1_IP	BIT	0F8H.1
+PWM2_IF	BIT	0C8H.2
+TMR3_IF	BIT	0A8H.3
+P1_6	BIT	090H.6
+P0_7	BIT	080H.7
+INT2_IP	BIT	0F8H.2
+STP0_IF	BIT	0C8H.4
+P1_7	BIT	090H.7
+UART_TXM	DATA	086H
+INT3_IP	BIT	0F8H.3
+STP1_IF	BIT	0C8H.5
+TK_CHEH	DATA	0EDH
+INT4_IP	BIT	0F8H.4
+STP2_IF	BIT	0C8H.6
+PORT_C0	DATA	086H
+INT5_IP	BIT	0F8H.5
+INT6_IP	BIT	0F8H.6
+CY	BIT	0D0H.7
+ADC_C0	DATA	0E1H
+TK_CHEL	DATA	0ECH
+ADC_C1	DATA	0E2H
+IIC_BRR	DATA	0DDH
+SERC_IE	DATA	09FH
+TK_CHEM	DATA	0EDH
+ADC_C2	DATA	0E3H
+PWM0_DT	DATA	0BFH
+SERC_IF	DATA	0B8H
+IIC_STA	DATA	0DCH
+PWM1_DT	DATA	0C7H
+PWM2_DT	DATA	0CFH
+TMR0_CY	DATA	0A6H
+TMR1_CY	DATA	0ADH
+TMR2_CY	DATA	0ABH
+SP	DATA	081H
+TMR0	DATA	0A4H
+OV	BIT	0D0H.2
+TMR1	DATA	0AAH
+IOINT0_IF	DATA	098H
+TMR2	DATA	0A7H
+ACP_C0	DATA	0E7H
+ACP_C1	DATA	0E9H
+IIC_C0	DATA	0DAH
+ACP_C2	DATA	0EBH
+IIC_C1	DATA	0DBH
+CAP2_C	DATA	0CBH
+UART0_BRH	DATA	0D4H
+UART_IE	DATA	09FH
+UART_IF	DATA	0B8H
+TK_CNTH	DATA	0F2H
+UART0_BRL	DATA	0D3H
+P00	BIT	080H.0
+P10	BIT	090H.0
+P01	BIT	080H.1
+PCON	DATA	087H
+P20	BIT	0A0H.0
+P11	BIT	090H.1
+P02	BIT	080H.2
+TK_CNTL	DATA	0F1H
+CAPn_IE	DATA	09EH
+P21	BIT	0A0H.1
+P12	BIT	090H.2
+P03	BIT	080H.3
+CAPn_IF	DATA	0C8H
+P13	BIT	090H.3
+P04	BIT	080H.4
+P14	BIT	090H.4
+P05	BIT	080H.5
+ADC_DH	DATA	0E5H
+P15	BIT	090H.5
+P06	BIT	080H.6
+P16	BIT	090H.6
+P07	BIT	080H.7
+ADC_IF	BIT	0C0H.0
+P17	BIT	090H.7
+ADC_DL	DATA	0E4H
+P0_ODE	DATA	095H
+LVD_C0	DATA	0F3H
+P1_ODE	DATA	096H
+P0_PDE	DATA	092H
+P0_DAT	DATA	080H
+UART0_RXB	DATA	0D6H
+P2_ODE	DATA	097H
+P1_PDE	DATA	093H
+P1_DAT	DATA	090H
+UART0_RXC	DATA	0D5H
+P2_PDE	DATA	094H
+P2_DAT	DATA	0A0H
+UART0_TXB	DATA	0D9H
+UART0_TXC	DATA	0D7H
+ANA_IE	DATA	0A1H
+ANA_IF	DATA	0C0H
+B	DATA	0F0H
+CAP_IE	DATA	09EH
+ACP_IF	BIT	0C0H.1
+IIC_IE	DATA	09FH
+CAP_IF	DATA	0C8H
+IIC_IF	DATA	0B8H
+ACC	DATA	0E0H
+INTn_IE	DATA	0E8H
+RX0_IF	BIT	0B8H.0
+INTn_IF	DATA	088H
+P0_PUE	DATA	08EH
+TX0_IF	BIT	0B8H.1
+P1_PUE	DATA	08FH
+IIC0_BRR	DATA	0DDH
+P2_PUE	DATA	091H
+P	BIT	0D0H.0
+IIC0_STA	DATA	0DCH
+PWM0_R0H	DATA	0BEH
+IIC_DATA	DATA	0DEH
+PWM1_R0H	DATA	0C6H
+PWM0_R1H	DATA	0C2H
+TMRn_IE	DATA	09DH
+IIC_ADDR	DATA	0DDH
+PWM2_R0H	DATA	0CEH
+PWM1_R1H	DATA	0CAH
+PWMn_IE	DATA	09EH
+TMRn_IF	DATA	0A8H
+PWM2_R1H	DATA	0D2H
+PWMn_IF	DATA	0C8H
+PWM0_R0L	DATA	0BDH
+INTn_IP	DATA	0F8H
+IOINT00_IF	BIT	098H.0
+GIE	BIT	0E8H.7
+RS0	BIT	0D0H.3
+PWM1_R0L	DATA	0C5H
+PWM0_R1L	DATA	0C1H
+IOINT01_IF	BIT	098H.1
+RS1	BIT	0D0H.4
+LVD_IF	BIT	0C0H.2
+PWM2_R0L	DATA	0CDH
+PWM1_R1L	DATA	0C9H
+IOINT02_IF	BIT	098H.2
+VREF_C	DATA	0EFH
+PWM2_R1L	DATA	0D1H
+IOINT03_IF	BIT	098H.3
+IOINT04_IF	BIT	098H.4
+KEY_IF	BIT	0C0H.7
+IIC0_C0	DATA	0DAH
+IOINT05_IF	BIT	098H.5
+IIC0_C1	DATA	0DBH
+INT_IE	DATA	0E8H
+IOINT06_IF	BIT	098H.6
+INT_IF	DATA	088H
+IOINT07_IF	BIT	098H.7
+DPH	DATA	083H
+KEYS_C	DATA	0FEH
+DPL	DATA	082H
+KEYS_D	DATA	0FFH
+TMR_IE	DATA	09DH
+PWM_IE	DATA	09EH
+TMR_IF	DATA	0A8H
+PWM_IF	DATA	0C8H
+P1_SMITE	DATA	0FBH
+INT_IP	DATA	0F8H
+TMR3_CYH	DATA	0B4H
+TMR3H	DATA	0B2H
+WDT_OP	DATA	085H
+TMR3_CYL	DATA	0B3H
+TK_C0	DATA	0EAH
+TK_C1	DATA	0E9H
+CAP2_DH	DATA	0CEH
+TMR3L	DATA	0B1H
+TK_C2	DATA	0EBH
+P0_OE	DATA	08BH
+F0	BIT	0D0H.5
+IIC0_IF	BIT	0B8H.4
+RST_FLAG	DATA	0B7H
+P1_OE	DATA	08CH
+CAP2_IF	BIT	0C8H.2
+P2_OE	DATA	08DH
+CAP2_DL	DATA	0CDH
+TMR0_C0	DATA	0A2H
+PWM0_C0	DATA	0BBH
+TMR1_C0	DATA	0A9H
+PWM1_C0	DATA	0C3H
+PWM0_C1	DATA	0BCH
+TMR2_C0	DATA	0A5H
+PWM2_C0	DATA	0CBH
+PWM1_C1	DATA	0C4H
+TMR3_C0	DATA	0AEH
+HRC_TRMH	DATA	08AH
+PSW	DATA	0D0H
+PWM2_C1	DATA	0CCH
+TMR3_C1	DATA	0A3H
+AN_IE	DATA	0A1H
+?PR?main?MAIN        SEGMENT CODE 
+?DT?MAIN             SEGMENT DATA 
+	EXTRN	CODE (_key_and_dis)
+	EXTRN	CODE (IAP_UNLOCK)
+	EXTRN	CODE (_IAP_DATA_RD)
+	EXTRN	CODE (IAP_LOCK)
+	EXTRN	CODE (_IAP_PROG)
+	EXTRN	CODE (?C_STARTUP)
+	PUBLIC	step_cnt
+	PUBLIC	tmp_data
+	PUBLIC	data2
+	PUBLIC	data1
+	PUBLIC	err_flag
+	PUBLIC	cnt
+	PUBLIC	main
+
+	RSEG  ?DT?MAIN
+            cnt:   DS   2
+       err_flag:   DS   1
+          data1:   DS   1
+          data2:   DS   1
+       tmp_data:   DS   2
+       step_cnt:   DS   1
+; /*********************************************************
+; *Copyright (C)
+; *文件名:
+; *作  者:
+; *版  本:	V1.00
+; *日  期:
+; *描  述:	
+; *备  注:     
+; **********************************************************/
+; #include "main.h"
+; #include "lib_iap.h"
+; unsigned char  step_cnt;
+; unsigned char  err_flag;
+; unsigned int   cnt;
+; unsigned int   tmp_data; 
+; unsigned char  data1; 
+; unsigned char  data2; 
+; /*********************************************************
+; 函数名:	void main(void) 
+; 描  述:	
+; 输入值: 无
+; 输出值: 无
+; 返回值: 无 
+; **********************************************************/
+; 
+; void main()
+
+	RSEG  ?PR?main?MAIN
+main:
+	USING	0
+			; SOURCE LINE # 26
+; {
+			; SOURCE LINE # 27
+; //#pragma ASM
+; //   MOV A,#0FFH 
+; //#pragma ENDASM
+; 	
+;   step_cnt = 0x00;
+			; SOURCE LINE # 32
+	CLR  	A
+	MOV  	step_cnt,A
+; 	err_flag = 0;
+			; SOURCE LINE # 33
+	MOV  	err_flag,A
+; 	SYSCK_DIV2;
+			; SOURCE LINE # 34
+	MOV  	DPTR,#09020H
+	MOV  	A,#0A5H
+	MOVX 	@DPTR,A
+	INC  	DPTR
+	MOVX 	A,@DPTR
+	MOV  	DPTR,#0FFH
+	MOVX 	@DPTR,A
+	MOVX 	A,@DPTR
+	ANL  	A,#0F0H
+	MOVX 	@DPTR,A
+	MOVX 	A,@DPTR
+	ORL  	A,#01H
+	MOVX 	@DPTR,A
+	MOVX 	A,@DPTR
+	MOV  	DPTR,#09021H
+	MOVX 	@DPTR,A
+	MOV  	DPTR,#09020H
+	MOV  	A,#05AH
+	MOVX 	@DPTR,A
+?C0001:
+; 	while(1)
+			; SOURCE LINE # 35
+; 	{
+			; SOURCE LINE # 36
+; 		tmp_data = 0;
+			; SOURCE LINE # 37
+	CLR  	A
+	MOV  	tmp_data,A
+	MOV  	tmp_data+01H,A
+; 		CLR_WDT;
+			; SOURCE LINE # 38
+	MOV  	WDT_OP,#05AH
+; //STEP 1 
+;     P0 = 0x10;  //step 1
+			; SOURCE LINE # 40
+	MOV  	P0,#010H
+; 		P0_OE = 0xf0;
+			; SOURCE LINE # 41
+	MOV  	P0_OE,#0F0H
+; 		
+;  		IAP_UNLOCK();    //解锁
+			; SOURCE LINE # 43
+	LCALL	IAP_UNLOCK
+; 		for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {  
+			; SOURCE LINE # 44
+	MOV  	cnt,#01FH
+	MOV  	cnt+01H,#00H
+?C0003:
+; 			IAP_PROG(cnt,0x55);                    //0X1F00~0X1FFF写0X55
+			; SOURCE LINE # 45
+	MOV  	R5,#055H
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_PROG
+; 		}
+			; SOURCE LINE # 46
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0036
+	INC  	cnt
+?C0036:
+	CLR  	C
+	SUBB 	A,#0FFH
+	MOV  	A,cnt
+	SUBB 	A,#01FH
+	JC   	?C0003
+?C0004:
+; 		IAP_LOCK();      //锁定          
+			; SOURCE LINE # 47
+	LCALL	IAP_LOCK
+; 		
+; 		for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {
+			; SOURCE LINE # 49
+	MOV  	cnt,#01FH
+	MOV  	cnt+01H,#00H
+?C0006:
+; 		  data1 = IAP_DATA_RD(cnt);
+			; SOURCE LINE # 50
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_DATA_RD
+	MOV  	data1,R7
+; 			if(data1 != 0x55) {                    //读出确认是否正确
+			; SOURCE LINE # 51
+	MOV  	A,R7
+	XRL  	A,#055H
+	JZ   	?C0008
+; 				err_flag = 1;
+			; SOURCE LINE # 52
+	MOV  	err_flag,#01H
+; 			}
+			; SOURCE LINE # 53
+; 		}		
+			; SOURCE LINE # 54
+?C0008:
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0037
+	INC  	cnt
+?C0037:
+	CLR  	C
+	SUBB 	A,#0FFH
+	MOV  	A,cnt
+	SUBB 	A,#01FH
+	JC   	?C0006
+?C0007:
+; 		
+;  		IAP_UNLOCK();    //解锁   
+			; SOURCE LINE # 56
+	LCALL	IAP_UNLOCK
+; 		for(cnt=0x1f00; cnt<0x1fff; cnt=cnt+1) {
+			; SOURCE LINE # 57
+	MOV  	cnt,#01FH
+	MOV  	cnt+01H,#00H
+?C0010:
+;       data1 = cnt;
+			; SOURCE LINE # 58
+	MOV  	data1,cnt+01H
+; 			IAP_PROG(cnt,data1);                  //0X1F00~0X1FFF写0x00~0xff            
+			; SOURCE LINE # 59
+	MOV  	R5,data1
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_PROG
+; 		}
+			; SOURCE LINE # 60
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0038
+	INC  	cnt
+?C0038:
+	CLR  	C
+	SUBB 	A,#0FFH
+	MOV  	A,cnt
+	SUBB 	A,#01FH
+	JC   	?C0010
+?C0011:
+; 		IAP_LOCK();     //锁定  
+			; SOURCE LINE # 61
+	LCALL	IAP_LOCK
+; 		
+; 		for(cnt=0x1f00;cnt<0x1fff;cnt=cnt+1) {
+			; SOURCE LINE # 63
+	MOV  	cnt,#01FH
+	MOV  	cnt+01H,#00H
+?C0013:
+; 		  data1 = IAP_DATA_RD(cnt);
+			; SOURCE LINE # 64
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_DATA_RD
+	MOV  	data1,R7
+; 			data2 = cnt;
+			; SOURCE LINE # 65
+	MOV  	data2,cnt+01H
+; 			if(data1 != data2) {                 //读出判断
+			; SOURCE LINE # 66
+	MOV  	A,data1
+	XRL  	A,data2
+	JZ   	?C0015
+; 				err_flag = 1;
+			; SOURCE LINE # 67
+	MOV  	err_flag,#01H
+; 			}
+			; SOURCE LINE # 68
+; 		}
+			; SOURCE LINE # 69
+?C0015:
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0039
+	INC  	cnt
+?C0039:
+	CLR  	C
+	SUBB 	A,#0FFH
+	MOV  	A,cnt
+	SUBB 	A,#01FH
+	JC   	?C0013
+?C0014:
+; 		if(err_flag) {          //p12按键
+			; SOURCE LINE # 70
+	MOV  	A,err_flag
+	JZ   	?C0017
+;       key_and_dis(0x0f);    //错误显示    
+			; SOURCE LINE # 71
+	MOV  	R7,#0FH
+; 		}
+			; SOURCE LINE # 72
+	SJMP 	?C0044
+?C0017:
+; 		else {
+			; SOURCE LINE # 73
+;       key_and_dis(0x01);    //正确显示
+			; SOURCE LINE # 74
+	MOV  	R7,#01H
+?C0044:
+	LCALL	_key_and_dis
+; 		}
+			; SOURCE LINE # 75
+?C0018:
+; 
+; //step1 end
+; 
+; //STEP2  eeprom
+;     P0 = 0x20;  //step 1
+			; SOURCE LINE # 80
+	MOV  	P0,#020H
+; 		P0_OE = 0xf0;
+			; SOURCE LINE # 81
+	MOV  	P0_OE,#0F0H
+; 		err_flag = 0;
+			; SOURCE LINE # 82
+	CLR  	A
+	MOV  	err_flag,A
+;  		IAP_UNLOCK();       //解锁
+			; SOURCE LINE # 83
+	LCALL	IAP_UNLOCK
+; 		for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) {   //eeprom 128byte写0X55
+			; SOURCE LINE # 84
+	MOV  	cnt,#082H
+	MOV  	cnt+01H,#00H
+?C0019:
+; 			IAP_PROG(cnt,0x55);
+			; SOURCE LINE # 85
+	MOV  	R5,#055H
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_PROG
+; 		}
+			; SOURCE LINE # 86
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0040
+	INC  	cnt
+?C0040:
+	CLR  	C
+	SUBB 	A,#080H
+	MOV  	A,cnt
+	SUBB 	A,#082H
+	JC   	?C0019
+?C0020:
+; 		IAP_LOCK();       //锁定  
+			; SOURCE LINE # 87
+	LCALL	IAP_LOCK
+; 		
+; 		for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) {
+			; SOURCE LINE # 89
+	MOV  	cnt,#082H
+	MOV  	cnt+01H,#00H
+?C0022:
+; 		  data1 = IAP_DATA_RD(cnt);               //读出验证
+			; SOURCE LINE # 90
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_DATA_RD
+	MOV  	data1,R7
+; 			if(data1 != 0x55) {
+			; SOURCE LINE # 91
+	MOV  	A,R7
+	XRL  	A,#055H
+	JZ   	?C0024
+; 				err_flag = 1;
+			; SOURCE LINE # 92
+	MOV  	err_flag,#01H
+; 			}
+			; SOURCE LINE # 93
+; 		}		
+			; SOURCE LINE # 94
+?C0024:
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0041
+	INC  	cnt
+?C0041:
+	CLR  	C
+	SUBB 	A,#080H
+	MOV  	A,cnt
+	SUBB 	A,#082H
+	JC   	?C0022
+?C0023:
+; 		
+;  		IAP_UNLOCK();       //解锁
+			; SOURCE LINE # 96
+	LCALL	IAP_UNLOCK
+; 		for(cnt=0x8200; cnt<0x8280; cnt=cnt+1) { //eeprom 128byte写0X00~0x7f
+			; SOURCE LINE # 97
+	MOV  	cnt,#082H
+	MOV  	cnt+01H,#00H
+?C0026:
+;       data1 = cnt;
+			; SOURCE LINE # 98
+	MOV  	data1,cnt+01H
+; 			IAP_PROG(cnt,data1);     
+			; SOURCE LINE # 99
+	MOV  	R5,data1
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_PROG
+; 		}
+			; SOURCE LINE # 100
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0042
+	INC  	cnt
+?C0042:
+	CLR  	C
+	SUBB 	A,#080H
+	MOV  	A,cnt
+	SUBB 	A,#082H
+	JC   	?C0026
+?C0027:
+; 		IAP_LOCK();     //锁定  
+			; SOURCE LINE # 101
+	LCALL	IAP_LOCK
+; 		
+; 		for(cnt=0x8200;cnt<0x8280;cnt=cnt+1) {
+			; SOURCE LINE # 103
+	MOV  	cnt,#082H
+	MOV  	cnt+01H,#00H
+?C0029:
+; 		  data1 = IAP_DATA_RD(cnt);        //读出验证
+			; SOURCE LINE # 104
+	MOV  	R7,cnt+01H
+	MOV  	R6,cnt
+	LCALL	_IAP_DATA_RD
+	MOV  	data1,R7
+; 			data2 = cnt;
+			; SOURCE LINE # 105
+	MOV  	data2,cnt+01H
+; 			if(data1 != data2) {
+			; SOURCE LINE # 106
+	MOV  	A,data1
+	XRL  	A,data2
+	JZ   	?C0031
+; 				err_flag = 1;
+			; SOURCE LINE # 107
+	MOV  	err_flag,#01H
+; 			}
+			; SOURCE LINE # 108
+; 		}		
+			; SOURCE LINE # 109
+?C0031:
+	INC  	cnt+01H
+	MOV  	A,cnt+01H
+	JNZ  	?C0043
+	INC  	cnt
+?C0043:
+	CLR  	C
+	SUBB 	A,#080H
+	MOV  	A,cnt
+	SUBB 	A,#082H
+	JC   	?C0029
+?C0030:
+; 		if(err_flag) {          //p12按键
+			; SOURCE LINE # 110
+	MOV  	A,err_flag
+	JZ   	?C0033
+;       key_and_dis(0x0f);    //错误显示    
+			; SOURCE LINE # 111
+	MOV  	R7,#0FH
+	LCALL	_key_and_dis
+; 		}
+			; SOURCE LINE # 112
+	LJMP 	?C0001
+?C0033:
+; 		else {
+			; SOURCE LINE # 113
+;       key_and_dis(0x02);    //正确显示
+			; SOURCE LINE # 114
+	MOV  	R7,#02H
+	LCALL	_key_and_dis
+; 		}
+			; SOURCE LINE # 115
+;   }
+			; SOURCE LINE # 116
+	LJMP 	?C0001
+; END OF main
+
+	END

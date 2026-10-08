@@ -1,0 +1,261 @@
+C51 COMPILER V9.52.0.0   CONMONCT_LIGHT                                                    09/30/2026 17:08:02 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE CONMONCT_LIGHT
+OBJECT MODULE PLACED IN .\tmp\uart_rx_target_probe\conmonct_light.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\conmonct_light.c OMF2 OPTIMIZE(8,SPEED) INCDIR(..\..\..\2_CMSIS;.
+                    -.\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG OBJECT(.\tmp\uart_rx_target_probe\conmonct_light.obj)
+
+line level    source
+
+   1          #include "conmonct_light.h"
+   2          
+   3          
+   4          u8 commonct_flag = 0;   //连接次数
+   5          u8 commonct_flag_dis = 0;       
+   6          u8 commonct_type = 0;   //连接状态
+   7          u8 conmonct_game = 0x00;
+   8          u8 conmonct_wait = 0x00;
+   9          extern u16 sleep_number;
+  10          
+  11          
+  12          extern u8 commonct;
+  13          
+  14          /*
+  15          void conmonct_light_init()
+  16          {
+  17                  if(commonct == 1)
+  18                  {
+  19                          conmonct_light_1();
+  20                  }
+  21                  else if(commonct == 2)
+  22                  {
+  23                          conmonct_light_2();
+  24                  }
+  25                  else if(commonct == 0)
+  26                  {
+  27                          conmonct_light_0();
+  28                  }       
+  29          }
+  30          
+  31          void conmonct_light_0()
+  32          {
+  33                  CLR_WDT;
+  34                  TMR3_EN;
+  35          }
+  36          
+  37          void conmonct_light_1()
+  38          {
+  39                  CLR_WDT;
+  40                  TMR3_DIS;
+  41                  P14_CLR;
+  42                  P15_SET;
+  43          }
+  44          
+  45          void conmonct_light_2()
+  46          {
+  47                  CLR_WDT;
+  48                  TMR3_DIS;
+  49                  P14_SET;
+  50                  P15_CLR;
+  51          }
+  52          */
+  53          
+  54          
+C51 COMPILER V9.52.0.0   CONMONCT_LIGHT                                                    09/30/2026 17:08:02 PAGE 2   
+
+  55          uint16_t AD_judge()
+  56          {
+  57   1              uint16_t data1 = 0x00;
+  58   1              ADC_RVDD_AVG2; //配置参考源        电源电压
+  59   1              ADC_P11_AN16;
+  60   1      
+  61   1              ADC_SOFT_TG;    //开启ADC转换
+  62   1              ADC_WAIT;
+  63   1              ADC_INT_IF_CLR; //清中断标志位
+  64   1      
+  65   1              ADC_SOFT_TG;    //开启ADC转换
+  66   1              ADC_WAIT;
+  67   1              data1 = ADC_DATA_RD();  // 获取第二次转换的值
+  68   1              ADC_INT_IF_CLR; //清中断标志位
+  69   1                              
+  70   1              return data1;
+  71   1      }
+  72                  
+  73          u8 conmonct_light_init()
+  74          {
+  75   1              if(conmonct_wait == 0x00)
+  76   1              {
+  77   2                      P11_PD_DIS;P11_PU_EN;   //上拉
+  78   2                      if(P11 == 0)
+  79   2                      {
+  80   3                              commonct_flag++;
+  81   3                              if(commonct_flag > 10)
+  82   3                              {
+  83   4                                      commonct_flag = 0;
+  84   4                                      conmonct_game = 1;
+  85   4                                      conmonct_wait = 1;
+  86   4                                      //sleep_number = 10;
+  87   4                              }
+  88   3                      }
+  89   2                      //sleep_number = 30;
+  90   2              }
+  91   1              
+  92   1              if(conmonct_wait == 0x00)
+  93   1              {
+  94   2                      P11_PD_EN;P11_PU_DIS;   //上拉
+  95   2                      if(P11 == 1)
+  96   2                      {
+  97   3                              commonct_flag++;
+  98   3                              if(commonct_flag > 10)
+  99   3                              {
+ 100   4                                      commonct_flag = 0;
+ 101   4                                      conmonct_game = 2;
+ 102   4                                      conmonct_wait = 1;
+ 103   4                                      //sleep_number = 10;
+ 104   4                              }
+ 105   3                      }
+ 106   2                      //sleep_number = 30;
+ 107   2              }
+ 108   1      
+ 109   1                              
+ 110   1              if(conmonct_game == 1)  //手柄类型1
+ 111   1              {
+ 112   2                      if(P11 == 0)
+ 113   2                      {
+ 114   3                              CLR_WDT;
+ 115   3                              commonct_flag++;
+ 116   3                              if(commonct_flag > 20 && commonct_type == 0)
+C51 COMPILER V9.52.0.0   CONMONCT_LIGHT                                                    09/30/2026 17:08:02 PAGE 3   
+
+ 117   3                              {
+ 118   4                                      CLR_WDT;
+ 119   4                                      commonct_flag_dis = 0;
+ 120   4                                      commonct_type = 1;      //连接成功
+ 121   4                                      TMR3_DIS;
+ 122   4                                      P14_SET;
+ 123   4                                      P15_CLR;
+ 124   4                              }
+ 125   3                      }
+ 126   2                      else
+ 127   2                      {
+ 128   3                              CLR_WDT;
+ 129   3                              commonct_flag_dis++;
+ 130   3                              if(commonct_flag_dis > 20)
+ 131   3                              {
+ 132   4                                      CLR_WDT;
+ 133   4                                      TMR3_EN;
+ 134   4                                      commonct_flag = 0;
+ 135   4                                      commonct_type = 0;
+ 136   4                                      conmonct_wait = 0;
+ 137   4                                      conmonct_game = 0;
+ 138   4                                      //P11_PD_DIS;
+ 139   4                                      //P11_PU_DIS;
+ 140   4                              }
+ 141   3                              
+ 142   3                      }
+ 143   2              }
+ 144   1      
+ 145   1              else if(conmonct_game == 2)     //手柄2
+ 146   1              {
+ 147   2                      if(P11 == 1)
+ 148   2                      {
+ 149   3                              CLR_WDT;
+ 150   3                              commonct_flag++;
+ 151   3                              if(commonct_flag > 20 && commonct_type == 0)
+ 152   3                              {
+ 153   4                                      CLR_WDT;
+ 154   4                                      commonct_flag_dis = 0;
+ 155   4                                      commonct_type = 1;      //连接成功
+ 156   4                                      TMR3_DIS;
+ 157   4                                      P14_CLR;
+ 158   4                                      P15_SET;
+ 159   4                              }
+ 160   3                      }
+ 161   2                      else
+ 162   2                      {
+ 163   3                              CLR_WDT;
+ 164   3                              commonct_flag_dis++;
+ 165   3                              if(commonct_flag_dis > 20)
+ 166   3                              {
+ 167   4                                      CLR_WDT;
+ 168   4                                      TMR3_EN;
+ 169   4                                      commonct_flag = 0;
+ 170   4                                      commonct_type = 0;
+ 171   4                                      conmonct_wait = 0;
+ 172   4                                      conmonct_game = 0;
+ 173   4                                      //P11_PD_DIS;
+ 174   4                                      // P11_PU_DIS;
+ 175   4                              }
+ 176   3                              
+ 177   3                      }
+ 178   2              }
+C51 COMPILER V9.52.0.0   CONMONCT_LIGHT                                                    09/30/2026 17:08:02 PAGE 4   
+
+ 179   1      
+ 180   1              return commonct_type;
+ 181   1      
+ 182   1      }
+ 183          
+ 184          
+ 185          
+ 186          /*              
+ 187                          if(P11 == 0 && conmonct_wait == 0x00)   //未连接
+ 188                          {
+ 189                                  CLR_WDT;
+ 190                                  commonct_flag++;        //计数，超过50次且未连接
+ 191                                  if(commonct_flag > 50)
+ 192                                  {
+ 193                                          CLR_WDT;                                
+ 194                                          conmonct_wait = 1;      //待连接状态
+ 195                                          commonct_flag = 0x00;
+ 196                                          for(i = 0; i < 10; i++)
+ 197                                          {
+ 198                                                  UART0_TX_DAT(0x80);UART0_TX_DAT(0x80);UART0_TX_DAT(0x80);UART0_TX_DAT(0x80);UART0_TX_DAT(0x80);
+ 199                                          }
+ 200                                          
+ 201                                  }
+ 202                          }
+ 203          
+ 204          
+ 205                          if(conmonct_wait)               //待连接
+ 206                          {
+ 207                                  for(i = 0; i < 50; i++)
+ 208                                  {
+ 209                                          conmonct_game = P1_1;
+ 210                                  }
+ 211                                  if(conmonct_game == 0)
+ 212                                  {
+ 213                                          conmonct_game = 1;      //主手柄     //上拉
+ 214                                          P11_PD_DIS;
+ 215                                          P11_PU_EN;
+ 216                                  }
+ 217                                  else
+ 218                                  {
+ 219                                          conmonct_game = 2;      //副手柄     //下拉
+ 220                                          P11_PU_DIS;
+ 221                                          P11_PD_EN;
+ 222                                  }
+ 223                          }
+ 224          */
+ 225          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    238    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      5    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+C51 COMPILER V9.52.0.0   CONMONCT_LIGHT                                                    09/30/2026 17:08:02 PAGE 5   
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

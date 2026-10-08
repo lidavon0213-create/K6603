@@ -1,0 +1,178 @@
+C51 COMPILER V9.52.0.0   SLEEP_NEW                                                         09/30/2026 17:08:02 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE SLEEP_NEW
+OBJECT MODULE PLACED IN .\tmp\uart_rx_target_probe\Sleep_New.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\Sleep_New.c OMF2 OPTIMIZE(8,SPEED) INCDIR(..\..\..\2_CMSIS;..\..\
+                    -..\Library\Include;..\..\..\user_com;..\src) DEBUG OBJECT(.\tmp\uart_rx_target_probe\Sleep_New.obj)
+
+line level    source
+
+   1          #include "Sleep_New.h"
+   2          #include "lib_adc.h"
+   3          
+   4          #define wait_adc 1
+   5          
+   6          #define adc_high 3000
+   7          #define adc_low 250 
+   8          
+   9          void Sleep_New_init()
+  10          {
+  11   1              char i = 0;
+  12   1              
+  13   1              Sleep_New_Deinit();
+  14   1              wark_up_New_init();
+  15   1              CLR_WDT;
+  16   1              WDT_C = 0x20;
+  17   1      
+  18   1              for(i = 0; i < 100;i++)
+  19   1              {
+  20   2                      UART0_TX_DAT(0xCC);
+  21   2              }
+  22   1              
+  23   1              SLEEP_MD;
+  24   1      
+  25   1              P21_FUN_IO;
+  26   1              P21_IN_DIS;     //与2.4G芯片进行沟通
+  27   1              P21_PU_DIS;
+  28   1              P21_OUT_EN;
+  29   1              P21_SET;
+  30   1              
+  31   1              CLR_WDT;
+  32   1              WDT_LRC_200MS;
+  33   1              delay_1ms(1);
+  34   1              while(1)
+  35   1              {
+  36   2      
+  37   2              }
+  38   1      }
+  39          
+  40          
+  41          /*
+  42                  check link yes or no 
+  43          
+  44                  return: 1；link is ok  0：link is bad
+  45          */
+  46          u8 Check_Light_OnOff(void)
+  47          {
+  48   1              uint16_t data1 = 0x00;
+  49   1              ADC_RVDD_AVG2; //配置参考源        电源电压
+  50   1      
+  51   1              ADC_P00_AN7;
+  52   1      
+  53   1              delay_1ms(wait_adc);
+  54   1              ADC_SOFT_TG;    //开启ADC转换
+C51 COMPILER V9.52.0.0   SLEEP_NEW                                                         09/30/2026 17:08:02 PAGE 2   
+
+  55   1              ADC_WAIT;
+  56   1              ADC_INT_IF_CLR; //清中断标志位
+  57   1      
+  58   1              ADC_SOFT_TG;    //开启ADC转换
+  59   1              ADC_WAIT;
+  60   1              data1 = ADC_DATA_RD();  // 获取第二次转换的值
+  61   1              ADC_INT_IF_CLR; //清中断标志位
+  62   1      
+  63   1              //printf("ADC:%d\n",data1);
+  64   1      
+  65   1              if((data1 < adc_low) || (data1 > adc_high))
+  66   1              {
+  67   2                      return 1;
+  68   2              }
+  69   1      
+  70   1              return 0;
+  71   1                              
+  72   1      }
+  73          
+  74          
+  75          /*
+  76                          只支持Mode唤醒
+  77          */
+  78          void wark_up_New_init()
+  79          {
+  80   1              //输入检测
+  81   1      
+  82   1              P20_IN_EN;
+  83   1              P20_OUT_DIS;
+  84   1              
+  85   1              P20_PU_EN;
+  86   1              P20_PD_DIS;
+  87   1              P20_SET;
+  88   1      
+  89   1                      
+  90   1              P04_IN_EN;
+  91   1              P04_OUT_DIS;
+  92   1              
+  93   1              P04_PU_EN;
+  94   1              P04_PD_DIS;
+  95   1              P04_SET;
+  96   1      
+  97   1      
+  98   1      
+  99   1              P16_IN_EN;
+ 100   1              P16_OUT_DIS;
+ 101   1              
+ 102   1              P16_PU_EN;
+ 103   1              P16_PD_DIS;
+ 104   1              P16_SET;
+ 105   1      
+ 106   1      
+ 107   1      
+ 108   1      //      对应按键中断
+ 109   1      /*
+ 110   1              P20_INT_IF_CLR;
+ 111   1      
+ 112   1              P20_POS_INT_DIS;
+ 113   1              P20_NEG_INT_EN;
+ 114   1      */      
+ 115   1      
+ 116   1              P04_INT_IF_CLR;
+C51 COMPILER V9.52.0.0   SLEEP_NEW                                                         09/30/2026 17:08:02 PAGE 3   
+
+ 117   1              
+ 118   1              P04_POS_INT_DIS;
+ 119   1              P04_NEG_INT_EN;
+ 120   1              
+ 121   1      /*              
+ 122   1              P16_INT_IF_CLR;
+ 123   1              
+ 124   1              P16_POS_INT_DIS;
+ 125   1              P16_NEG_INT_EN; 
+ 126   1      */
+ 127   1      
+ 128   1              INT0_EN;
+ 129   1              
+ 130   1      }
+ 131          
+ 132          void Sleep_New_Deinit()
+ 133          {
+ 134   1              ADC_DIS;VREF_DIS;
+ 135   1              TMR2_DIS;TMR0_DIS;TMR1_DIS;TMR3_DIS;
+ 136   1      
+ 137   1              P0_OE = 0xFF;P1_OE = 0xFF;P2_OE = 0xFF;
+ 138   1              P0_DAT = 0x00;P1_DAT = 0x00;P2_DAT = 0x00;
+ 139   1      
+ 140   1              P0_IE = 0x00;P1_IE = 0x00;P2_IE = 0x00;
+ 141   1              P0_PDE = 0xFF;P1_PDE = 0xFF;P2_PDE = 0xFF;
+ 142   1              P0_PUE = 0X00;P1_PUE = 0X00;P2_PUE = 0x00;
+ 143   1      
+ 144   1              P00_OUT_DIS;P00_IN_DIS;P00_PD_DIS;P00_PU_DIS;
+ 145   1              P10_OUT_DIS;P10_IN_DIS;P10_PD_DIS;P10_PU_DIS;
+ 146   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    339    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

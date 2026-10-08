@@ -1,0 +1,1 @@
+"..\src\YG_adc_num.c" OMF2 OPTIMIZE (8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\YG_adc_num.lst) TABS (2) OBJECT(.\YG_adc_num.obj)

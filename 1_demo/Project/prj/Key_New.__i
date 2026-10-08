@@ -1,0 +1,1 @@
+"..\src\Key_New.c" OMF2 OPTIMIZE (8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\Key_New.lst) TABS (2) OBJECT(.\Key_New.obj)

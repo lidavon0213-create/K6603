@@ -1,0 +1,13 @@
+C51 COMPILER V9.52.0.0   UART0                                                             06/21/2025 21:19:37 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE UART0
+OBJECT MODULE PLACED IN .\uart0.obj
+COMPILER INVOKED BY: D:\C51\BIN\C51.EXE ..\src\uart0.c OMF2 OPTIMIZE(8,SPEED) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Li
+                    -brary\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\uart0.lst) TABS(2) OBJECT(.\uart0.obj)
+
+line level    source
+
+*** ERROR C318 OF ..\src\uart0.c: can't open file '..\src\uart0.c'
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  1 ERROR(S)

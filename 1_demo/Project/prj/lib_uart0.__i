@@ -1,0 +1,1 @@
+"..\..\..\Library\Source\lib_uart0.c" OMF2 OPTIMIZE (8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\lib_uart0.lst) TABS (2) OBJECT(.\lib_uart0.obj)

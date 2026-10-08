@@ -1,0 +1,356 @@
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE KEY_NEW
+OBJECT MODULE PLACED IN .\tmp\uart_rx_target_probe\Key_New.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\Key_New.c OMF2 OPTIMIZE(8,SPEED) INCDIR(..\..\..\2_CMSIS;..\..\..
+                    -\Library\Include;..\..\..\user_com;..\src) DEBUG OBJECT(.\tmp\uart_rx_target_probe\Key_New.obj)
+
+line level    source
+
+   1          #include "Key_New.h"
+   2          #include "key.h"
+   3          #include "data.h"
+   4          #include "lib_uart0.h"
+   5          #include "stdio.h"
+   6          #include "lib_adc.h"
+   7          #include "YG_adc_num.h"
+   8          
+   9          
+  10          void Key_New_Control()
+  11          {
+  12   1              Key_New_check_PullTouch();
+  13   1              Key_New_check_DownTouch();
+  14   1              Key_New_check_Key_Touch();
+  15   1              key_Joystick_choose();  //摇杆控制
+  16   1              key_choose_data();              
+  17   1              clear_key();
+  18   1      }
+  19          void Key_New_init(void)
+  20          {
+  21   1      /*
+  22   1              By High And Low Touch Pin
+  23   1      */
+  24   1              P15_OUT_DIS;
+  25   1              P15_IN_EN;
+  26   1              
+  27   1              P20_OUT_DIS;
+  28   1              P20_IN_EN;
+  29   1              
+  30   1              P17_OUT_DIS;
+  31   1              P17_IN_EN;
+  32   1              
+  33   1              P14_OUT_DIS;
+  34   1              P14_IN_EN;
+  35   1              
+  36   1              P16_OUT_DIS;
+  37   1              P16_IN_EN;
+  38   1      
+  39   1      /*
+  40   1              Only By GND Touch Pin
+  41   1      */
+  42   1              P12_OUT_DIS;
+  43   1              P12_IN_EN;
+  44   1              P12_PU_EN;
+  45   1              P12_PD_DIS;
+  46   1              
+  47   1              P07_OUT_DIS;
+  48   1              P07_IN_EN;
+  49   1              P07_PU_EN;
+  50   1              P07_PD_DIS;
+  51   1              
+  52   1              P01_OUT_DIS;
+  53   1              P01_IN_EN;
+  54   1              P01_PU_EN;
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 2   
+
+  55   1              P01_PD_DIS;
+  56   1              
+  57   1              P02_OUT_DIS;
+  58   1              P02_IN_EN;
+  59   1              P02_PU_EN;
+  60   1              P02_PD_DIS;
+  61   1      
+  62   1      /*
+  63   1              Pin Set Out
+  64   1      */
+  65   1              P03_OUT_EN;
+  66   1              P03_IN_DIS;
+  67   1              P03_PU_DIS;
+  68   1              P03_PD_DIS;
+  69   1      
+  70   1              P04_OUT_EN;
+  71   1              P04_IN_DIS;
+  72   1              P04_PU_DIS;
+  73   1              P04_PD_DIS;
+  74   1      }
+  75          
+  76          void Key_New_check_PullTouch()
+  77          {
+  78   1              /*
+  79   1                      Set_Out Pin
+  80   1              */
+  81   1              P03_SET;P04_CLR;
+  82   1              CLR_WDT;CLR_WDT;
+  83   1      
+  84   1              /*
+  85   1                      Set_In Pin
+  86   1              */
+  87   1              P15_PD_EN;CLR_WDT;CLR_WDT;
+  88   1              P15_PU_DIS;CLR_WDT;CLR_WDT;
+  89   1              
+  90   1              P20_PD_EN;CLR_WDT;CLR_WDT;
+  91   1              P20_PU_DIS;CLR_WDT;CLR_WDT;
+  92   1      
+  93   1              P17_PD_EN;CLR_WDT;CLR_WDT;
+  94   1              P17_PU_DIS;CLR_WDT;CLR_WDT;
+  95   1      
+  96   1              P14_PD_EN;CLR_WDT;CLR_WDT;
+  97   1              P14_PU_DIS;CLR_WDT;CLR_WDT;
+  98   1      
+  99   1              P16_PD_EN;CLR_WDT;CLR_WDT;
+ 100   1              P16_PU_DIS;CLR_WDT;CLR_WDT;
+ 101   1      
+ 102   1              if(P1_4)
+ 103   1              {
+ 104   2                      delay_1ms(delay_time);
+ 105   2                      if(P1_4)
+ 106   2                      {
+ 107   3                              key[0][1] = 1;
+ 108   3                              P14_CLR;
+ 109   3                      }
+ 110   2              }
+ 111   1      
+ 112   1              if(P1_5)
+ 113   1              {
+ 114   2                      delay_1ms(delay_time);
+ 115   2                      if(P1_5)
+ 116   2                      {
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 3   
+
+ 117   3                              key[1][0] = 1;
+ 118   3                      }
+ 119   2              }
+ 120   1      
+ 121   1              if(P2_0)
+ 122   1              {
+ 123   2                      delay_1ms(delay_time);
+ 124   2                      if(P2_0)
+ 125   2                      {
+ 126   3                              key[0][2] = 1;
+ 127   3                      }
+ 128   2              }
+ 129   1      
+ 130   1              if(P1_7)
+ 131   1              {
+ 132   2                      delay_1ms(delay_time);
+ 133   2                      if(P1_7)
+ 134   2                      {
+ 135   3                              key[1][1] = 1;
+ 136   3                      }
+ 137   2              }
+ 138   1      
+ 139   1              if(P1_6)
+ 140   1              {
+ 141   2                      delay_1ms(delay_time);
+ 142   2                      if(P1_6)
+ 143   2                      {
+ 144   3                              key[0][0] = 1;
+ 145   3                      }
+ 146   2              }
+ 147   1      
+ 148   1              /*
+ 149   1                      Check Mode Touch
+ 150   1              */      
+ 151   1      
+ 152   1              P04_OUT_DIS;
+ 153   1              P04_IN_EN;
+ 154   1              P04_PU_EN;
+ 155   1              P04_PD_DIS;
+ 156   1              CLR_WDT;CLR_WDT;
+ 157   1      
+ 158   1              P14_OUT_EN;
+ 159   1              P14_IN_DIS;
+ 160   1              P14_PD_DIS;
+ 161   1              P14_PU_DIS;
+ 162   1              P14_CLR;
+ 163   1              CLR_WDT;CLR_WDT;
+ 164   1      
+ 165   1              if(P0_4 == 0)
+ 166   1              {
+ 167   2                      delay_1ms(delay_time);
+ 168   2                      if(P0_4 == 0)
+ 169   2                      {
+ 170   3                              key[0][5] = 1;
+ 171   3                      }
+ 172   2              }
+ 173   1      
+ 174   1              /*
+ 175   1                      Remove Pin Frist Flag
+ 176   1              */
+ 177   1              P04_OUT_EN;
+ 178   1              P04_IN_DIS;
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 4   
+
+ 179   1              P04_PU_DIS;
+ 180   1              P04_PD_DIS;
+ 181   1              CLR_WDT;CLR_WDT;
+ 182   1      
+ 183   1              P14_OUT_DIS;
+ 184   1              P14_IN_EN;
+ 185   1              P14_PD_DIS;
+ 186   1              P14_PU_DIS;
+ 187   1              CLR_WDT;CLR_WDT;
+ 188   1      }
+ 189          
+ 190          void Key_New_check_DownTouch()
+ 191          {
+ 192   1              P04_SET;P03_SET;
+ 193   1              CLR_WDT;CLR_WDT;
+ 194   1      
+ 195   1              P15_PD_DIS;CLR_WDT;CLR_WDT;
+ 196   1              P15_PU_EN;CLR_WDT;CLR_WDT;
+ 197   1      
+ 198   1              P20_PD_DIS;CLR_WDT;CLR_WDT;
+ 199   1              P20_PU_EN;CLR_WDT;CLR_WDT;
+ 200   1      
+ 201   1              P17_PD_DIS;CLR_WDT;CLR_WDT;
+ 202   1              P17_PU_EN;CLR_WDT;CLR_WDT;
+ 203   1      
+ 204   1              P14_PD_DIS;CLR_WDT;CLR_WDT;
+ 205   1              P14_PU_EN;CLR_WDT;CLR_WDT;
+ 206   1      
+ 207   1              P16_PD_DIS;CLR_WDT;CLR_WDT;
+ 208   1              P16_PU_EN;CLR_WDT;CLR_WDT;
+ 209   1      
+ 210   1              if(P0_2 == 0)
+ 211   1              {
+ 212   2                      delay_1ms(delay_time);
+ 213   2                      if(P0_2 == 0)
+ 214   2                      {
+ 215   3                              key[0][3] = 1;
+ 216   3                      
+ 217   3                      }
+ 218   2              }
+ 219   1      
+ 220   1              if(P0_1 == 0)
+ 221   1              {
+ 222   2                      delay_1ms(delay_time);
+ 223   2                      if(P0_1 == 0)
+ 224   2                      {
+ 225   3                              key[0][4] = 1;
+ 226   3                      
+ 227   3                      }
+ 228   2              }
+ 229   1      
+ 230   1              if(P0_7 == 0)
+ 231   1              {
+ 232   2                      delay_1ms(delay_time);
+ 233   2                      if(P0_7 == 0)
+ 234   2                      {
+ 235   3                              key[2][0] = 1;
+ 236   3      
+ 237   3                      }
+ 238   2              }
+ 239   1      
+ 240   1              if(P1_2 == 0)
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 5   
+
+ 241   1              {
+ 242   2                      delay_1ms(delay_time);
+ 243   2                      if(P1_2 == 0)
+ 244   2                      {
+ 245   3                              key[2][1] = 1;
+ 246   3      
+ 247   3                      }
+ 248   2              }
+ 249   1      
+ 250   1              if(P1_5 == 0)
+ 251   1              {
+ 252   2                      delay_1ms(delay_time);
+ 253   2                      if(P1_5 == 0)
+ 254   2                      {
+ 255   3                              key[2][2] = 1;
+ 256   3      
+ 257   3                      }
+ 258   2              }
+ 259   1      
+ 260   1              if(P2_0 == 0)
+ 261   1              {
+ 262   2                      delay_1ms(delay_time);
+ 263   2                      if(P2_0 == 0)
+ 264   2                      {
+ 265   3                              key[2][3] = 1;
+ 266   3      
+ 267   3                      }
+ 268   2              }
+ 269   1      
+ 270   1              if(P1_7 == 0)
+ 271   1              {
+ 272   2                      delay_1ms(delay_time);
+ 273   2                      if(P1_7 == 0)
+ 274   2                      {
+ 275   3                              key[2][4] = 1;
+ 276   3      
+ 277   3                      }
+ 278   2              }
+ 279   1      
+ 280   1              if(P1_4 == 0)
+ 281   1              {
+ 282   2                      delay_1ms(delay_time);
+ 283   2                      if(P1_4 == 0)
+ 284   2                      {
+ 285   3                              key[2][5] = 1;
+ 286   3      
+ 287   3                      }
+ 288   2              }
+ 289   1      
+ 290   1              if(P1_6 == 0)
+ 291   1              {
+ 292   2                      delay_1ms(delay_time);
+ 293   2                      if(P1_6 == 0)
+ 294   2                      {
+ 295   3                              key[1][5] = 1;
+ 296   3      
+ 297   3                      }
+ 298   2              }
+ 299   1              
+ 300   1              
+ 301   1      }
+ 302          
+C51 COMPILER V9.52.0.0   KEY_NEW                                                           09/30/2026 17:08:02 PAGE 6   
+
+ 303          void Key_New_check_Key_Touch()
+ 304          {
+ 305   1              char i = 0;
+ 306   1              char j = 0;
+ 307   1              for(i = 0; i < 3; i++)
+ 308   1              {
+ 309   2                      for(j = 0; j < 6; j++)
+ 310   2                      {
+ 311   3                              if(key[i][j])
+ 312   3                              {
+ 313   4                                      touch_key = 1;
+ 314   4                              }
+ 315   3                      }
+ 316   2              }
+ 317   1      }
+ 318          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    685    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

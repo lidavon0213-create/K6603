@@ -1,0 +1,273 @@
+C51 COMPILER V9.52.0.0   SLEEP_GAME                                                        09/30/2026 16:38:06 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE SLEEP_GAME
+OBJECT MODULE PLACED IN .\sleep_game.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE ..\src\sleep_game.c OMF2 OPTIMIZE(8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS
+                    -;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\sleep_game.lst) TABS(2) OBJECT(.\sleep_game.obj)
+
+line level    source
+
+   1          #include "sleep_game.h"
+   2          #include "key.h"
+   3          #include "Sleep_New.h"
+   4          u16 time_min = 0x00;
+   5          //u8 wark_up_flag = 0x00;
+   6          u16 sleep_number = 0x00;
+   7          
+   8          extern u8 commonct;
+   9          u8 sleep_flag = 0;
+  10          u8 no_commonct_type = 0;
+  11          u8 commonct_type_cnt = 0;
+  12          
+  13          u8 sleep_type = 0;
+  14          
+  15          
+  16          void goto_sleep_game(void)
+  17          {
+  18   1          WDT_C = 0X20;
+  19   1          WDT_C |= 0x80;  //关闭wdt
+  20   1      
+  21   1          P03_IN_DIS;P03_OD_EN;P03_PU_DIS;P03_PD_EN;P03_CLR;
+  22   1      
+  23   1          P15_IN_DIS;P15_OD_EN;P15_PU_DIS;P15_PD_EN;P15_CLR;
+  24   1          P14_IN_DIS;P14_OD_EN;P14_PU_DIS;P14_PD_EN;P14_CLR;
+  25   1      
+  26   1          P13_IN_DIS;P13_OD_EN;P13_PU_DIS;P13_PD_DIS;P13_CLR;
+  27   1          P07_IN_DIS;P07_OD_EN;P07_PU_DIS;P07_PD_DIS;P07_CLR;
+  28   1          //P05_IN_DIS;P05_OD_DIS;P05_PU_DIS;P05_PD_DIS;P05_CLR;
+  29   1          P05_IN_DIS;P05_OUT_EN;P05_PU_DIS;P05_PD_DIS;P05_SET;
+  30   1      
+  31   1          P12_IN_DIS;P12_OD_EN;P12_PU_DIS;P12_PD_EN;P12_CLR;
+  32   1          P11_IN_DIS;P11_OD_EN;P11_PU_DIS;P11_PD_EN;P11_CLR;
+  33   1          
+  34   1          P16_IN_EN;P16_OUT_DIS;P16_PD_DIS;P16_PU_EN;P16_CLR;
+  35   1          P17_IN_EN;P17_OUT_DIS;P17_PD_EN;P17_PU_DIS;P17_CLR;
+  36   1          P20_IN_EN;P20_OUT_DIS;P20_PD_EN;P20_PU_DIS;P20_CLR;
+  37   1          P10_IN_EN;P10_OUT_DIS;P10_PD_EN;P10_PU_DIS;P10_CLR;
+  38   1          P06_IN_EN;P06_OUT_DIS;P06_PD_EN;P06_PU_DIS;P06_CLR;
+  39   1          P02_IN_EN;P02_OUT_DIS;P02_PD_DIS;P02_PU_EN;P02_CLR;
+  40   1      
+  41   1      
+  42   1          //WDT_DIS;
+  43   1          CLR_WDT;
+  44   1      
+  45   1          P16_OUT_DIS;P16_IN_EN;P16_PU_EN;P16_PD_DIS;
+  46   1        
+  47   1          P17_OUT_DIS;P17_IN_EN;P17_PU_EN;P17_PD_DIS;
+  48   1      
+  49   1          P02_OUT_DIS;P02_IN_EN;P02_PU_EN;P02_PD_DIS;
+  50   1        
+  51   1          P10_OUT_DIS;P10_IN_EN;P10_PU_EN;P10_PD_DIS;
+  52   1      
+  53   1          P20_OUT_DIS;P20_IN_EN;P20_PU_EN;P20_PD_DIS;
+  54   1          INT0_EN;
+C51 COMPILER V9.52.0.0   SLEEP_GAME                                                        09/30/2026 16:38:06 PAGE 2   
+
+  55   1        
+  56   1          P12_FUN_TX0; P12_CLR;
+  57   1          time_min = 0;
+  58   1          ADC_DIS;
+  59   1          VREF_DIS;
+  60   1          TMR2_DIS;
+  61   1          TMR3_DIS;
+  62   1          TMR1_DIS;
+  63   1          
+  64   1          CLR_WDT;
+  65   1          SLEEP_MD;
+  66   1      
+  67   1          P11_IN_DIS; //与2.4G芯片进行沟通
+  68   1          P11_PU_DIS;
+  69   1          P11_OUT_EN;
+  70   1          P11_SET;
+  71   1          CLR_WDT;
+  72   1          WDT_LRC_200MS;
+  73   1          P12_CLR;
+  74   1          delay_1ms(1);
+  75   1          while(1)
+  76   1          {
+  77   2            //P14_SET;
+  78   2            //P14_IN_DIS;
+  79   2            //UART0_TX_DAT(0xff);
+  80   2          }
+  81   1      
+  82   1      }
+  83          
+  84          void wark_up(void)
+  85          {
+  86   1        INT0_EN;
+  87   1      
+  88   1        //P16_INT_IF_CLR;
+  89   1        //P16_POS_INT_DIS;
+  90   1        //P16_NEG_INT_EN;
+  91   1        
+  92   1        //P17_INT_IF_CLR;
+  93   1        //P17_POS_INT_DIS;
+  94   1        //P17_NEG_INT_EN;
+  95   1      
+  96   1        //P10_INT_IF_CLR;
+  97   1        //P10_POS_INT_DIS;
+  98   1        //P10_NEG_INT_EN;
+  99   1      
+ 100   1        P20_INT_IF_CLR;
+ 101   1        P20_POS_INT_DIS;
+ 102   1        P20_NEG_INT_EN;
+ 103   1          
+ 104   1        //P06_INT_IF_CLR;
+ 105   1        //P06_POS_INT_DIS;
+ 106   1        //P06_NEG_INT_EN;
+ 107   1         
+ 108   1        P02_INT_IF_CLR;
+ 109   1        P02_POS_INT_DIS;
+ 110   1        P02_NEG_INT_EN; 
+ 111   1      }
+ 112          
+ 113          void wark_up_recover()
+ 114          {
+ 115   1        INT0_DIS;
+ 116   1        P16_POS_INT_DIS;
+C51 COMPILER V9.52.0.0   SLEEP_GAME                                                        09/30/2026 16:38:06 PAGE 3   
+
+ 117   1        P16_NEG_INT_DIS;
+ 118   1        
+ 119   1        P17_POS_INT_DIS;
+ 120   1        P17_NEG_INT_DIS;
+ 121   1        
+ 122   1        //P20_POS_INT_DIS;
+ 123   1        //P20_NEG_INT_DIS;
+ 124   1        
+ 125   1        P10_POS_INT_DIS;
+ 126   1        P10_NEG_INT_DIS;
+ 127   1      
+ 128   1        //P06_POS_INT_DIS;
+ 129   1        //P06_NEG_INT_DIS;
+ 130   1        
+ 131   1        P02_POS_INT_DIS;
+ 132   1        P02_NEG_INT_DIS;
+ 133   1      }
+ 134          void sleep_init(void)
+ 135          {
+ 136   1        P13_IN_DIS;
+ 137   1        P13_PU_DIS;
+ 138   1        P13_OUT_EN;
+ 139   1        P13_CLR;
+ 140   1      
+ 141   1        P07_IN_DIS;
+ 142   1        P07_PU_DIS;
+ 143   1        P07_OUT_EN;
+ 144   1        P07_CLR;
+ 145   1      
+ 146   1        P05_IN_DIS;
+ 147   1        P05_PU_DIS;
+ 148   1        P05_OUT_EN;
+ 149   1        P05_CLR;
+ 150   1      }
+ 151          void goto_sleep_text(void)
+ 152          {
+ 153   1        u8 i = 0;
+ 154   1        //sleep_init();
+ 155   1        sleep_number = 45;
+ 156   1        
+ 157   1        if(commonct == 0 && sleep_flag == 0)
+ 158   1        {
+ 159   2          //no_commonct_type = 1;
+ 160   2          sleep_flag = 1;
+ 161   2          time_min = 0;
+ 162   2          commonct_type_cnt = 0;
+ 163   2        }
+ 164   1        
+ 165   1        if(commonct && sleep_flag)
+ 166   1        {
+ 167   2          //sleep_number = 45;
+ 168   2          //no_commonct_type = 0;
+ 169   2          sleep_flag = 0;
+ 170   2          time_min = 0;
+ 171   2          commonct_type_cnt = 0;
+ 172   2        }
+ 173   1      
+ 174   1      
+ 175   1        if((commonct == 0) && (time_min > sleep_number))  //未对码
+ 176   1        {
+ 177   2          sleep_type = 1;
+ 178   2          time_min = 0;
+C51 COMPILER V9.52.0.0   SLEEP_GAME                                                        09/30/2026 16:38:06 PAGE 4   
+
+ 179   2        }
+ 180   1        
+ 181   1        if(commonct && (time_min > sleep_number)) //对码
+ 182   1        {
+ 183   2          //sleep_type = 1;
+ 184   2          time_min = 0;
+ 185   2          commonct_type_cnt++;
+ 186   2        }
+ 187   1        if(commonct_type_cnt >= 10)
+ 188   1        {
+ 189   2          sleep_type = 1;
+ 190   2        }
+ 191   1        
+ 192   1        if(sleep_type)  
+ 193   1        {
+ 194   2          time_min = 0x00;
+ 195   2          wark_up();
+ 196   2          P12_OUT_EN;
+ 197   2          P12_IN_DIS;
+ 198   2          P12_FUN_TX0;
+ 199   2          delay_1ms(1);
+ 200   2          P11_IN_DIS; //与2.4G芯片进行沟通
+ 201   2          P11_PU_DIS;
+ 202   2          P11_OUT_EN;
+ 203   2          P11_CLR;
+ 204   2          for(i = 0; i < 30;i++)
+ 205   2          {
+ 206   3            UART0_TX_DAT(0xCC);
+ 207   3            //UART0_TX_DAT(0xBB);
+ 208   3            UART0_TX_DAT(0xCC); 
+ 209   3            //UART0_TX_DAT(0xBB);
+ 210   3            UART0_TX_DAT(0xCC);
+ 211   3            //UART0_TX_DAT(0xBB);
+ 212   3          }
+ 213   2          //SLEEP_MD;
+ 214   2          goto_sleep_game();
+ 215   2      
+ 216   2        }
+ 217   1      }
+ 218          
+ 219          void goto_sleep_work(void)
+ 220          {
+ 221   1        u8 i = 0;
+ 222   1        goto_sleep_game_work();
+ 223   1      
+ 224   1      }
+ 225          void goto_sleep_game_work(void)
+ 226          {
+ 227   1          WDT_C = 0X20;
+ 228   1          WDT_C |= 0x80;  //关闭wdt
+ 229   1        
+ 230   1          //TMR2_DIS;
+ 231   1          //TMR3_DIS;
+ 232   1          
+ 233   1          CLR_WDT;
+ 234   1          SLEEP_MD;
+ 235   1          
+ 236   1      }
+ 237          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+C51 COMPILER V9.52.0.0   SLEEP_GAME                                                        09/30/2026 16:38:06 PAGE 5   
+
+   CODE SIZE        =    739    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      8       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

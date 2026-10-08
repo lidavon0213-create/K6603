@@ -1,0 +1,1 @@
+"..\src\conmonct_light.c" OMF2 OPTIMIZE (8,SIZE) BROWSE INCDIR(..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src) DEBUG PRINT(.\conmonct_light.lst) TABS (2) OBJECT(.\conmonct_light.obj)
