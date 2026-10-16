@@ -1,0 +1,91 @@
+A51 MACRO ASSEMBLER  STARTUP_F06_OTA                                                      10/14/2026 19:12:25 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.02b
+OBJECT MODULE PLACED IN .\keil_build\STARTUP_F06_OTA.obj
+ASSEMBLER INVOKED BY: D:\Keil_v5\C51\BIN\A51.EXE STARTUP_F06_OTA.A51 SET(SMALL) DEBUG PRINT(.\ota_app_build\STARTUP_F06_
+                      OTA.lst) OBJECT(.\keil_build\STARTUP_F06_OTA.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ; Bootloader 专用启动：保留芯片校准；接收环形缓冲只初始化索引，无
+                             需清零 XDATA。
+                       2     $nomod51 
+                       3     NAME ?C_STARTUP
+                       4     
+                       5     ?C_C51STARTUP SEGMENT CODE
+                       6     ?STACK SEGMENT IDATA
+                       7     
+----                   8     RSEG ?STACK
+0000                   9     DS 1
+                      10     
+                      11     EXTRN CODE (?C_START)
+                      12     PUBLIC ?C_STARTUP
+                      13     
+----                  14     CSEG AT 0
+0000 020000   F       15     ?C_STARTUP: LJMP STARTUP1
+                      16     
+----                  17     RSEG ?C_C51STARTUP
+0000                  18     STARTUP1:
+0000 758410           19         MOV 084H,#010H
+0003 78FF             20         MOV R0,#0FFH
+0005 E4               21         CLR A
+0006                  22     IDATALOOP:
+0006 F6               23         MOV @R0,A
+0007 D8FD             24         DJNZ R0,IDATALOOP
+0009 758100   F       25         MOV SP,#?STACK-1
+                      26     
+                      27     ; 与芯片原始启动文件一致，载入出厂 HRC 校准值。
+000C 909080           28         MOV DPTR,#09080H
+000F 74A5             29         MOV A,#0A5H
+0011 F0               30         MOVX @DPTR,A
+0012 908020           31         MOV DPTR,#08020H
+0015 7400             32         MOV A,#00H
+0017 93               33         MOVC A,@A+DPTR
+0018 909082           34         MOV DPTR,#09082H
+001B F0               35         MOVX @DPTR,A
+001C 7430             36         MOV A,#030H
+001E 909083           37         MOV DPTR,#09083H
+0021 F0               38         MOVX @DPTR,A
+0022 9090F0           39         MOV DPTR,#090F0H
+0025 E0               40         MOVX A,@DPTR
+0026 4480             41         ORL A,#080H
+0028 F0               42         MOVX @DPTR,A
+0029 758AA0           43         MOV 08AH,#0A0H
+002C 908027           44         MOV DPTR,#08027H
+002F 7400             45         MOV A,#00H
+0031 93               46         MOVC A,@A+DPTR
+0032 F58A             47         MOV 08AH,A
+0034 908026           48         MOV DPTR,#08026H
+0037 7400             49         MOV A,#00H
+0039 93               50         MOVC A,@A+DPTR
+003A F589             51         MOV 089H,A
+003C 909080           52         MOV DPTR,#09080H
+003F 745A             53         MOV A,#05AH
+0041 F0               54         MOVX @DPTR,A
+0042 020000   F       55         LJMP ?C_START
+                      56     
+A51 MACRO ASSEMBLER  STARTUP_F06_OTA                                                      10/14/2026 19:12:25 PAGE     2
+
+                      57     END
+A51 MACRO ASSEMBLER  STARTUP_F06_OTA                                                      10/14/2026 19:12:25 PAGE     3
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+?C_C51STARTUP. . .  C SEG    0045H       REL=UNIT
+?C_START . . . . .  C ADDR   -----       EXT
+?C_STARTUP . . . .  C ADDR   0000H   A   
+?STACK . . . . . .  I SEG    0001H       REL=UNIT
+IDATALOOP. . . . .  C ADDR   0006H   R   SEG=?C_C51STARTUP
+SP . . . . . . . .  D ADDR   0081H   A   
+STARTUP1 . . . . .  C ADDR   0000H   R   SEG=?C_C51STARTUP
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

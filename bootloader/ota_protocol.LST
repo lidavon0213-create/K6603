@@ -1,0 +1,471 @@
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE OTA_PROTOCOL
+OBJECT MODULE PLACED IN bootloader\ota_protocol.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE bootloader\ota_protocol.c INCDIR(bootloader) OBJECT(bootloader\ota_proto
+                    -col.obj) OPTIMIZE(11,SIZE)
+
+line level    source
+
+   1          #include "ota_protocol.h"
+   2          
+   3          #define OTA_BASE 0x0800U
+   4          #define OTA_MAX 0x1800U
+   5          #define OTA_DATA_MAX 96U
+   6          #define OTA_FRAME_MAX (9U + OTA_DATA_MAX)
+   7          
+   8          #ifdef __C51__
+   9          #define OTA_FRAME_MEM idata
+  10          #else
+              #define OTA_FRAME_MEM
+              #endif
+  13          
+  14          static unsigned char OTA_FRAME_MEM frame[OTA_FRAME_MAX]; /* 当前串口帧缓冲区，最多 105 字节�
+             -� */
+  15          static unsigned char frame_used;                         /* 当前帧已经收到的字节数。 */
+  16          static unsigned char frame_total;                        /* 由 LEN 算出的完整帧长度；未确定�
+             -�为 0。 */
+  17          static unsigned char state;                              /* 当前镜像状态：无效、升级中或有�
+             -��。 */
+  18          static unsigned int image_length;                        /* BEGIN 声明的应用镜像总长度，单位�
+             -��字节。 */
+  19          static unsigned char image_sum[2];                       /* 镜像预期 16 位累加和，按低字节在
+             -前保存。 */
+  20          static unsigned int next_offset;                         /* 下一帧 DATA 应发送的偏移；只保存�
+             -�� RAM，复位后归零。 */
+  21          static unsigned char activate;                           /* 收到有效 ACTIVATE 后置位，通知主循
+             -环跳转应用。 */
+  22          static unsigned char handshake_seen;                     /* 收到有效 HELLO 后置位，阻止本次上
+             -电自动跳转。 */
+  23          static unsigned int previous_seq;                        /* 最近一次成功接收的 BEGIN 或 DATA 序
+             -号。 */
+  24          static unsigned int previous_offset;                     /* 最近一次成功接收的 DATA 偏移，用�
+             -��识别重传。 */
+  25          static unsigned char previous_length;                    /* 最近一次成功接收的 DATA 数据长度�
+             -�� */
+  26          static unsigned char previous_sum;                       /* 最近一次成功接收的 BEGIN 或 DATA 帧
+             - 8 位累加和。 */
+  27          
+  28          /* 按协议的小端字节序从接收帧取出 16 位字段。 */
+  29          static unsigned int get16(unsigned char index)
+  30          {
+  31   1          return (unsigned int)frame[index] | ((unsigned int)frame[index + 1U] << 8);
+  32   1      }
+  33          
+  34          /* 帧 8 位累加和：逐字节相加，只保留结果低 8 位。 */
+  35          static unsigned char frame_sum_step(unsigned char sum, unsigned char value)
+  36          {
+  37   1          return (unsigned char)(sum + value);
+  38   1      }
+  39          
+  40          /* 逐字节累加应用区数据，结果按 16 位回绕；只用于验证，不改写 Flash。 */
+  41          static unsigned char sum16_flash_matches(unsigned int length)
+  42          {
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 2   
+
+  43   1          unsigned int index;
+  44   1          unsigned int sum = 0U;
+  45   1          for (index = 0U; index < length; ++index)
+  46   1          {
+  47   2              sum = (unsigned int)(sum + Ota_HwRead((unsigned int)(OTA_BASE + index)));
+  48   2          }
+  49   1          return (unsigned char)((unsigned char)sum == image_sum[0] &&
+  50   1                                 (unsigned char)(sum >> 8) == image_sum[1]);
+  51   1      }
+  52          
+  53          /* 发送一个应答字节，并同步更新帧的 8 位累加和。 */
+  54          static void send_byte(unsigned char value, unsigned char OTA_DATA *sum)
+  55          {
+  56   1          Ota_HwSend(value);
+  57   1          *sum = frame_sum_step(*sum, value);
+  58   1      }
+  59          
+  60          /* 组装应答：回显命令和序号；HELLO 附带镜像状态，BEGIN/DATA/END 附带下一期望偏�
+             -��。 */
+  61          static void respond(unsigned char status)
+  62          {
+  63   1          unsigned char cmd = frame[2];
+  64   1          unsigned char extra[2];
+  65   1          unsigned char count = 0U;
+  66   1          unsigned char i;
+  67   1          unsigned char sum = 0U;
+  68   1      
+  69   1          // BEGIN/DATA/END 的应答附加字节是下一期望偏移，按小端字节序发送。
+  70   1          if (cmd >= 2U && cmd <= 4U)
+  71   1          {
+  72   2              extra[0] = (unsigned char)next_offset;
+  73   2              extra[1] = (unsigned char)(next_offset >> 8);
+  74   2              count = 2U;
+  75   2          }
+  76   1      
+  77   1          // HELLO 成功应答只附加镜像状态，不再发送产品 ID 和应用区信息。
+  78   1          if (status == 0U && cmd == 1U)
+  79   1          {
+  80   2              extra[0] = state;
+  81   2              count = 1U;
+  82   2          }
+  83   1      
+  84   1          Ota_HwSend(0x55U); /* 应答帧头第 1 字节，提示上位机开始识别新帧。 */
+  85   1          Ota_HwSend(0xAAU); /* 应答帧头第 2 字节，与 0x55 组成固定帧头。 */
+  86   1      
+  87   1          send_byte((unsigned char)(cmd | 0x80U), &sum); // 应答命令 = 原命令 | 0x80
+  88   1      
+  89   1          // 应答序号 = 原序号，按小端字节序发送
+  90   1          send_byte(frame[3], &sum);
+  91   1          send_byte(frame[4], &sum);
+  92   1      
+  93   1          send_byte((unsigned char)(count + 1U), &sum); // 应答长度 = 附加字节数 + 1（状态码）
+  94   1      
+  95   1          send_byte(status, &sum); // 应答状态码
+  96   1      
+  97   1          for (i = 0U; i < count; ++i)
+  98   1          {
+  99   2              send_byte(extra[i], &sum); // 发送附加字节
+ 100   2          }
+ 101   1      
+ 102   1          Ota_HwSend(sum); // 应答帧最后一个字节是累加和，供上位机验证。
+ 103   1      }
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 3   
+
+ 104          
+ 105          /* 上电初始化：只有 EEPROM 标记、长度和应用区整包累加和均有效才允许启动。 *
+             -/
+ 106          void Ota_Init(void)
+ 107          {
+ 108   1          frame_used = 0U;
+ 109   1          frame_total = 0U;
+ 110   1          next_offset = 0U;
+ 111   1          activate = 0U;
+ 112   1          handshake_seen = 0U;
+ 113   1          state = OTA_STATE_INVALID;
+ 114   1      
+ 115   1          /* 读取 EEPROM 中的镜像状态、长度和累加和；若无效则保持无效状态。 */
+ 116   1          if (Ota_HwLoad(&state, &image_length, image_sum) == 0U ||
+ 117   1              state > OTA_STATE_VALID || image_length > OTA_MAX)
+ 118   1          {
+ 119   2              state = OTA_STATE_INVALID;
+ 120   2              return;
+ 121   2          }
+ 122   1      
+ 123   1          if (state == OTA_STATE_VALID &&
+ 124   1              (image_length == 0U || sum16_flash_matches(image_length) == 0U))
+ 125   1          {
+ 126   2              state = OTA_STATE_INVALID;
+ 127   2          }
+ 128   1      }
+ 129          
+ 130          /* 清空当前接收帧；不清除升级状态，也不清除已经接受的 HELLO。 */
+ 131          void Ota_Timeout(void)
+ 132          {
+ 133   1          frame_used = 0U;
+ 134   1          frame_total = 0U;
+ 135   1      }
+ 136          
+ 137          /* 返回应用可启动标志；Bootloader 用它决定是否自动跳转。 */
+ 138          unsigned char Ota_AppValid(void)
+ 139          {
+ 140   1          return (unsigned char)(state == OTA_STATE_VALID);
+ 141   1      }
+ 142          
+ 143          /* 返回 ACTIVATE 请求标志；主循环等待串口应答发完后再跳转。 */
+ 144          unsigned char Ota_ActivateRequested(void)
+ 145          {
+ 146   1          return activate;
+ 147   1      }
+ 148          
+ 149          /* 返回 HELLO 握手标志；置位后本次上电不再按 1 秒规则自动启动。 */
+ 150          unsigned char Ota_HandshakeSeen(void)
+ 151          {
+ 152   1          return handshake_seen;
+ 153   1      }
+ 154          
+ 155          /* 处理帧累加和已通过的完整请求，并按命令返回状态码。 */
+ 156          static void handle_frame(unsigned char packet_sum)
+ 157          {
+ 158   1          unsigned char cmd = frame[2];
+ 159   1          unsigned char len = frame[5];
+ 160   1          unsigned int offset;
+ 161   1          unsigned int seq = get16(3U);
+ 162   1          unsigned char count;
+ 163   1          unsigned char i;
+ 164   1          unsigned int address;
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 4   
+
+ 165   1      
+ 166   1          // HELLO 负载为空时应答成功并置位握手标记。
+ 167   1          if (cmd == 1U)
+ 168   1          {
+ 169   2              if (len != 0U)
+ 170   2              {
+ 171   3                  respond(2U);
+ 172   3                  return;
+ 173   3              }
+ 174   2              /* 有效 HELLO 锁定本次升级窗口；仅收到帧头或错误帧不会置位。 */
+ 175   2              handshake_seen = 1U;
+ 176   2              respond(0U); // 应答成功
+ 177   2              return;
+ 178   2          }
+ 179   1      
+ 180   1          if (cmd == 2U)
+ 181   1          {
+ 182   2              /* BEGIN 只携带镜像长度和整包累加和，先持久化“升级中”再允许 DATA 写�
+             -�。 */
+ 183   2              if (len != 4U)
+ 184   2              {
+ 185   3                  respond(2U);
+ 186   3                  return;
+ 187   3              }
+ 188   2      
+ 189   2              offset = get16(6U); // 镜像长度
+ 190   2      
+ 191   2              if (offset == 0U || offset > OTA_MAX)
+ 192   2              {
+ 193   3                  respond(5U);
+ 194   3                  return;
+ 195   3              } // 镜像长度不合法
+ 196   2      
+ 197   2              // BEGIN 重传时，若序号、累加和、偏移和长度都与上次相同，则直接应答�
+             -�功。
+ 198   2              if (state == OTA_STATE_UPDATING && seq == previous_seq &&
+ 199   2                  packet_sum == previous_sum && offset == image_length &&
+ 200   2                  frame[8U] == image_sum[0] && frame[9U] == image_sum[1])
+ 201   2              {
+ 202   3                  respond(0U);
+ 203   3                  return;
+ 204   3              }
+ 205   2      
+ 206   2              image_sum[0] = frame[8U];
+ 207   2              image_sum[1] = frame[9U];
+ 208   2      
+ 209   2              // 先把 EEPROM 标记置为“升级中”，再允许 DATA 写入；若写入失败则返回错
+             -误。
+ 210   2              if (Ota_HwSave(OTA_STATE_UPDATING, offset, image_sum) == 0U)
+ 211   2              {
+ 212   3                  respond(11U);
+ 213   3                  return;
+ 214   3              }
+ 215   2      
+ 216   2              state = OTA_STATE_UPDATING;
+ 217   2              image_length = offset;
+ 218   2              next_offset = 0U;
+ 219   2              previous_seq = seq;
+ 220   2              previous_sum = packet_sum;
+ 221   2              respond(0U);
+ 222   2              return;
+ 223   2          }
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 5   
+
+ 224   1      
+ 225   1          if (cmd == 3U)
+ 226   1          {
+ 227   2              /* DATA 负载为偏移 2 字节加数据 1～96 字节；LEN 至少为 3。 */
+ 228   2              /* 只接受连续偏移；最近一帧重传不会重复写入 Flash。 */
+ 229   2              if (len < 3U)
+ 230   2              {
+ 231   3                  respond(2U);
+ 232   3                  return;
+ 233   3              }
+ 234   2      
+ 235   2              if (state != OTA_STATE_UPDATING)
+ 236   2              {
+ 237   3                  respond(3U);
+ 238   3                  return;
+ 239   3              }
+ 240   2      
+ 241   2              offset = get16(6U); // frame[6..7] 是应用区内的相对偏移。
+ 242   2      
+ 243   2              count = (unsigned char)(len - 2U); // 扣除偏移字段后才是固件数据字节数。
+ 244   2      
+ 245   2              if (seq == previous_seq &&
+ 246   2                  packet_sum == previous_sum && offset == previous_offset &&
+ 247   2                  count == previous_length)
+ 248   2              {
+ 249   3                  /* 相同序号、偏移、长度与帧累加和按重传处理，不再读取 Flash 比对。
+             - */
+ 250   3                  respond(0U);
+ 251   3                  return;
+ 252   3              }
+ 253   2      
+ 254   2              if (offset != next_offset)
+ 255   2              {
+ 256   3                  respond(6U);
+ 257   3                  return;
+ 258   3              } // DATA 偏移不连续
+ 259   2      
+ 260   2              if (offset > image_length || count > image_length - offset ||
+ 261   2                  offset > OTA_MAX || count > OTA_MAX - offset) // DATA 偏移或长度超出镜像范围
+ 262   2              {
+ 263   3                  respond(5U);
+ 264   3                  return;
+ 265   3              }
+ 266   2      
+ 267   2              for (i = 0U; i < count; ++i)
+ 268   2              {
+ 269   3                  address = (unsigned int)(OTA_BASE + offset + i);
+ 270   3      
+ 271   3                  /* frame[8] 起才是固件数据；实际 Flash 地址为 0x0800 + 偏移。 */
+ 272   3                  if (Ota_HwWrite(address, frame[8U + i]) == 0U ||
+ 273   3                      Ota_HwRead(address) != frame[8U + i])
+ 274   3                  {
+ 275   4      
+ 276   4                      // state = OTA_STATE_INVALID;
+ 277   4                      respond(7U);
+ 278   4                      return;
+ 279   4                  }
+ 280   3              }
+ 281   2      
+ 282   2              next_offset += count;
+ 283   2              previous_seq = seq;
+ 284   2              previous_offset = offset;
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 6   
+
+ 285   2              previous_length = count;
+ 286   2              previous_sum = packet_sum;
+ 287   2              /* DATA 应答由 respond() 生成：状态码 1 字节 + 下一偏移 2 字节，故应答 LEN=3�
+             -�� */
+ 288   2              respond(0U);
+ 289   2              return;
+ 290   2          }
+ 291   1      
+ 292   1          // END 校验整包累加和，成功后才把 EEPROM 状态提交为有效。
+ 293   1          if (cmd == 4U)
+ 294   1          {
+ 295   2              /* END 校验整包 16 位累加和，成功后才把 EEPROM 状态提交为有效。 */
+ 296   2              if (len != 0U)
+ 297   2              {
+ 298   3                  respond(2U);
+ 299   3                  return;
+ 300   3              }
+ 301   2      
+ 302   2              if (state == OTA_STATE_VALID)
+ 303   2              {
+ 304   3                  respond(0U);
+ 305   3                  return;
+ 306   3              }
+ 307   2      
+ 308   2              if (state != OTA_STATE_UPDATING || next_offset != image_length) // DATA 未写完
+ 309   2              {
+ 310   3                  respond(3U);
+ 311   3                  return;
+ 312   3              }
+ 313   2      
+ 314   2              if (sum16_flash_matches(image_length) == 0U) // 整包累加和不匹配
+ 315   2              {
+ 316   3                  state = OTA_STATE_INVALID;
+ 317   3                  respond(8U);
+ 318   3                  return;
+ 319   3              }
+ 320   2      
+ 321   2              if (Ota_HwSave(OTA_STATE_VALID, image_length, image_sum) == 0U) // EEPROM 写入失败
+ 322   2              {
+ 323   3                  respond(11U);
+ 324   3                  return;
+ 325   3              }
+ 326   2      
+ 327   2              state = OTA_STATE_VALID;
+ 328   2              respond(0U);
+ 329   2              return;
+ 330   2          }
+ 331   1      
+ 332   1          if (cmd == 5U)
+ 333   1          {
+ 334   2              /* ACTIVATE 仅对有效应用应答成功，实际跳转由主循环执行。 */
+ 335   2              if (len != 0U)
+ 336   2              {
+ 337   3                  respond(2U);
+ 338   3                  return;
+ 339   3              }
+ 340   2      
+ 341   2              if (state != OTA_STATE_VALID)
+ 342   2              {
+ 343   3                  respond(3U);
+ 344   3                  return;
+ 345   3              }
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 7   
+
+ 346   2      
+ 347   2              respond(0U);
+ 348   2              activate = 1U;
+ 349   2              return;
+ 350   2          }
+ 351   1      
+ 352   1          respond(2U);
+ 353   1      }
+ 354          
+ 355          /* 逐字节收帧；帧长或累加和错误时静默丢帧，完整正确的帧交给命令处理。 */
+ 356          void Ota_Input(unsigned char value)
+ 357          {
+ 358   1          unsigned char i;
+ 359   1          unsigned char sum = 0U;
+ 360   1      
+ 361   1          // 帧头0x55 0xAA
+ 362   1          if (frame_used == 0U)
+ 363   1          {
+ 364   2              if (value != 0x55U)
+ 365   2              {
+ 366   3                  return;
+ 367   3              }
+ 368   2              frame[frame_used++] = value;
+ 369   2              return;
+ 370   2          }
+ 371   1          if (frame_used == 1U)
+ 372   1          {
+ 373   2              if (value != 0xAAU)
+ 374   2              {
+ 375   3                  frame_used = (value == 0x55U) ? 1U : 0U;
+ 376   3                  return;
+ 377   3              }
+ 378   2              frame[frame_used++] = value;
+ 379   2              return;
+ 380   2          }
+ 381   1      
+ 382   1          frame[frame_used++] = value;
+ 383   1          /* LEN 字段在第 6 个字节；总帧长 = 帧头 2 + CMD 1 + SEQ 2 + LEN 1 + 负载 LEN + 累加�
+             -� 1。 */
+ 384   1          if (frame_used == 6U)
+ 385   1          {
+ 386   2              if (frame[5] > (unsigned char)(OTA_DATA_MAX + 2U))
+ 387   2              {
+ 388   3                  Ota_Timeout();
+ 389   3                  return;
+ 390   3              }
+ 391   2              frame_total = (unsigned char)(7U + frame[5]);
+ 392   2          }
+ 393   1      
+ 394   1          // 首包未完成，不对其进行校验
+ 395   1          if (frame_total == 0U || frame_used < frame_total)
+ 396   1          {
+ 397   2              return;
+ 398   2          }
+ 399   1      
+ 400   1          // 帧已收完，计算累加和并处理
+ 401   1          for (i = 2U; i < (unsigned char)(frame_total - 1U); ++i)
+ 402   1          {
+ 403   2              sum = frame_sum_step(sum, frame[i]);
+ 404   2          }
+ 405   1      
+ 406   1          // 累加和错误时静默丢帧
+C51 COMPILER V9.52.0.0   OTA_PROTOCOL                                                      10/14/2026 19:12:14 PAGE 8   
+
+ 407   1          if (sum == frame[frame_total - 1U])
+ 408   1          {
+ 409   2              handle_frame(sum);
+ 410   2          }
+ 411   1      
+ 412   1          Ota_Timeout();
+ 413   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1045    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     17      26
+   IDATA SIZE       =    105    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

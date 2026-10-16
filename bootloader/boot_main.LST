@@ -1,0 +1,164 @@
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE BOOT_MAIN
+OBJECT MODULE PLACED IN bootloader\boot_main.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE bootloader\boot_main.c INCDIR(bootloader,2_CMSIS,Library\Include) OBJECT
+                    -(bootloader\boot_main.obj) OPTIMIZE(11,SIZE)
+
+line level    source
+
+   1          #include "Inc_mcu.h"
+   2          #include "ota_protocol.h"
+   3          
+   4          /* UART0 中断只负责收字节；256 字节 XDATA 环形缓冲由主循环读取。 */
+   5          volatile unsigned char data Boot_RxHead;
+   6          volatile unsigned char data Boot_RxTail;
+   7          volatile unsigned char data Boot_RxFault;
+   8          volatile unsigned char xdata Boot_RxBuffer[256];
+   9          
+  10          /* 串口发送适配函数：等待 UART0 可发送后写入一个字节。 */
+  11          void Ota_HwSend(unsigned char value)
+  12          {
+  13   1          while ((UART0_TXC & 0x40U) != 0U)
+  14   1          {
+  15   2              CLR_WDT;
+  16   2          }
+  17   1          UART0_TXB = value;
+  18   1      }
+  19          
+  20          /* 跳入 0x0800 的应用启动入口；先关闭中断、定时器和 Bootloader 串口。 */
+  21          static void jump_application(void)
+  22          {
+  23   1          GIE_DIS;
+  24   1          UART0_RX0_INT_DIS;
+  25   1          INT5_DIS;
+  26   1          TMR2_DIS;
+  27   1          UART0_RXC = 0U;
+  28   1          UART0_TXC = 0U;
+  29   1          /* 应用把 P16/P17 用作按键输入，跳转前撤销 Bootloader 的 UART 复用。 */
+  30   1          P16_OUT_DIS;
+  31   1          P17_OUT_DIS;
+  32   1          P16_FUN_IO;
+  33   1          P17_FUN_IO;
+  34   1          ((void(code *)(void))0x0800U)();
+  35   1      }
+  36          
+  37          /* 复位先运行 Bootloader：应用有效且约 1 秒无 HELLO 才启动应用。 */
+  38          void main(void)
+  39          {
+  40   1          unsigned char wait_ticks = 0U;
+  41   1          unsigned char value;
+  42   1      
+  43   1          GIE_DIS;
+  44   1          Boot_RxHead = 0U;
+  45   1          Boot_RxTail = 0U;
+  46   1          Boot_RxFault = 0U;
+  47   1          /* 按官方 F06 UART 示例使用 8 MHz 系统时钟，满足 115200 bps 接收处理速度。 */
+  48   1          SYSCK_DIV2;
+  49   1          WDT_LRC_2560MS;
+  50   1          /* OTA 串口使用 UART0：P16 发送、P17 接收，115200 bps。 */
+  51   1          P17_OUT_DIS;
+  52   1          P17_IN_EN;
+  53   1          P17_PU_DIS;
+  54   1          P17_PD_DIS;
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 2   
+
+  55   1          P17_FUN_RX0;
+  56   1          P16_SET;
+  57   1          P16_OUT_EN;
+  58   1          P16_FUN_TX0;
+  59   1          /* 官方 SDK 在 8 MHz 系统时钟下使用 BRR=69 配置 115200 档。 */
+  60   1          UART0_BRL = 69U;
+  61   1          UART0_BRH = 0U;
+  62   1          UART0_TX8_1S;
+  63   1          UART0_RX8;
+  64   1          UART0_RX0_IF_CLR;
+  65   1      
+  66   1          /* LRC10ms 经 10 次计数后置位，每次约 100ms。 */
+  67   1          TMR2_DIS;
+  68   1          TMR2_CY = 9U;
+  69   1          TMR2_LRC10MS;
+  70   1          TMR2_DIV8_DIS;
+  71   1          TMR2_PST_1;
+  72   1          TMR2_CLR;
+  73   1          TMR2_IF = 0U;
+  74   1          TMR2_EN;
+  75   1      
+  76   1          /* 从 EEPROM 读取记录，并以应用 Flash 的 16 位累加和决定是否允许启动。 */
+  77   1          Ota_Init();
+  78   1          UART0_RX0_INT_EN;
+  79   1          INT5_EN;
+  80   1          GIE_EN;
+  81   1          for (;;)
+  82   1          {
+  83   2              CLR_WDT;
+  84   2              if (Boot_RxFault != 0U)
+  85   2              {
+  86   3                  /* 接收错误或队列溢出后丢弃残帧，并安全地清空队列。 */
+  87   3                  UART0_RX0_INT_DIS;
+  88   3                  Boot_RxTail = Boot_RxHead;
+  89   3                  Boot_RxFault = 0U;
+  90   3                  UART0_RX0_IF_CLR;
+  91   3                  UART0_RX0_INT_EN;
+  92   3                  Ota_Timeout();
+  93   3              }
+  94   2              if (Boot_RxTail != Boot_RxHead)
+  95   2              {
+  96   3                  value = Boot_RxBuffer[Boot_RxTail];
+  97   3                  ++Boot_RxTail;
+  98   3                  Ota_Input(value);
+  99   3                  /* 每消费一个已接收字节，就重新计算帧超时与启动等待时间。 */
+ 100   3                  wait_ticks = 0U;
+ 101   3                  TMR2_CLR;
+ 102   3                  TMR2_IF = 0U;
+ 103   3              }
+ 104   2      
+ 105   2              /*
+ 106   2                   约 100 ms 定时器中断：若超过 1 秒未收到 HELLO，则启动应用。
+ 107   2              */
+ 108   2              if (TMR2_IF != 0U)
+ 109   2              {
+ 110   3                  TMR2_IF = 0U;
+ 111   3                  /* 相邻字节间隔约 100 ms 时丢弃未收完的帧。 */
+ 112   3                  Ota_Timeout();
+ 113   3                  if (wait_ticks < 10U)
+ 114   3                  {
+ 115   4                      ++wait_ticks;
+ 116   4                  }
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 3   
+
+ 117   3              }
+ 118   2      
+ 119   2              /* ACTIVATE 的应答发完后才跳转，避免上位机收不到最后一个应答。*/
+ 120   2              if (Ota_ActivateRequested() != 0U)
+ 121   2              {
+ 122   3                  while ((UART0_TXC & 0x80U) != 0U)
+ 123   3                  {
+ 124   4                      CLR_WDT;
+ 125   4                  }
+ 126   3                  jump_application();
+ 127   3              }
+ 128   2      
+ 129   2              /* HELLO 被正确接收后握手标记一直保持，本次上电不再自动跳转。 */
+ 130   2              if (wait_ticks >= 10U && Ota_AppValid() != 0U &&
+ 131   2                  Ota_HandshakeSeen() == 0U)
+ 132   2              {
+ 133   3                  jump_application();
+ 134   3              }
+ 135   2          }
+ 136   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    300    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =    256    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      3       1
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

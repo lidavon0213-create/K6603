@@ -9,7 +9,7 @@
 #include "Sleep_New.h"
 
 extern unsigned char R_TxData[10];
-//extern u8 wark_up_flag;
+// extern u8 wark_up_flag;
 u8 commonct = 0x00;
 extern u16 sleep_number;
 extern u8 touch_key;
@@ -19,8 +19,8 @@ extern u8 commonct_flag_dis;
 #define s_cnt_timeout 500
 #define light_max_cnt 300
 
-void main()
-{ 
+- void main()
+{
 	u16 work_time = 0;
 	u16 light_cnt = 0;
 	u8 delay_cnt = 0;
@@ -28,21 +28,21 @@ void main()
 	u8 sleep_work_status_1 = 0;
 	u8 check_light_status = 1;
 	system_init();
-	
- 	PORT_Init();
+
+	PORT_Init();
 	UART_Init();
 	Key_New_init();
 	ADC_Init();
-	tim2_init();		//¼ÆÊý¶¨Ê±Æ÷
+	tim2_init(); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 	choose_first_data();
-  	GIE_EN; 			//È«¾ÖÖÐ¶Ï
-	
-	while(1)
+	GIE_EN; // È«ï¿½ï¿½ï¿½Ð¶ï¿½
+
+	while (1)
 	{
 		CLR_WDT;
-		if(check_light_status)
+		if (check_light_status)
 		{
-			if(Check_Light_OnOff() == 0)//¼ì²âµ±Ç°¶ÔÂëµÆÊÇ·ñ¹Ø±Õ
+			if (Check_Light_OnOff() == 0) // ï¿½ï¿½âµ±Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½Ø±ï¿½
 			{
 				light_cnt++;
 			}
@@ -51,25 +51,20 @@ void main()
 				light_cnt = 0;
 			}
 		}
-		
-		
-		if(light_cnt > light_max_cnt)
+
+		if (light_cnt > light_max_cnt)
 		{
 			Sleep_New_init();
 		}
-		
+
 		Key_New_Control();
 		touch_key = 0;
 
-	
-		//printf("ccc");
-		//key_control_choose();
-		//P11_SET;
-		//P11_CLR;
-		
-		//delay_1ms(500);
+		// printf("ccc");
+		// key_control_choose();
+		// P11_SET;
+		// P11_CLR;
+
+		// delay_1ms(500);
 	}
 }
-
-
-

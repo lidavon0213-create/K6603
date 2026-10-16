@@ -1,0 +1,8 @@
+/keil_build/
+/keil_build.log
+/f06_bootloader
+/f06_bootloader.hex
+/*.M51
+/*.SBR
+/*.uvopt*
+/*.uvgui*

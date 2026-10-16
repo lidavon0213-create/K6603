@@ -7,7 +7,7 @@
 
   <Targets>
     <Target>
-      <TargetName>fun</TargetName>
+      <TargetName>fun_ota_app</TargetName>
       <ToolsetNumber>0x0</ToolsetNumber>
       <ToolsetName>MCS-51</ToolsetName>
       <uAC6>0</uAC6>
@@ -15,9 +15,9 @@
         <TargetCommonOption>
           <Device>F06</Device>
           <Vendor>SINOMICON</Vendor>
-          <Cpu>IRAM(0-0xFF) IROM(0-0x3FFF) XRAM(0-0xFF) CLOCK(16000000)</Cpu>
+          <Cpu>IRAM(0-0xFF) IROM(0-0x1FFF) XRAM(0-0xFF) CLOCK(16000000)</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
-          <StartupFile>"..\SINOMICON\Include\STARTUP_F06.A51" ("Standard 8051 Startup Code")</StartupFile>
+          <StartupFile>"..\..\..\StartUp\STARTUP_F06_APP_0800.A51" ("OTA 应用启动入口")</StartupFile>
           <FlashDriverDll></FlashDriverDll>
           <DeviceId>0</DeviceId>
           <RegisterFile></RegisterFile>
@@ -45,14 +45,14 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\</OutputDirectory>
-          <OutputName>main</OutputName>
+          <OutputDirectory>.\ota_app_build\</OutputDirectory>
+          <OutputName>f06_ota_app</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\</ListingPath>
+          <ListingPath>.\ota_app_build\</ListingPath>
           <HexFormatSelection>0</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
@@ -272,8 +272,8 @@
               </Ocr3>
               <IRO>
                 <Type>1</Type>
-                <StartAddress>0x0</StartAddress>
-                <Size>0x4000</Size>
+                <StartAddress>0x800</StartAddress>
+                <Size>0x1800</Size>
               </IRO>
               <IRA>
                 <Type>0</Type>
@@ -319,7 +319,7 @@
             <SizeSpeed>1</SizeSpeed>
             <ObjectExtend>1</ObjectExtend>
             <ACallAJmp>0</ACallAJmp>
-            <InterruptVectorAddress>0</InterruptVectorAddress>
+            <InterruptVectorAddress>2048</InterruptVectorAddress>
             <VariousControls>
               <MiscControls></MiscControls>
               <Define></Define>
@@ -377,9 +377,9 @@
           <GroupName>start_up</GroupName>
           <Files>
             <File>
-              <FileName>STARTUP_F06.A51</FileName>
+              <FileName>STARTUP_F06_APP_0800.A51</FileName>
               <FileType>2</FileType>
-              <FilePath>..\..\..\StartUp\STARTUP_F06.A51</FilePath>
+              <FilePath>..\..\..\StartUp\STARTUP_F06_APP_0800.A51</FilePath>
             </File>
           </Files>
         </Group>

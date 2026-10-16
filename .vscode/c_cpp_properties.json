@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "F06 固件",
+            "includePath": [
+                "${workspaceFolder}/bootloader",
+                "${workspaceFolder}/2_CMSIS",
+                "${workspaceFolder}/Library/Include",
+                "${workspaceFolder}/user_com",
+                "${workspaceFolder}/1_demo/Project/src"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/bootloader/*",
+                    "${workspaceFolder}/2_CMSIS/*",
+                    "${workspaceFolder}/Library/Include/*",
+                    "${workspaceFolder}/Library/Source/*",
+                    "${workspaceFolder}/user_com/*",
+                    "${workspaceFolder}/1_demo/Project/src/*",
+                    "${workspaceFolder}/StartUp/*"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            },
+            "cStandard": "c99"
+        }
+    ],
+    "version": 4
+}
