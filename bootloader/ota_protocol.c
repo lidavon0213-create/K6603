@@ -102,7 +102,7 @@ static void respond(unsigned char status)
     Ota_HwSend(sum); // 应答帧最后一个字节是累加和，供上位机验证。
 }
 
-/* 上电初始化：只有 EEPROM 标记、长度和应用区整包累加和均有效才允许启动。 */
+/* 上电初始化：出厂空记录只检查应用入口；OTA 镜像仍须核对 EEPROM 与整包累加和。 */
 void Ota_Init(void)
 {
     frame_used = 0U;
@@ -111,6 +111,14 @@ void Ota_Init(void)
     activate = 0U;
     handshake_seen = 0U;
     state = OTA_STATE_INVALID;
+
+    /* 烧录器只写主 Flash 时，EEPROM 保持 FF；至少确认应用入口为 LJMP。 */
+    /* 这一分支不验证完整镜像，出厂烧录后仍须读回校验主 Flash。 */
+    if (Ota_HwRead(0x8200U) == 0xFFU && Ota_HwRead(OTA_BASE) == 0x02U)
+    {
+        state = OTA_STATE_VALID;
+        return;
+    }
 
     /* 读取 EEPROM 中的镜像状态、长度和累加和；若无效则保持无效状态。 */
     if (Ota_HwLoad(&state, &image_length, image_sum) == 0U ||

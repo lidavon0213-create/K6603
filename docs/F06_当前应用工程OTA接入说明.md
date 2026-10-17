@@ -15,7 +15,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File bootloader/build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File 1_demo/Project/prj/build_ota_app.ps1
 ```
 
-本次命令行验证结果：Bootloader 为 1706/2048 字节，协议测试通过。应用构建目前在 `1_demo/Project/src/main.c` 第 22 行报 C141 语法错误：该行现为 `-void main()`，属于已有用户改动，本次未修改。因此没有生成可验证的新应用 BIN，也没有当前应用的长度或累加和值；修正该行并重新构建后，以脚本输出为准。
+已修正 `1_demo/Project/src/main.c` 第 22 行多余的 `-`，函数声明现为 `void main(void)`。本次命令行构建通过：应用代码 3483/6144 字节，生成从 `0x0800` 开始、长度 3491 字节的 BIN，16 位累加和为 `0xFBDA`。后续修改应用源码后，须重新构建并以新的脚本输出为准。
 
 应用构建成功后，OTA 要发送新生成的 `1_demo/Project/prj/ota_app_build/f06_ota_app.bin`，不能使用目录中可能残留的旧 BIN、旧 `main.hex` 或从 `0x0000` 开始的整片镜像。按 [当前串口 OTA 协议](F06_串口OTA通信协议_当前版.md) 发 `HELLO → BEGIN → DATA → END → ACTIVATE`；帧中没有版本字段，帧尾使用 8 位累加和，`BEGIN` 只发送镜像长度和 16 位累加和，不再携带产品 ID。设备必须使用新 Bootloader；含版本字段的旧帧、含产品 ID 的旧 BEGIN 均不兼容，CRC32 版本的 EEPROM 有效标记也不会被识别。
 

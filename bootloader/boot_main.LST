@@ -1,4 +1,4 @@
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 1   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/17/2026 09:58:14 PAGE 1   
 
 
 C51 COMPILER V9.52.0.0, COMPILATION OF MODULE BOOT_MAIN
@@ -62,7 +62,7 @@ line level    source
   52   1          P17_IN_EN;
   53   1          P17_PU_DIS;
   54   1          P17_PD_DIS;
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 2   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/17/2026 09:58:14 PAGE 2   
 
   55   1          P17_FUN_RX0;
   56   1          P16_SET;
@@ -126,7 +126,7 @@ line level    source
  114   3                  {
  115   4                      ++wait_ticks;
  116   4                  }
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/14/2026 19:12:14 PAGE 3   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         10/17/2026 09:58:14 PAGE 3   
 
  117   3              }
  118   2      

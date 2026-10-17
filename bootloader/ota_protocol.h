@@ -4,7 +4,7 @@
 /* 2 KB 精简协议的镜像状态；HELLO 应答也使用这些数值。 */
 #define OTA_STATE_INVALID  0U /* 未确认应用有效，不允许跳转应用。 */
 #define OTA_STATE_UPDATING 1U /* 已开始升级，应用可能尚未写完，不允许跳转。 */
-#define OTA_STATE_VALID    2U /* 整包校验通过且有效状态已保存，允许跳转应用。 */
+#define OTA_STATE_VALID    2U /* OTA 校验通过，或出厂空记录且应用入口有效；允许跳转。 */
 
 #ifdef __C51__
 #define OTA_DATA data

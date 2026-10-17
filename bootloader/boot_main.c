@@ -81,6 +81,7 @@ void main(void)
     for (;;)
     {
         CLR_WDT;
+        jump_application();
         if (Boot_RxFault != 0U)
         {
             /* 接收错误或队列溢出后丢弃残帧，并安全地清空队列。 */

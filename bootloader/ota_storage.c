@@ -55,7 +55,7 @@ static unsigned char write_byte(unsigned int address, unsigned char value, unsig
     return (unsigned char)(IAP_PR == 0U && written != 0U);
 }
 
-/* 读取应用区字节，整包累加和校验期间持续喂看门狗。 */
+/* 读取映射到代码空间的 Flash 或 EEPROM，读取期间持续喂看门狗。 */
 unsigned char Ota_HwRead(unsigned int address)
 {
     /* 整包累加和校验需要读取整个应用，每读取一字节喂狗。 */

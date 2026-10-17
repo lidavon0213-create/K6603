@@ -17,6 +17,6 @@ void tim3_init(void);
 void tim2_init(void);
 void tim1_init(void);
 void clr_port(void);
-
+void PORT_init_new(void);
 
 #endif

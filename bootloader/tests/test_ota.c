@@ -7,6 +7,7 @@ static unsigned char flash_area[6144];
 static unsigned char reply[96];
 static unsigned int reply_count;
 static unsigned char saved_state;
+static unsigned char saved_marker;
 static unsigned int saved_length;
 static unsigned char saved_sum[2];
 static unsigned int flash_writes;
@@ -16,6 +17,11 @@ static unsigned char fail_write;
 /* 测试替身使用独立名称，避免编辑器误跳到测试函数。 */
 unsigned char Test_Ota_HwRead(unsigned int address)
 {
+    if (address == 0x8200U)
+    {
+        return saved_marker;
+    }
+    assert(address >= 0x0800U && address < 0x2000U);
     return flash_area[address - 0x0800U];
 }
 
@@ -46,6 +52,7 @@ unsigned char Test_Ota_HwSave(unsigned char state, unsigned int length, const un
         return 0U;
     }
     saved_state = state;
+    saved_marker = (state == OTA_STATE_VALID) ? 0xA6U : 0x5BU;
     saved_length = length;
     memcpy(saved_sum, sum, 2U);
     return 1U;
@@ -93,6 +100,7 @@ static void fresh(void)
 {
     memset(flash_area, 0xFF, sizeof(flash_area));
     saved_state = 0U;
+    saved_marker = 0U;
     saved_length = 0U;
     memset(saved_sum, 0, sizeof(saved_sum));
     flash_writes = 0U;
@@ -289,6 +297,36 @@ int main(void)
     assert(reply_count == 0U);
     request(0x01U, 0U, 0, 0U);
     assert(reply_count == 9U && reply[6] == 0U); /* 超长帧后可继续正常收帧。 */
+
+    fresh();
+    saved_marker = 0xFFU;
+    Ota_Init();
+    assert(!Ota_AppValid()); /* 出厂 EEPROM 为空，但应用入口也为空。 */
+    flash_area[0] = 0x02U;
+    Ota_Init();
+    assert(Ota_AppValid()); /* 出厂镜像有 LJMP 入口时允许启动。 */
+    request(0x01U, 0U, 0, 0U);
+    assert(reply[7] == OTA_STATE_VALID);
+    request(0x05U, 1U, 0, 0U);
+    assert(reply[6] == 0U && Ota_ActivateRequested()); /* 出厂镜像可由 ACTIVATE 跳转。 */
+    Ota_Init();
+    request(0x02U, 2U, begin, 4U);
+    assert(reply[6] == 0U && saved_marker == 0x5BU);
+    Ota_Init();
+    assert(!Ota_AppValid()); /* 开始 OTA 后即退出出厂空记录分支。 */
+
+    saved_marker = 0x5BU;
+    saved_state = OTA_STATE_UPDATING;
+    Ota_Init();
+    assert(!Ota_AppValid()); /* OTA 升级中绝不使用出厂启动分支。 */
+
+    saved_marker = 0xA6U;
+    saved_state = OTA_STATE_VALID;
+    saved_length = 1U;
+    saved_sum[0] = 0U;
+    saved_sum[1] = 0U;
+    Ota_Init();
+    assert(!Ota_AppValid()); /* OTA 有效标记仍须通过整包累加和校验。 */
 
     puts("OTA 协议测试通过");
     return 0;

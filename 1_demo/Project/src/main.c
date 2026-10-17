@@ -19,7 +19,7 @@ extern u8 commonct_flag_dis;
 #define s_cnt_timeout 500
 #define light_max_cnt 300
 
-- void main()
+void main(void)
 {
 	u16 work_time = 0;
 	u16 light_cnt = 0;
@@ -29,36 +29,38 @@ extern u8 commonct_flag_dis;
 	u8 check_light_status = 1;
 	system_init();
 
-	PORT_Init();
-	UART_Init();
-	Key_New_init();
-	ADC_Init();
-	tim2_init(); // ������ʱ��
-	choose_first_data();
-	GIE_EN; // ȫ���ж�
+	// PORT_Init();
+	// UART_Init();
+	// Key_New_init();
+	// ADC_Init();
+	// tim2_init(); // ������ʱ��
+	// choose_first_data();
+
+	PORT_init_new();
+	GIE_EN; // ȫж
 
 	while (1)
 	{
 		CLR_WDT;
-		if (check_light_status)
-		{
-			if (Check_Light_OnOff() == 0) // ��⵱ǰ������Ƿ�ر�
-			{
-				light_cnt++;
-			}
-			else
-			{
-				light_cnt = 0;
-			}
-		}
+		// if (check_light_status)
+		// {
+		// 	if (Check_Light_OnOff() == 0) // ��⵱ǰ������Ƿ�ر�
+		// 	{
+		// 		light_cnt++;
+		// 	}
+		// 	else
+		// 	{
+		// 		light_cnt = 0;
+		// 	}
+		// }
 
-		if (light_cnt > light_max_cnt)
-		{
-			Sleep_New_init();
-		}
+		// if (light_cnt > light_max_cnt)
+		// {
+		// 	Sleep_New_init();
+		// }
 
-		Key_New_Control();
-		touch_key = 0;
+		// Key_New_Control();
+		// touch_key = 0;
 
 		// printf("ccc");
 		// key_control_choose();

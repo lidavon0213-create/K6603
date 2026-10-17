@@ -43,7 +43,7 @@ try {
     $objects = @($startup) + $objects
     $base = Join-Path $buildDir 'f06_ota_app'
     $link = Invoke-Keil 'LX51.EXE' @(($objects -join ','), "TO $base",
-        'CLASSES(CODE(C:0800H-C:1FFFH),XDATA(X:0000H-X:00FFH))',
+        'CLASSES(CODE(C:0800H-C:1FFFH),CONST(C:0800H-C:1FFFH),XDATA(X:0000H-X:00FFH))',
         'REMOVEUNUSED')
     if ($link -notmatch 'Program Size:.*code=(\d+)') {
         throw '无法读取应用程序体积'
