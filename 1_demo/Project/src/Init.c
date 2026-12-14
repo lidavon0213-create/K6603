@@ -1,14 +1,23 @@
 #include "Init.h"
 #include "sleep_game.h"
+#include "data.h"
+
+u8 check_port_cnt = 0;
+u8 Ps3_Xinput_type = 0;
+/* LED1/LED2 共用 P15，由定时器1分时点亮。 */
+volatile bit light_p15_mux = 0;
+extern u8 Rx_flag;
+
 void system_init()
 {
 	delay_1ms(1);
-	SYSCK_DIV8;
-	// SYSCK_DIV2;                 // 16M/2 = 8M
+	// SYSCK_DIV8;
+	SYSCK_DIV2; // 16M/2 = 8M
 	// SYSCK_DIV1;
+	delay_1ms(1);
 	WKUP_T_8US;
-	WDT_LRC_2560MS;
-	// WDT_LRC_500MS;
+	delay_1ms(1);
+	WDT_LRC_500MS;
 }
 
 void clr_port(void)
@@ -46,92 +55,38 @@ void clr_port(void)
 	P03_CLR;
 }
 
-void Uart_Pin_Init()
-{
-	P21_SET;
-	P21_OUT_DIS;
-	P21_IN_EN;
-	P21_PD_DIS;
-	P21_PU_EN;
-	CLR_WDT;
-	CLR_WDT;
-}
-
 void PORT_Init()
 {
-	// Check_Light_pin
 
-	P00_OUT_DIS;
-	P00_IN_DIS;
-	P00_PD_DIS;
-	P00_PU_DIS;
-
-	// 摇杆
-	P05_OUT_DIS;
-	P05_IN_DIS;
-	P05_PD_DIS;
-	P05_PU_DIS;
-
-	P06_OUT_DIS;
-	P06_IN_DIS;
-	P06_PD_DIS;
-	P06_PU_DIS;
-
-	P11_OUT_DIS;
-	P11_IN_DIS;
-	P11_PD_DIS;
-	P11_PU_DIS;
+	/* 原理图：F062 P12 TX 接 SUM7876 IO0，P13 RX 接 IO1。 */
+	P12_SET;
+	P12_IN_DIS;
+	P12_PU_DIS;
+	P12_PD_DIS;
+	P12_OUT_EN;
+	P12_FUN_TX0;
 
 	P13_OUT_DIS;
-	P13_IN_DIS;
+	P13_IN_EN;
+	P13_PU_EN;
 	P13_PD_DIS;
-	P13_PU_DIS;
 
-	P10_OUT_EN;
-	P10_IN_DIS;
-	P10_SET;
-}
-void PORT_init_new()
-{
-	// Check_Light_pin
-
-	P13_FUN_IO;
-	P13_IN_DIS;
-	P13_OUT_EN;
-	P13_CLR;
-
-	P14_FUN_IO;
-	P14_IN_DIS;
-	P14_OUT_EN;
-	P14_SET;
-
-	P15_FUN_IO;
-	P15_IN_DIS;
-	P15_OUT_EN;
-	P15_SET;
-
-	P20_FUN_IO;
-	P20_IN_DIS;
-	P20_OUT_EN;
-	P20_SET;
+	P13_FUN_RX0;
 }
 
 void UART_Init()
 {
-	P21_SET;
-	P21_OUT_EN;	 // TX
-	P21_FUN_TX0; // uart FUN
-
 	UART0_RX8;	  // 八位数据接收
 	UART0_TX8_1S; // 发送为发送一个stop位
-	// UART0_BRR_WR(138);		//115200
-	// UART0_BRR_WR(69);		//115200
-	UART0_BRR_WR(17);
-	UART_Rx_Init();
+	// UART0_BRR_WR(832);  //8M/(832+1)=9600	8M为系统时钟
+	// UART0_BRR_WR(140);		//115200
+	// UART0_BRR_WR(139);
+	UART0_BRR_WR(69); // 8 MHz、115200 标称档、P12/P13
+	// UART0_BRR_WR(17);
 	// UART0_BRR_WR(35);		//115200
-	// UART0_RX0_INT_EN;    //接收中断使能
-	// INT5_EN;             //UART所属中断使能
-	GIE_EN; // 总中断开启，接收到数据后进中断，数据加1后发送出来
+	UART0_RX0_INT_EN; // 接收中断使能
+	INT5_EN;		  // UART所属中断使能
+	GIE_EN;			  // 总中断开启，接收到数据后进中断，数据加1后发送出来
 }
 
 void ADC_Init()
@@ -153,7 +108,7 @@ void tim3_init() // 对码灯
 	TMR3_CYL = 0XFF;
 	TMR3_DIV8_EN; // 八分频关闭
 	TMR3_PST_4;	  // 后分频为1
-	TMR3_EN;	  // tmr使能
+	TMR3_DIS;	  // tmr使能
 	TMR3_INT_EN;  // 中断使能
 	INT2_EN;	  // 所属中断使能
 	GIE_EN;		  // 总中断使能
@@ -182,4 +137,82 @@ void tim1_init(void) // 休眠计数
 	TMR1_INT_EN;	// 中断使能
 	INT1_EN;		// 所属中断使能
 	GIE_EN;			// 总中断使能
+}
+
+/*
+	P01默认上拉输入，检测到拉低10ms,Ps3_Xinput_type置1
+*/
+void check_Ps3OrXinput(void)
+{
+	if (P01 == 0)
+	{
+		check_port_cnt++;
+		delay_1ms(1);
+	}
+
+	if (check_port_cnt > 10)
+	{
+		Ps3_Xinput_type = 1;
+		mode = 5;
+	}
+}
+
+void control_light(u8 light_type)
+{
+	/* 仅离开模式1时停止交替驱动，持续模式1时保持定时器运行。 */
+	if (light_p15_mux && light_type != 1)
+	{
+		light_p15_mux = 0;
+		/* 等待连接时定时器1还负责切换等待灯，需继续运行。 */
+		if (Rx_flag)
+		{
+			TMR1_DIS;
+		}
+	}
+
+	/* 高阻关灯；P15 高亮 LED2、低亮 LED1，P20 高亮 LED3、低亮 LED4。 */
+	P15_OUT_DIS;
+	P15_IN_DIS;
+	P20_OUT_DIS;
+	P20_IN_DIS;
+
+	switch (light_type)
+	{
+	case 1: // XInput：LED1、LED2，快速交替 P15 电平
+		/* 保留当前电平，避免主循环重复调用造成某颗灯常灭。 */
+		P15_OUT_EN;
+		light_p15_mux = 1;
+		TMR1_EN;
+		break;
+
+	case 2: // DInput1：LED1、LED4
+		P15_CLR;
+		P15_OUT_EN;
+		P20_CLR;
+		P20_OUT_EN;
+		break;
+
+	case 3: // DInput2：LED1、LED3
+		P15_CLR;
+		P15_OUT_EN;
+		P20_SET;
+		P20_OUT_EN;
+		break;
+	case 4: // Android：LED2、LED3
+		P15_SET;
+		P15_OUT_EN;
+		P20_SET;
+		P20_OUT_EN;
+		break;
+	case 5: // PS3：LED1
+		P15_CLR;
+		P15_OUT_EN;
+		break;
+	default:
+		break;
+	}
+}
+
+void light_water()
+{
 }

@@ -1,6 +1,5 @@
 #include "sleep_game.h"
 #include "key.h"
-#include "Sleep_New.h"
 u16 time_min = 0x00;
 //u8 wark_up_flag = 0x00;
 u16 sleep_number = 0x00;
@@ -38,6 +37,14 @@ void goto_sleep_game(void)
 		P06_IN_EN;P06_OUT_DIS;P06_PD_EN;P06_PU_DIS;P06_CLR;
 		P02_IN_EN;P02_OUT_DIS;P02_PD_DIS;P02_PU_EN;P02_CLR;
 
+		//P21_IN_EN;P21_OUT_DIS;P21_PU_EN;P21_PD_DIS;P21_CLR;
+		//P04_IN_EN;P04_OUT_DIS;P04_PU_EN;P04_PD_DIS;P04_CLR;
+
+		//P21_IN_EN;P21_OUT_DIS;P21_PU_DIS;P21_PD_EN;P21_CLR;
+		//P04_IN_EN;P04_OUT_DIS;P04_PU_DIS;P04_PD_EN;P04_CLR;
+
+		//P21_IN_DIS;P21_OUT_EN;P21_PU_DIS;P21_PD_DIS;P21_CLR;
+		//P04_IN_DIS;P04_OUT_EN;P04_PU_DIS;P04_PD_DIS;P04_CLR;
 
 		//WDT_DIS;
 		CLR_WDT;

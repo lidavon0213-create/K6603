@@ -2,21 +2,28 @@
 #define __INIT_H__
 
 #include "lib_uart0.h"
-#include "uart_rx.h"
 #include "common.h"
 #include "Init.h"
 #include "user_com.h"
 #include "Inc_mcu.h"
 
+extern unsigned char check_port_cnt;
+extern unsigned char Ps3_Xinput_type;
+extern volatile bit light_p15_mux;
+
+
 void PORT_Init(void);
 void UART_Init(void);
-void UART_Rx_Init(void);
 void ADC_Init(void);
 void system_init(void);
 void tim3_init(void);
 void tim2_init(void);
 void tim1_init(void);
 void clr_port(void);
-void PORT_init_new(void);
+void check_Ps3OrXinput(void);
+void control_light(unsigned char light_type);
+void light_water(void);
+
+
 
 #endif

@@ -1,0 +1,241 @@
+C51 COMPILER V9.52.0.0   INIT                                                              10/28/2026 10:58:27 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE INIT
+OBJECT MODULE PLACED IN D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Init.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE 1_demo\Project\src\Init.c INCDIR(2_CMSIS,Library\Include,1_demo\user_com
+                    -,1_demo\Project\src) OBJECT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Init.obj) PRINT(
+                    -D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Init.lst) OPTIMIZE(9,SIZE) INTVECTOR(0X800)
+
+line level    source
+
+   1          #include "Init.h"
+   2          #include "sleep_game.h"
+   3          #include "data.h"
+   4          
+   5          u8 check_port_cnt = 0;
+   6          u8 Ps3_Xinput_type = 0;
+   7          
+   8          void system_init()
+   9          {
+  10   1              delay_1ms(1);
+  11   1              // SYSCK_DIV8;
+  12   1              SYSCK_DIV2; // 16M/2 = 8M
+  13   1              // SYSCK_DIV1;
+  14   1              delay_1ms(1);
+  15   1              WKUP_T_8US;
+  16   1              delay_1ms(1);
+  17   1              WDT_LRC_500MS;
+  18   1      }
+  19          
+  20          void clr_port(void)
+  21          {
+  22   1      
+  23   1              P13_IN_DIS;
+  24   1              P13_OUT_EN;
+  25   1              P13_CLR;
+  26   1              P07_IN_DIS;
+  27   1              P07_OUT_EN;
+  28   1              P07_CLR;
+  29   1              P05_IN_DIS;
+  30   1              P05_OUT_EN;
+  31   1              P05_CLR;
+  32   1      
+  33   1              P16_IN_DIS;
+  34   1              P16_OUT_EN;
+  35   1              P16_CLR;
+  36   1              P17_IN_DIS;
+  37   1              P17_OUT_EN;
+  38   1              P17_CLR;
+  39   1              P20_IN_DIS;
+  40   1              P20_OUT_EN;
+  41   1              P20_CLR;
+  42   1              P10_IN_DIS;
+  43   1              P10_OUT_EN;
+  44   1              P10_CLR;
+  45   1              P06_IN_DIS;
+  46   1              P06_OUT_EN;
+  47   1              P06_CLR;
+  48   1              P02_IN_DIS;
+  49   1              P02_OUT_EN;
+  50   1              P02_CLR;
+  51   1      
+  52   1              P03_CLR;
+  53   1      }
+C51 COMPILER V9.52.0.0   INIT                                                              10/28/2026 10:58:27 PAGE 2   
+
+  54          
+  55          void PORT_Init()
+  56          {
+  57   1      
+  58   1              P00_SET;
+  59   1              P00_IN_DIS;
+  60   1              P00_OUT_EN;      // TX
+  61   1              P00_FUN_TX0; // uart FUN
+  62   1      
+  63   1              P01_IN_EN;
+  64   1              P01_OUT_DIS;
+  65   1              P01_PU_EN;
+  66   1              P01_PD_DIS;
+  67   1      
+  68   1              P01_FUN_RX0; // RX
+  69   1      }
+  70          
+  71          void UART_Init()
+  72          {
+  73   1              UART0_RX8;        // 八位数据接收
+  74   1              UART0_TX8_1S; // 发送为发送一个stop位
+  75   1              // UART0_BRR_WR(832);  //8M/(832+1)=9600        8M为系统时钟
+  76   1              // UART0_BRR_WR(140);           //115200
+  77   1              // UART0_BRR_WR(139);
+  78   1              UART0_BRR_WR(69); // 与 4.2 的串口速率配置一致，串口引脚保留 P00/P01
+  79   1              // UART0_BRR_WR(17);
+  80   1              // UART0_BRR_WR(35);            //115200
+  81   1              UART0_RX0_INT_EN; // 接收中断使能
+  82   1              INT5_EN;                  // UART所属中断使能
+  83   1              GIE_EN;                   // 总中断开启，接收到数据后进中断，数据加1后发送出来
+  84   1      }
+  85          
+  86          void ADC_Init()
+  87          {
+  88   1              ADC_EN;
+  89   1              VREF_EN; // ADC参考使用配置
+  90   1              ADC_RVDD_AVG2;
+  91   1              ADC_C2 &= 0xf8;
+  92   1              ADC_C2 |= 0x02; // 采用时间
+  93   1              delay_1ms(1);
+  94   1      }
+  95          
+  96          void tim3_init() // 对码灯
+  97          {
+  98   1              TMR3_GE_H_DIS;
+  99   1              TMR3_GE_L_DIS;
+ 100   1      
+ 101   1              TMR3_CYH = 0X7F; // 周期设置为0X7FFF
+ 102   1              TMR3_CYL = 0XFF;
+ 103   1              TMR3_DIV8_EN; // 八分频关闭
+ 104   1              TMR3_PST_4;       // 后分频为1
+ 105   1              TMR3_DIS;         // tmr使能
+ 106   1              TMR3_INT_EN;  // 中断使能
+ 107   1              INT2_EN;          // 所属中断使能
+ 108   1              GIE_EN;           // 总中断使能
+ 109   1      }
+ 110          
+ 111          void tim2_init(void) // 工作状态下，休眠唤醒
+ 112          {
+ 113   1      
+ 114   1              TMR2_CY = 0x14; // 周期设置为0X7F
+ 115   1              TMR2_DIV8_DIS;  // 八分频关闭
+C51 COMPILER V9.52.0.0   INIT                                                              10/28/2026 10:58:27 PAGE 3   
+
+ 116   1              TMR2_LRC10MS;
+ 117   1              TMR2_PST_1; // 后分频为16
+ 118   1      
+ 119   1              TMR2_DIS;        // tmr使能
+ 120   1              TMR2_INT_EN; // 中断使能
+ 121   1              INT3_EN;         // 所属中断使能
+ 122   1              GIE_EN;          // 总中断使能
+ 123   1      }
+ 124          
+ 125          void tim1_init(void) // 休眠计数
+ 126          {
+ 127   1              TMR1_CY = 0X7F; // 周期设置为0X7F
+ 128   1              TMR1_DIV8_EN;   // 八分频关闭
+ 129   1              TMR1_PST_16;    // 后分频为1
+ 130   1              TMR1_EN;                // tmr使能
+ 131   1              TMR1_INT_EN;    // 中断使能
+ 132   1              INT1_EN;                // 所属中断使能
+ 133   1              GIE_EN;                 // 总中断使能
+ 134   1      }
+ 135          
+ 136          /*
+ 137                  P01默认上拉输入，检测到拉低10ms,Ps3_Xinput_type置1
+ 138          */
+ 139          void check_Ps3OrXinput(void)
+ 140          {
+ 141   1              if (P01 == 0)
+ 142   1              {
+ 143   2                      check_port_cnt++;
+ 144   2                      delay_1ms(1);
+ 145   2              }
+ 146   1      
+ 147   1              if (check_port_cnt > 10)
+ 148   1              {
+ 149   2                      Ps3_Xinput_type = 1;
+ 150   2                      mode = 5;
+ 151   2              }
+ 152   1      }
+ 153          
+ 154          void control_light(u8 light_type)
+ 155          {
+ 156   1              if (light_type == 1) // x
+ 157   1              {
+ 158   2                      P06_OUT_DIS;
+ 159   2                      P06_IN_EN;
+ 160   2                      P06_SET;
+ 161   2      
+ 162   2                      P07_OUT_EN;
+ 163   2                      P07_IN_DIS;
+ 164   2                      P07_CLR;
+ 165   2              }
+ 166   1              else if (light_type == 2) // d1
+ 167   1              {
+ 168   2                      P06_OUT_DIS;
+ 169   2                      P06_IN_EN;
+ 170   2                      P06_SET;
+ 171   2      
+ 172   2                      P07_OUT_EN;
+ 173   2                      P07_IN_DIS;
+ 174   2                      P07_SET;
+ 175   2              }
+ 176   1              else if (light_type == 3) // d2
+ 177   1              {
+C51 COMPILER V9.52.0.0   INIT                                                              10/28/2026 10:58:27 PAGE 4   
+
+ 178   2                      P06_OUT_EN;
+ 179   2                      P06_IN_DIS;
+ 180   2                      P06_SET;
+ 181   2      
+ 182   2                      P07_OUT_EN;
+ 183   2                      P07_IN_DIS;
+ 184   2                      P07_SET;
+ 185   2              }
+ 186   1              else if (light_type == 4) // an
+ 187   1              {
+ 188   2                      P06_OUT_EN;
+ 189   2                      P06_IN_DIS;
+ 190   2                      P06_CLR;
+ 191   2      
+ 192   2                      P07_OUT_DIS;
+ 193   2                      P07_IN_EN;
+ 194   2                      P07_SET;
+ 195   2              }
+ 196   1              else if (light_type == 5) // ps3
+ 197   1              {
+ 198   2                      P06_OUT_EN;
+ 199   2                      P06_IN_DIS;
+ 200   2                      P06_SET;
+ 201   2      
+ 202   2                      P07_OUT_DIS;
+ 203   2                      P07_IN_EN;
+ 204   2                      P07_SET;
+ 205   2              }
+ 206   1      }
+ 207          
+ 208          void light_water()
+ 209          {
+ 210   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    479    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

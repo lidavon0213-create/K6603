@@ -15,7 +15,7 @@ function Invoke-Keil {
 
 Push-Location $projectRoot
 try {
-    foreach ($source in @('boot_main', 'ota_protocol', 'ota_storage')) {
+    foreach ($source in @('boot_main', 'boot_startup', 'ota_protocol', 'ota_storage')) {
         $includes = if ($source -eq 'ota_protocol') { 'INCDIR(bootloader)' }
                     else { 'INCDIR(bootloader,2_CMSIS,Library\Include)' }
         Invoke-Keil 'C51.EXE' @("bootloader\$source.c", $includes,
@@ -26,7 +26,7 @@ try {
     Invoke-Keil 'A51.EXE' @('bootloader\boot_vectors.a51',
         'OBJECT(bootloader\boot_vectors.obj)') | Out-Null
     $link = Invoke-Keil 'LX51.EXE' @(
-        'bootloader\startup_ota.obj,bootloader\boot_vectors.obj,bootloader\boot_main.obj,bootloader\ota_protocol.obj,bootloader\ota_storage.obj',
+        'bootloader\startup_ota.obj,bootloader\boot_vectors.obj,bootloader\boot_main.obj,bootloader\boot_startup.obj,bootloader\ota_protocol.obj,bootloader\ota_storage.obj',
         'TO bootloader\f06_bootloader', 'REMOVEUNUSED')
     if ($link -notmatch 'Program Size:.*code=(\d+)') {
         throw '无法从链接输出读取代码体积'

@@ -1,11 +1,12 @@
 #include "ota_protocol.h"
 #include "Inc_mcu.h"
+#include "ota_request.h"
 
 /* EEPROM 镜像记录首地址：0x8200 为状态标记，后续存放长度和 SUM16。 */
 #define RECORD_BASE 0x8200U
-/* 升级中标记：BEGIN 成功后写入，表示应用尚不可启动。 */
+/* 升级中标记：C3 开始升级后写入，表示应用尚不可启动。 */
 #define MARK_UPDATING 0x5BU
-/* 有效镜像标记：END 校验并提交成功后写入，允许启动应用。 */
+/* 有效镜像标记：C5 校验并提交成功后写入，允许启动应用。 */
 #define MARK_VALID 0xA6U
 
 /* 用 MOVC 读取 Flash 或 EEPROM 映射到程序空间的字节。 */
@@ -74,6 +75,22 @@ unsigned char Ota_HwWrite(unsigned int address, unsigned char value)
     return write_byte(address, value, 0xA5U);
 }
 
+/**
+ * 功能：清除 EEPROM 升级请求，写入后读回确认并恢复原中断状态。
+ * 参数：无。
+ * 返回值：清除成功返回一，失败返回零。
+ */
+unsigned char Ota_HwClearRequest(void)
+{
+    unsigned char interrupt_enabled = GIE;
+    unsigned char cleared;
+
+    GIE_DIS;
+    cleared = write_byte(OTA_REQUEST_ADDRESS, OTA_REQUEST_CLEAR, 0x5AU);
+    GIE = interrupt_enabled;
+    return cleared;
+}
+
 /*
  * 从 EEPROM 单记录读取上次保存的镜像信息。
 
@@ -119,6 +136,11 @@ unsigned char Ota_HwSave(unsigned char state, unsigned int length,
     fields[2] = sum[0];
     fields[3] = sum[1];
 
+    /* 先使旧有效标记失效，掉电时不得误启动已擦写的应用。 */
+    if (write_byte(RECORD_BASE, 0x00U, 0x5AU) == 0U)
+    {
+        return 0U;
+    }
     for (i = 0U; i < 4U; ++i)
     {
         if (write_byte((unsigned int)(RECORD_BASE + 1U + i), fields[i], 0x5AU) == 0U)

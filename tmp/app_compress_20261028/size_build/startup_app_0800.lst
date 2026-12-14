@@ -1,0 +1,103 @@
+A51 MACRO ASSEMBLER  STARTUP_F06_APP_0800                                                 10/28/2026 10:58:28 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.02b
+OBJECT MODULE PLACED IN D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\startup_app_0800.obj
+ASSEMBLER INVOKED BY: D:\Keil_v5\C51\BIN\A51.EXE StartUp\STARTUP_F06_APP_0800.A51 OBJECT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeG
+                      ame_2.5\tmp\app_compress_20261028\size_build\startup_app_0800.obj) PRINT(D:\�۴�\��Ϸ�ֱ�_F03\F062
+                      _TypeGame_2.5\tmp\app_compress_20261028\size_build\startup_app_0800.lst) 
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ; OTA 应用启动入口，绝对地址 0x0800；由 Bootloader 跳转进入。
+                       2     $nomod51 
+                       3     NAME ?C_STARTUP
+                       4     
+                       5     ?C_C51STARTUP SEGMENT CODE
+                       6     ?STACK SEGMENT IDATA
+                       7     
+----                   8     RSEG ?STACK
+0000                   9     DS 1
+                      10     
+                      11     EXTRN CODE (?C_START)
+                      12     PUBLIC ?C_STARTUP
+                      13     
+----                  14     CSEG AT 0800H
+0800 020000   F       15     ?C_STARTUP: LJMP STARTUP1
+                      16     
+----                  17     RSEG ?C_C51STARTUP
+0000                  18     STARTUP1:
+0000 758410           19         MOV 084H,#010H
+0003 78FF             20         MOV R0,#0FFH
+0005 E4               21         CLR A
+0006                  22     IDATALOOP:
+0006 F6               23         MOV @R0,A
+0007 D8FD             24         DJNZ R0,IDATALOOP
+                      25     
+                      26     ; 与原应用启动文件一致，清零 256 字节 XDATA。
+0009 900000           27         MOV DPTR,#0000H
+000C 7F00             28         MOV R7,#00H
+000E 7E01             29         MOV R6,#01H
+0010 E4               30         CLR A
+0011                  31     XDATALOOP:
+0011 F0               32         MOVX @DPTR,A
+0012 A3               33         INC DPTR
+0013 DFFC             34         DJNZ R7,XDATALOOP
+0015 DEFA             35         DJNZ R6,XDATALOOP
+0017 758100   F       36         MOV SP,#?STACK-1
+                      37     
+                      38     ; 与原启动文件一致，载入出厂 HRC 校准值。
+001A 909080           39         MOV DPTR,#09080H
+001D 74A5             40         MOV A,#0A5H
+001F F0               41         MOVX @DPTR,A
+0020 908020           42         MOV DPTR,#08020H
+0023 7400             43         MOV A,#00H
+0025 93               44         MOVC A,@A+DPTR
+0026 909082           45         MOV DPTR,#09082H
+0029 F0               46         MOVX @DPTR,A
+002A 7430             47         MOV A,#030H
+002C 909083           48         MOV DPTR,#09083H
+002F F0               49         MOVX @DPTR,A
+0030 9090F0           50         MOV DPTR,#090F0H
+0033 E0               51         MOVX A,@DPTR
+0034 4480             52         ORL A,#080H
+0036 F0               53         MOVX @DPTR,A
+0037 758AA0           54         MOV 08AH,#0A0H
+003A 908027           55         MOV DPTR,#08027H
+003D 7400             56         MOV A,#00H
+A51 MACRO ASSEMBLER  STARTUP_F06_APP_0800                                                 10/28/2026 10:58:28 PAGE     2
+
+003F 93               57         MOVC A,@A+DPTR
+0040 F58A             58         MOV 08AH,A
+0042 908026           59         MOV DPTR,#08026H
+0045 7400             60         MOV A,#00H
+0047 93               61         MOVC A,@A+DPTR
+0048 F589             62         MOV 089H,A
+004A 909080           63         MOV DPTR,#09080H
+004D 745A             64         MOV A,#05AH
+004F F0               65         MOVX @DPTR,A
+0050 020000   F       66         LJMP ?C_START
+                      67     
+                      68     END
+A51 MACRO ASSEMBLER  STARTUP_F06_APP_0800                                                 10/28/2026 10:58:28 PAGE     3
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+?C_C51STARTUP. . .  C SEG    0053H       REL=UNIT
+?C_START . . . . .  C ADDR   -----       EXT
+?C_STARTUP . . . .  C ADDR   0800H   A   
+?STACK . . . . . .  I SEG    0001H       REL=UNIT
+IDATALOOP. . . . .  C ADDR   0006H   R   SEG=?C_C51STARTUP
+SP . . . . . . . .  D ADDR   0081H   A   
+STARTUP1 . . . . .  C ADDR   0000H   R   SEG=?C_C51STARTUP
+XDATALOOP. . . . .  C ADDR   0011H   R   SEG=?C_C51STARTUP
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

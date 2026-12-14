@@ -1,0 +1,693 @@
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE DATA
+OBJECT MODULE PLACED IN D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\data.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE 1_demo\Project\src\data.c INCDIR(2_CMSIS,Library\Include,1_demo\user_com
+                    -,1_demo\Project\src) OBJECT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\data.obj) PRINT(
+                    -D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\data.lst) OPTIMIZE(9,SIZE) INTVECTOR(0X800)
+
+line level    source
+
+   1          #include "data.h"
+   2          #include "stdio.h"
+   3          #include "key.h"
+   4          
+   5          extern pdata u16 min_cnt;
+   6          extern u8 send_data_len;
+   7          
+   8          pdata u8 data_adc_num1 = 0;
+   9          pdata u8 data_adc_num2 = 0;
+  10          
+  11          pdata u16 Dinput_ADC = 0x00;
+  12          
+  13          pdata u8 mode = 0x01;
+  14          pdata u8 mode_touch_flag = 0x00;
+  15          
+  16          pdata u8 time_status = 0;
+  17          pdata u8 input_status = 1;
+  18          pdata u8 input_status_1 = 1;
+  19          
+  20          void choose_mode_value()
+  21          {
+  22   1      
+  23   1              if (mode_touch_flag)
+  24   1              {
+  25   2                      TMR2_EN;
+  26   2                      time_status = 1; // 按下标志
+  27   2                                                       // printf("CCC\n");
+  28   2              }
+  29   1              else if (time_status)
+  30   1              {
+  31   2                      TMR2_DIS; // 定时器关闭
+  32   2                      min_cnt = 0x00;
+  33   2                      time_status = 0x00;
+  34   2                      input_status = 1;
+  35   2                      input_status_1 = 1;
+  36   2                      // printf("DDD\n");
+  37   2              }
+  38   1      
+  39   1              if (min_cnt > 3 && input_status) // 大于5s
+  40   1              {
+  41   2                      if (mode == 0x01)
+  42   2                      {
+  43   3                              mode = 0x03;
+  44   3                      }
+  45   2                      else if (mode == 0x02)
+  46   2                      {
+  47   3                              mode = 0x04;
+  48   3                      }
+  49   2                      else if (mode == 0x03)
+  50   2                      {
+  51   3                              mode = 0x04;
+  52   3                      }
+  53   2                      else
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 2   
+
+  54   2                      {
+  55   3                              mode = 0x01;
+  56   3                      }
+  57   2      
+  58   2                      mode_touch_flag = 0;
+  59   2                      input_status = 0;
+  60   2                      // printf("EEE\n");
+  61   2              }
+  62   1      
+  63   1              if (mode_touch_flag && (mode != 0x01) && input_status_1)
+  64   1              {
+  65   2                      if (mode == 0x02)
+  66   2                      {
+  67   3                              mode = 0x03;
+  68   3                              // printf("fff\n");
+  69   3                      }
+  70   2                      else if (mode == 0x03)
+  71   2                      {
+  72   3                              mode = 0x02;
+  73   3                              // printf("ggg\n");
+  74   3                      }
+  75   2                      input_status_1 = 0;
+  76   2              }
+  77   1      
+  78   1              mode_touch_flag = 0;
+  79   1      }
+  80          
+  81          void choose_mode(u8 mode_value, u8 xdata *data_buff)
+  82          {
+  83   1      
+  84   1              if (mode_value == 0x01)
+  85   1              {
+  86   2                      Xinput_data_mode(data_buff, 14);
+  87   2              }
+  88   1              else if (mode_value == 0x02)
+  89   1              {
+  90   2                      Dinput_data_mode1(data_buff, 8);
+  91   2              }
+  92   1              else if (mode_value == 0x03)
+  93   1              {
+  94   2                      Dinput_data_mode2(data_buff, 8);
+  95   2              }
+  96   1              else if (mode_value == 0x04)
+  97   1              {
+  98   2                      Android_data_mode(data_buff, 10);
+  99   2              }
+ 100   1              else if (mode_value == 0x05) // PS3
+ 101   1              {
+ 102   2                      // PS3_data_mode(data_buff,10);
+ 103   2                      PS3_data_mode_27(data_buff, 27);
+ 104   2              }
+ 105   1      }
+ 106          void send_data(u8 xdata *data_buff, u8 send_length)
+ 107          {
+ 108   1              u8 i = 0x00;
+ 109   1              u8 CRC = 0x00;
+ 110   1              for (i = 0; i < send_length; i++)
+ 111   1              {
+ 112   2                      CRC ^= data_buff[i];
+ 113   2              }
+ 114   1              UART0_TX_DAT(0xAA);
+ 115   1              UART0_TX_DAT(mode);
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 3   
+
+ 116   1              /* 与 4.2 一致：第三字节是 TURBO 标志，不参与数据区异或校验。 */
+ 117   1              UART0_TX_DAT(continuous_flag);
+ 118   1      
+ 119   1              for (i = 0; i < send_length; i++)
+ 120   1              {
+ 121   2                      UART0_TX_DAT(data_buff[i]);
+ 122   2              }
+ 123   1      
+ 124   1              UART0_TX_DAT(CRC);
+ 125   1      }
+ 126          
+ 127          /* 共用方向帽编码；多方向同时按下时保留原来的覆盖顺序。 */
+ 128          static u8 direction_hat(u8 value)
+ 129          {
+ 130   1              if (key[8]) // 上
+ 131   1              {
+ 132   2                      value = 0x00;
+ 133   2              }
+ 134   1              if (key[10]) // 右
+ 135   1              {
+ 136   2                      value = 0x02;
+ 137   2              }
+ 138   1              if (key[9]) // 下
+ 139   1              {
+ 140   2                      value = 0x04;
+ 141   2              }
+ 142   1              if (key[11]) // 左
+ 143   1              {
+ 144   2                      value = 0x06;
+ 145   2              }
+ 146   1      
+ 147   1              if (key[8] && key[10]) // 上 右
+ 148   1              {
+ 149   2                      value = 0x01;
+ 150   2              }
+ 151   1              if (key[8] && key[11]) // 上 左
+ 152   1              {
+ 153   2                      value = 0x07;
+ 154   2              }
+ 155   1              if (key[9] && key[10]) // 下 右
+ 156   1              {
+ 157   2                      value = 0x03;
+ 158   2              }
+ 159   1              if (key[9] && key[11]) // 下 左
+ 160   1              {
+ 161   2                      value = 0x05;
+ 162   2              }
+ 163   1      
+ 164   1              return value;
+ 165   1      }
+ 166          
+ 167          /* 指针依次指向横轴和纵轴；零输入保留各模式设置的中心值。 */
+ 168          static void left_axes(u8 xdata *data_buff)
+ 169          {
+ 170   1              if (LF)
+ 171   1              {
+ 172   2                      data_buff[1] = 0x80 - LF;
+ 173   2              }
+ 174   1              if (LB)
+ 175   1              {
+ 176   2                      data_buff[1] = 0x7F + LB;
+ 177   2              }
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 4   
+
+ 178   1              if (LR)
+ 179   1              {
+ 180   2                      data_buff[0] = 0x7F + LR;
+ 181   2              }
+ 182   1              if (LL)
+ 183   1              {
+ 184   2                      data_buff[0] = 0x80 - LL;
+ 185   2              }
+ 186   1      }
+ 187          
+ 188          /* 右摇杆与左摇杆保持各自原有的正负方向优先级。 */
+ 189          static void right_axes(u8 xdata *data_buff)
+ 190          {
+ 191   1              if (RF)
+ 192   1              {
+ 193   2                      data_buff[1] = 0x80 - RF;
+ 194   2              }
+ 195   1              if (RB)
+ 196   1              {
+ 197   2                      data_buff[1] = 0x7F + RB;
+ 198   2              }
+ 199   1              if (RR)
+ 200   1              {
+ 201   2                      data_buff[0] = 0x7F + RR;
+ 202   2              }
+ 203   1              if (RL)
+ 204   1              {
+ 205   2                      data_buff[0] = 0x80 - RL;
+ 206   2              }
+ 207   1      }
+ 208          
+ 209          /* 共用双字节轴编码，保留端点处理及负方向最后覆盖的行为。 */
+ 210          static void axis16(u8 xdata *axis, u8 positive, u8 negative)
+ 211          {
+ 212   1              if (positive)
+ 213   1              {
+ 214   2                      axis[1] = positive - 1;
+ 215   2                      if (positive == 0x80)
+ 216   2                      {
+ 217   3                              axis[0] = 0xFF;
+ 218   3                      }
+ 219   2                      else
+ 220   2                      {
+ 221   3                              axis[0] = 0x00;
+ 222   3                      }
+ 223   2              }
+ 224   1              if (negative)
+ 225   1              {
+ 226   2                      axis[0] = 0x00;
+ 227   2                      axis[1] = 0xFF - negative + 1;
+ 228   2              }
+ 229   1      }
+ 230          
+ 231          /* 两种 DInput 使用 4.2 的按钮位定义，不再上报 L1。 */
+ 232          static u8 dinput_buttons(void)
+ 233          {
+ 234   1              u8 value = 0U;
+ 235   1              if (key[1]) // SELECT
+ 236   1              {
+ 237   2                      value |= DEF_SET_BIT4;
+ 238   2              }
+ 239   1              if (key[5]) // START
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 5   
+
+ 240   1              {
+ 241   2                      value |= DEF_SET_BIT5;
+ 242   2              }
+ 243   1      
+ 244   1              if (L2)
+ 245   1              {
+ 246   2                      value |= DEF_SET_BIT2;
+ 247   2              }
+ 248   1      
+ 249   1              if (R2)
+ 250   1              {
+ 251   2                      value |= DEF_SET_BIT3;
+ 252   2              }
+ 253   1      
+ 254   1              if (key[0]) // L1
+ 255   1              {
+ 256   2                      value |= DEF_SET_BIT0;
+ 257   2              }
+ 258   1              if (key[2]) // R1
+ 259   1              {
+ 260   2                      value |= DEF_SET_BIT1;
+ 261   2              }
+ 262   1      
+ 263   1              if (key[4]) // 左摇杆按键
+ 264   1              {
+ 265   2                      value |= DEF_SET_BIT6;
+ 266   2              }
+ 267   1              if (key[6]) // 右摇杆按键
+ 268   1              {
+ 269   2                      value |= DEF_SET_BIT7;
+ 270   2              }
+ 271   1      
+ 272   1              return value;
+ 273   1      }
+ 274          
+ 275          /* 两种 DInput 共用独立 A/B/X/Y 按键编码。 */
+ 276          static u8 dinput_face_buttons(void)
+ 277          {
+ 278   1              u8 value = 0U;
+ 279   1              if (key[15]) // Y
+ 280   1              {
+ 281   2                      value |= DEF_SET_BIT4;
+ 282   2              }
+ 283   1              if (key[3]) // A
+ 284   1              {
+ 285   2                      value |= DEF_SET_BIT6;
+ 286   2              }
+ 287   1              if (key[14]) // B
+ 288   1              {
+ 289   2                      value |= DEF_SET_BIT5;
+ 290   2              }
+ 291   1              if (key[7]) // X
+ 292   1              {
+ 293   2                      value |= DEF_SET_BIT7;
+ 294   2              }
+ 295   1              return value;
+ 296   1      }
+ 297          
+ 298          void Dinput_data_mode1(u8 xdata *data_buff, u8 length)
+ 299          {
+ 300   1              data_buff[0] = 0x80;
+ 301   1              data_buff[1] = 0x80;
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 6   
+
+ 302   1              data_buff[2] = 0x00;
+ 303   1              data_buff[3] = 0x80;
+ 304   1              data_buff[4] = 0x80;
+ 305   1              data_buff[5] = 0x08; // 默认值
+ 306   1      
+ 307   1              // 左摇杆
+ 308   1              left_axes(data_buff + 0);
+ 309   1      
+ 310   1              // 右摇杆
+ 311   1              if (RF == 128) // Y
+ 312   1              {
+ 313   2                      data_buff[5] |= DEF_SET_BIT4;
+ 314   2              }
+ 315   1              if (RB == 128) // A
+ 316   1              {
+ 317   2                      data_buff[5] |= DEF_SET_BIT6;
+ 318   2              }
+ 319   1              if (RR == 128) // B
+ 320   1              {
+ 321   2                      data_buff[5] |= DEF_SET_BIT5;
+ 322   2              }
+ 323   1              if (RL == 128) // X
+ 324   1              {
+ 325   2                      data_buff[5] |= DEF_SET_BIT7;
+ 326   2              }
+ 327   1      
+ 328   1              // 方向按键
+ 329   1              if (key[8]) // 上
+ 330   1              {
+ 331   2                      data_buff[1] = 0x00;
+ 332   2              }
+ 333   1              if (key[10]) // 右
+ 334   1              {
+ 335   2                      data_buff[0] = 0xff;
+ 336   2              }
+ 337   1              if (key[9]) // 下
+ 338   1              {
+ 339   2                      data_buff[1] = 0xff;
+ 340   2              }
+ 341   1              if (key[11]) // 左
+ 342   1              {
+ 343   2                      data_buff[0] = 0x00;
+ 344   2              }
+ 345   1      
+ 346   1              // ABXY
+ 347   1              data_buff[5] |= dinput_face_buttons();
+ 348   1      
+ 349   1              // Other
+ 350   1              data_buff[6] |= dinput_buttons();
+ 351   1      
+ 352   1              send_data(data_buff, length);
+ 353   1              // CLR_data_buff(data_buff,length);
+ 354   1      }
+ 355          
+ 356          void Dinput_data_mode2(u8 xdata *data_buff, u8 length)
+ 357          {
+ 358   1              data_buff[0] = 0x80;
+ 359   1              data_buff[1] = 0x80;
+ 360   1              data_buff[2] = 0x00;
+ 361   1              data_buff[3] = 0x80;
+ 362   1              data_buff[4] = 0x80;
+ 363   1              data_buff[5] = 0x08; // 默认值
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 7   
+
+ 364   1      
+ 365   1              // 左摇杆
+ 366   1              left_axes(data_buff + 0);
+ 367   1      
+ 368   1              // 右遥控
+ 369   1              right_axes(data_buff + 3);
+ 370   1      
+ 371   1              // 方向轮盘
+ 372   1              data_buff[5] = direction_hat(data_buff[5]);
+ 373   1      
+ 374   1              // ABXY
+ 375   1              data_buff[5] |= dinput_face_buttons();
+ 376   1      
+ 377   1              //
+ 378   1              data_buff[6] |= dinput_buttons();
+ 379   1      
+ 380   1              send_data(data_buff, length);
+ 381   1              // CLR_data_buff(data_buff,length);
+ 382   1      }
+ 383          
+ 384          void Xinput_data_mode(u8 xdata *data_buff, u8 length)
+ 385          {
+ 386   1              data_buff[0] = 0x00;
+ 387   1              data_buff[1] = 0x14;
+ 388   1              data_buff[19] = 0x00;
+ 389   1      
+ 390   1              if (key[8]) // 上
+ 391   1              {
+ 392   2                      data_buff[2] |= DEF_SET_BIT0;
+ 393   2              }
+ 394   1              if (key[10]) // 右
+ 395   1              {
+ 396   2                      data_buff[2] |= DEF_SET_BIT3;
+ 397   2              }
+ 398   1              if (key[9]) // 下
+ 399   1              {
+ 400   2                      data_buff[2] |= DEF_SET_BIT1;
+ 401   2              }
+ 402   1              if (key[11]) // 左
+ 403   1              {
+ 404   2                      data_buff[2] |= DEF_SET_BIT2;
+ 405   2              }
+ 406   1      
+ 407   1              if (key[4]) // 左摇杆按键
+ 408   1              {
+ 409   2                      data_buff[2] |= DEF_SET_BIT6;
+ 410   2              }
+ 411   1              if (key[6]) // 右摇杆按键
+ 412   1              {
+ 413   2                      data_buff[2] |= DEF_SET_BIT7;
+ 414   2              }
+ 415   1      
+ 416   1              if (key[1]) // SELECT
+ 417   1              {
+ 418   2                      data_buff[2] |= DEF_SET_BIT5;
+ 419   2              }
+ 420   1              if (key[5]) // START
+ 421   1              {
+ 422   2                      data_buff[2] |= DEF_SET_BIT4;
+ 423   2              }
+ 424   1              if (key[12]) // Mode
+ 425   1              {
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 8   
+
+ 426   2                      data_buff[3] |= DEF_SET_BIT2;
+ 427   2              }
+ 428   1      
+ 429   1              if (L2)
+ 430   1              {
+ 431   2                      data_buff[4] = L2;
+ 432   2              }
+ 433   1              if (R2)
+ 434   1              {
+ 435   2                      data_buff[5] = R2;
+ 436   2              }
+ 437   1      
+ 438   1              if (key[0]) // L1
+ 439   1              {
+ 440   2                      data_buff[3] |= DEF_SET_BIT0;
+ 441   2              }
+ 442   1              if (key[2]) // R1
+ 443   1              {
+ 444   2                      data_buff[3] |= DEF_SET_BIT1;
+ 445   2              }
+ 446   1      
+ 447   1              if (key[15]) // Y
+ 448   1              {
+ 449   2                      data_buff[3] |= DEF_SET_BIT7;
+ 450   2              }
+ 451   1              if (key[3]) // A
+ 452   1              {
+ 453   2                      data_buff[3] |= DEF_SET_BIT4;
+ 454   2              }
+ 455   1              if (key[14]) // B
+ 456   1              {
+ 457   2                      data_buff[3] |= DEF_SET_BIT5;
+ 458   2              }
+ 459   1              if (key[7]) // X
+ 460   1              {
+ 461   2                      data_buff[3] |= DEF_SET_BIT6;
+ 462   2              }
+ 463   1      
+ 464   1              axis16(data_buff + 8, LF, LB);
+ 465   1              axis16(data_buff + 6, LR, LL);
+ 466   1              axis16(data_buff + 12, RF, RB);
+ 467   1              axis16(data_buff + 10, RR, RL);
+ 468   1              send_data(data_buff, length);
+ 469   1      }
+ 470          
+ 471          void Android_data_mode(u8 xdata *data_buff, u8 length)
+ 472          {
+ 473   1              data_buff[1] = 0x80;
+ 474   1              data_buff[2] = 0x80;
+ 475   1              data_buff[3] = 0x80;
+ 476   1              data_buff[4] = 0x80;
+ 477   1      
+ 478   1              data_buff[0] = 0x07;
+ 479   1              data_buff[5] = 0x0F;
+ 480   1              left_axes(data_buff + 1); // 左摇杆
+ 481   1      
+ 482   1              right_axes(data_buff + 3); /// 右摇杆
+ 483   1      
+ 484   1              data_buff[5] = direction_hat(data_buff[5]); // 方向键
+ 485   1      
+ 486   1              if (key[15]) // Y
+ 487   1              {
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 9   
+
+ 488   2                      data_buff[6] |= DEF_SET_BIT4;
+ 489   2              }
+ 490   1              if (key[3]) // A
+ 491   1              {
+ 492   2                      data_buff[6] |= DEF_SET_BIT0;
+ 493   2              }
+ 494   1              if (key[14]) // B
+ 495   1              {
+ 496   2                      data_buff[6] |= DEF_SET_BIT1;
+ 497   2              }
+ 498   1              if (key[7]) // X
+ 499   1              {
+ 500   2                      data_buff[6] |= DEF_SET_BIT3;
+ 501   2              }
+ 502   1      
+ 503   1              if (key[0]) // L1
+ 504   1              {
+ 505   2                      data_buff[6] |= DEF_SET_BIT6;
+ 506   2              }
+ 507   1              if (key[2]) // R1
+ 508   1              {
+ 509   2                      data_buff[6] |= DEF_SET_BIT7;
+ 510   2              }
+ 511   1      
+ 512   1              if (L2)
+ 513   1              {
+ 514   2                      data_buff[7] |= DEF_SET_BIT0;
+ 515   2                      // data_buff[9] = 0xFF;
+ 516   2                      data_buff[9] = L2;
+ 517   2              }
+ 518   1      
+ 519   1              if (R2)
+ 520   1              {
+ 521   2                      data_buff[7] |= DEF_SET_BIT1;
+ 522   2                      // data_buff[8] = 0XFF;
+ 523   2                      data_buff[8] = R2;
+ 524   2              }
+ 525   1      
+ 526   1              if (key[4]) // 左摇杆按键
+ 527   1              {
+ 528   2                      data_buff[7] |= DEF_SET_BIT5;
+ 529   2              }
+ 530   1              if (key[6]) // 右摇杆按键
+ 531   1              {
+ 532   2                      data_buff[7] |= DEF_SET_BIT6;
+ 533   2              }
+ 534   1      
+ 535   1              if (key[12]) // mode按键
+ 536   1              {
+ 537   2                      data_buff[7] |= DEF_SET_BIT4;
+ 538   2              }
+ 539   1              if (key[5]) // START
+ 540   1              {
+ 541   2                      data_buff[7] |= DEF_SET_BIT3;
+ 542   2              }
+ 543   1              if (key[1]) // SELECT
+ 544   1              {
+ 545   2                      data_buff[7] |= DEF_SET_BIT2;
+ 546   2              }
+ 547   1      
+ 548   1              send_data(data_buff, length);
+ 549   1      }
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 10  
+
+ 550          
+ 551          void PS3_data_mode_27(u8 xdata *data_buff, u8 length)
+ 552          {
+ 553   1              // data_buff[6] = 0x80;data_buff[7] = 0x80;data_buff[8] = 0x80;data_buff[9] = 0x80;
+ 554   1              data_buff[20] = 0x02;
+ 555   1              data_buff[22] = 0x02;
+ 556   1              data_buff[24] = 0x02;
+ 557   1              data_buff[26] = 0x02;
+ 558   1              data_buff[2] = 0x0F;
+ 559   1              data_buff[3] = 0x7F;
+ 560   1              data_buff[4] = 0x7F;
+ 561   1              data_buff[5] = 0x7F;
+ 562   1              data_buff[6] = 0x7F;
+ 563   1              if (key[4]) // 左摇杆按键
+ 564   1              {
+ 565   2                      data_buff[1] |= DEF_SET_BIT2;
+ 566   2              }
+ 567   1              if (key[6]) // 右摇杆按键
+ 568   1              {
+ 569   2                      data_buff[1] |= DEF_SET_BIT3;
+ 570   2              }
+ 571   1      
+ 572   1              if (key[1]) // SELECT
+ 573   1              {
+ 574   2                      data_buff[1] |= DEF_SET_BIT0;
+ 575   2              }
+ 576   1              if (key[5]) // START
+ 577   1              {
+ 578   2                      data_buff[1] |= DEF_SET_BIT1;
+ 579   2              }
+ 580   1              if (key[12]) // mode按键
+ 581   1              {
+ 582   2                      data_buff[1] |= DEF_SET_BIT4;
+ 583   2              }
+ 584   1      
+ 585   1              if (key[0]) // L1
+ 586   1              {
+ 587   2                      data_buff[0] |= DEF_SET_BIT4;
+ 588   2                      data_buff[15] = 0xFF;
+ 589   2              }
+ 590   1              if (key[2]) // R1
+ 591   1              {
+ 592   2                      data_buff[0] |= DEF_SET_BIT5;
+ 593   2                      data_buff[16] = 0xFF;
+ 594   2              }
+ 595   1      
+ 596   1              if (L2)
+ 597   1              {
+ 598   2                      data_buff[0] |= DEF_SET_BIT6;
+ 599   2                      data_buff[17] = L2;
+ 600   2              }
+ 601   1              if (R2)
+ 602   1              {
+ 603   2                      data_buff[0] |= DEF_SET_BIT7;
+ 604   2                      data_buff[18] = R2;
+ 605   2              }
+ 606   1      
+ 607   1              // 方向按键
+ 608   1              data_buff[2] = direction_hat(data_buff[2]);
+ 609   1      
+ 610   1              if (key[15]) // Y
+ 611   1              {
+C51 COMPILER V9.52.0.0   DATA                                                              10/28/2026 10:58:27 PAGE 11  
+
+ 612   2                      data_buff[0] |= DEF_SET_BIT3;
+ 613   2              }
+ 614   1              if (key[3]) // A
+ 615   1              {
+ 616   2                      data_buff[0] |= DEF_SET_BIT1;
+ 617   2              }
+ 618   1              if (key[14]) // B
+ 619   1              {
+ 620   2                      data_buff[0] |= DEF_SET_BIT2;
+ 621   2              }
+ 622   1              if (key[7]) // X
+ 623   1              {
+ 624   2                      data_buff[0] |= DEF_SET_BIT0;
+ 625   2              }
+ 626   1              if (key[2]) // R1
+ 627   1              {
+ 628   2                      data_buff[0] |= DEF_SET_BIT5;
+ 629   2                      data_buff[16] = 0xFF;
+ 630   2              }
+ 631   1      
+ 632   1              /* L1、SELECT、START 及模拟扳机与 4.2 一样不编码。 */
+ 633   1      
+ 634   1              left_axes(data_buff + 3); // 左摇杆
+ 635   1      
+ 636   1              right_axes(data_buff + 5); // 右摇杆
+ 637   1      
+ 638   1              send_data(data_buff, length);
+ 639   1      }
+ 640          
+ 641          void CLR_data_buff(u8 xdata *data_buff, u8 length)
+ 642          {
+ 643   1              u8 i = 0;
+ 644   1              for (i = 0; i < length; i++)
+ 645   1              {
+ 646   2                      data_buff[i] = 0x00;
+ 647   2              }
+ 648   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   2106    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      9    ----
+   DATA SIZE        =   ----      21
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,57 @@
+C51 COMPILER V9.52.0.0   BOOT_STARTUP                                                      10/29/2026 18:50:16 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE BOOT_STARTUP
+OBJECT MODULE PLACED IN .\keil_build\boot_startup.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE boot_startup.c OMF2 BROWSE INCDIR(.;..\2_CMSIS;..\Library\Include) DEBUG
+                    - PRINT(.\ota_app_build\boot_startup.lst) TABS(2) OBJECT(.\keil_build\boot_startup.obj)
+
+line level    source
+
+   1          #include "boot_startup.h"
+   2          
+   3          static unsigned char pin_hold;
+   4          
+   5          void Boot_StartupInit(void)
+   6          {
+   7   1          pin_hold = 0U;
+   8   1      }
+   9          
+  10          /* TURBO 的 P14 高电平经约 20 ms 复查后，锁存硬件请求，不修改 EEPROM。 */
+  11          void Boot_StartupSample(unsigned char request_active)
+  12          {
+  13   1          if (request_active != 0U)
+  14   1          {
+  15   2              pin_hold = 1U;
+  16   2          }
+  17   1      }
+  18          
+  19          unsigned char Boot_StartupCanJump(unsigned char app_valid,
+  20                                            unsigned char handshake)
+  21          {
+  22   1          return (unsigned char)(app_valid != 0U && handshake == 0U);
+  23   1      }
+  24          
+  25          unsigned char Boot_StartupCanJump_by_pin(unsigned char app_valid)
+  26          {
+  27   1          /* 未确认硬件请求且应用有效才允许启动。 */
+  28   1          return (unsigned char)(pin_hold == 0U && app_valid != 0U);
+  29   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     38    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      1    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+   EDATA SIZE       =   ----    ----
+   HDATA SIZE       =   ----    ----
+   XDATA CONST SIZE =   ----    ----
+   FAR CONST SIZE   =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

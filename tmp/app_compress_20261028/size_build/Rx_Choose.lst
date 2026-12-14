@@ -1,0 +1,112 @@
+C51 COMPILER V9.52.0.0   RX_CHOOSE                                                         10/28/2026 10:58:28 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE RX_CHOOSE
+OBJECT MODULE PLACED IN D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Rx_Choose.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE 1_demo\Project\src\Rx_Choose.c INCDIR(2_CMSIS,Library\Include,1_demo\use
+                    -r_com,1_demo\Project\src) OBJECT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Rx_Choose.o
+                    -bj) PRINT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Rx_Choose.lst) OPTIMIZE(9,SIZE) IN
+                    -TVECTOR(0X800)
+
+line level    source
+
+   1          #include "Rx_Choose.h"
+   2          #include "Motor_Pwm.h"
+   3          #include "data.h"
+   4          #include "YG_adc_num.h"
+   5          #include "Init.h"
+   6          #include "conmonct_light.h"
+   7          
+   8          extern u8 conmonct_frist;
+   9          extern u8 Rx_data_buff[5];
+  10          extern u8 Rx_cnt;
+  11          extern u8 Rx_flag;
+  12          extern u8 pwm_status;
+  13          
+  14          u8 L_motor_num = 0x00;
+  15          u8 R_motor_num = 0x00;
+  16          
+  17          u8 before_light = 0;
+  18          
+  19          void Reason_Rx_Data_Choose_Funtion(void)
+  20          {
+  21   1      
+  22   1              if (Rx_data_buff[0] == Headle_Value && Rx_data_buff[4] == End_Value)
+  23   1              {
+  24   2                      if (Rx_data_buff[1] == 0x78) // AN
+  25   2                      {
+  26   3                              Rx_flag = 2;
+  27   3                              mode = 0x04;
+  28   3                              // UART0_TX_DAT(0xDD);
+  29   3                              // UART0_TX_DAT(0xDD);
+  30   3                              conmonct_wait_light_disable();
+  31   3                      }
+  32   2                      else if (Rx_data_buff[1] == 0x56) // PS
+  33   2                      {
+  34   3                              Rx_flag = 1;
+  35   3                              mode = 0x05;
+  36   3                              // UART0_TX_DAT(0xDD);
+  37   3                              // UART0_TX_DAT(0xDD);
+  38   3                              conmonct_wait_light_disable();
+  39   3                      }
+  40   2                      else if (Rx_data_buff[1] == 0x12) // X
+  41   2                      {
+  42   3                              Rx_flag = 2;
+  43   3                              mode = 0x01;
+  44   3                              // UART0_TX_DAT(0xDD);
+  45   3                              // UART0_TX_DAT(0xDD);
+  46   3                              conmonct_wait_light_disable();
+  47   3                      }
+  48   2                      else if (Rx_data_buff[1] == 0xCC) // 与 4.2 一致：禁用发送
+  49   2                      {
+  50   3                              Rx_flag = 0;
+  51   3                              mode = 0x00;
+  52   3                              conmonct_frist = 0;
+C51 COMPILER V9.52.0.0   RX_CHOOSE                                                         10/28/2026 10:58:28 PAGE 2   
+
+  53   3                              TMR3_DIS;
+  54   3                              TMR1_EN;
+  55   3                              conmonct_wait_light_enable(wait_light_type);
+  56   3                              // UART0_TX_DAT(0xDD);
+  57   3                              // UART0_TX_DAT(0xDD);
+  58   3                      }
+  59   2                      else if (Rx_data_buff[1] == 0x34) // D1
+  60   2                      {
+  61   3      
+  62   3                              Rx_flag = 2;
+  63   3                              mode = 0x02;
+  64   3                              // UART0_TX_DAT(mode);
+  65   3                              // UART0_TX_DAT(0xDD);
+  66   3                              conmonct_wait_light_disable();
+  67   3                      }
+  68   2                      else if (Rx_data_buff[1] == 0x9A) // D2
+  69   2                      {
+  70   3                              Rx_flag = 2;
+  71   3                              mode = 0x03;
+  72   3                              // UART0_TX_DAT(mode);
+  73   3                              // UART0_TX_DAT(0xDD);
+  74   3                              conmonct_wait_light_disable();
+  75   3                      }
+  76   2      
+  77   2                      /* 与 4.2 一致：参数字节不再触发旧版连接及闪灯流程。 */
+  78   2      
+  79   2                      // UART0_TX_DAT(0xDD);
+  80   2                      // UART0_TX_DAT(0xDD);
+  81   2      
+  82   2                      Rx_data_buff[4] = 0x00;
+  83   2              }
+  84   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    114    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      3    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

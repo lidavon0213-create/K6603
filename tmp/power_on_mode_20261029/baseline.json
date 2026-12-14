@@ -1,0 +1,7 @@
+{
+  "1_demo\\Project\\src\\main.c": "1da04a3f396a06e3ad0859ab6ad784d0441272bdfad7d2c42ca29367d5ba6b31",
+  "1_demo\\Project\\src\\key.c": "5f75ddf4309d8c0457c88b149630d7947b4dfc16f96fb2cb6ecec28373b244fc",
+  "1_demo\\Project\\src\\data.c": "64a6c3347b8f504816668b544f592aa60ee225c227851ab171b8fbd1f9bc8644",
+  "1_demo\\Project\\prj\\test_uart.uvproj": "58bb97f0afd5a29f3bc8ae405f46ede1a37d2730541049a0f0aa51d452142c45",
+  "bootloader\\keil_build\\f06_bootloader.hex": "5331d7eb8abadb5fdbafef755436e83409f312319d1ccb3ced1fe874e64e2dfd"
+}

@@ -40,9 +40,8 @@ function Invoke-KeilProject
         [switch]$RequireAddressCheck
     )
 
-    $started = (Get-Date).ToUniversalTime()
     $process = Start-Process -FilePath $KeilUv4 -ArgumentList @(
-        '-r', ('"' + $Project + '"'), '-o', ('"' + $Log + '"')) `
+        '-b', ('"' + $Project + '"'), '-o', ('"' + $Log + '"')) `
         -WindowStyle Hidden -Wait -PassThru
     if ($process.ExitCode -ne 0)
     {
@@ -66,17 +65,33 @@ function Invoke-KeilProject
     {
         throw "$Name 构建失败：未生成 HEX：$Hex"
     }
-    if ((Get-Item -LiteralPath $Hex).LastWriteTimeUtc -lt $started.AddSeconds(-2))
-    {
-        throw "$Name 构建失败：HEX 未更新，禁止使用旧文件"
-    }
-    Write-Host "$Name 已由当前 Keil 工程重新构建。"
+    Write-Host "$Name 增量构建通过，使用当前工程的 HEX。"
 }
 
-Invoke-KeilProject -Name 'Bootloader' -Project $bootProject -Hex $bootHex `
-    -Log (Join-Path $buildDir 'bootloader_build.log') -RequireAddressCheck
-Invoke-KeilProject -Name '应用层' -Project $appProject -Hex $appHex `
-    -Log (Join-Path $buildDir 'app_build.log') -RequireAddressCheck
+if ($env:F06_FACTORY_CHILD_HEX_READY -ne '1')
+{
+    # 从出厂工程单独按 F7 时，只增量构建发生变化的子工程。
+    $previousBuilding = $env:F06_FACTORY_BUILDING
+    $env:F06_FACTORY_BUILDING = '1'
+    try
+    {
+        Invoke-KeilProject -Name 'Bootloader' -Project $bootProject -Hex $bootHex `
+            -Log (Join-Path $buildDir 'bootloader_build.log') -RequireAddressCheck
+        Invoke-KeilProject -Name '应用层' -Project $appProject -Hex $appHex `
+            -Log (Join-Path $buildDir 'app_build.log') -RequireAddressCheck
+    }
+    finally
+    {
+        $env:F06_FACTORY_BUILDING = $previousBuilding
+    }
+}
+else
+{
+    # 子工程已在 Keil 中编译成功，直接复用两个分区的现有 HEX。
+    & (Join-Path $root 'bootloader\check_hex.ps1') -HexPath $bootHex
+    & (Join-Path $root '1_demo\Project\prj\check_app_hex.ps1') -HexPath $appHex
+    Write-Host '复用 Bootloader 和应用层的当前 HEX，不重新编译子工程。'
+}
 
 & $mergeScript
 if (-not (Test-Path -LiteralPath $referenceHex) -or

@@ -1,0 +1,20 @@
+Rebuild target 'f06_factory_combined'
+User command #1: powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\build_factory.ps1"
+Keil 工程目录和构建目录的配置字文件已同步。
+HEX 地址检查通过：0x0000～0x07F3，均在 0x0000～0x07FF 内。
+应用 HEX 地址检查通过：0x0800～0x1CF0，未覆盖 Bootloader。
+复用 Bootloader 和应用层的当前 HEX，不重新编译子工程。
+合并通过：Bootloader 0x0000～0x07F3；应用 0x0800～0x1CF0。
+合并参考 HEX：D:\蜜创\游戏手柄_F03\F062_TypeGame_3.4\factory\factory_build\factory_reference.ref
+完整 BIN：D:\蜜创\游戏手柄_F03\F062_TypeGame_3.4\factory\factory_build\f06_factory_combined.bin（8192 字节，空洞填 FF）
+注意：文件只包含主 Flash，不包含 EEPROM 0x8200 或芯片配置字。
+汇编输入已准备好，Keil 将据此生成可直接下载的合并 HEX。
+assembling factory_image.a51...
+linking...
+Program Size: data=8.0 xdata=0 const=0 code=7365
+creating hex file from ".\factory_build\f06_factory_combined"...
+User command #1: powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\verify_factory_hex.ps1"
+Keil 配置字文件检查通过。
+出厂 HEX 校验通过：7365 字节与两个 Keil 工程的当前构建完全一致，可供 F8 下载。
+".\factory_build\f06_factory_combined" - 0 Error(s), 0 Warning(s).
+Build Time Elapsed:  00:00:04

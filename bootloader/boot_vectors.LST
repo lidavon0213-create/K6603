@@ -1,4 +1,4 @@
-A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/17/2026 09:58:15 PAGE     1
+A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/19/2026 15:02:28 PAGE     1
 
 
 MACRO ASSEMBLER A51 V8.02b
@@ -65,7 +65,7 @@ LOC  OBJ            LINE     SOURCE
 002D 54C0             56         ANL A,#0C0H
 002F 6007             57         JZ BOOT_UART_GOOD
 0031 750001   F       58         MOV BOOT_RXFAULT,#01H
-A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/17/2026 09:58:15 PAGE     2
+A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/19/2026 15:02:28 PAGE     2
 
 0034 E5D6             59         MOV A,0D6H
 0036 8029             60         SJMP BOOT_UART_DONE
@@ -103,7 +103,7 @@ LOC  OBJ            LINE     SOURCE
 006B 32               92         RETI
                       93     
                       94     END
-A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/17/2026 09:58:15 PAGE     3
+A51 MACRO ASSEMBLER  BOOT_VECTORS                                                         10/19/2026 15:02:28 PAGE     3
 
 SYMBOL TABLE LISTING
 ------ ----- -------

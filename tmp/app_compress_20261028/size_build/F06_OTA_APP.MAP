@@ -1,0 +1,811 @@
+LX51 LINKER/LOCATER V4.66.1.0                                                           10/28/2026  10:58:28  PAGE 1
+
+
+LX51 LINKER/LOCATER V4.66.1.0, INVOKED BY:
+D:\KEIL_V5\C51\BIN\LX51.EXE D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\STARTUP_APP_0800
+>> .OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_UART0.OBJ, D:\蜜创\游戏手柄_F03
+>> \F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\USER_COM.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_
+>> COMPRESS_20261028\SIZE_BUILD\MAIN.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\IN
+>> T.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\DATA.OBJ, D:\蜜创\游戏手柄_F03\F06
+>> 2_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\INIT.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS
+>> _20261028\SIZE_BUILD\KEY.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\TIME.OBJ, D
+>> :\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\YG_ADC_NUM.OBJ, D:\蜜创\游戏手柄_F03\F062_
+>> TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_ADC.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRES
+>> S_20261028\SIZE_BUILD\LIB_PWM0.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_P
+>> WM2.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\CONMONCT_LIGHT.OBJ, D:\蜜创\游戏
+>> 手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\RX_CHOOSE.OBJ, D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5
+>> \TMP\APP_COMPRESS_20261028\SIZE_BUILD\MOTOR_PWM.OBJ TO D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_202610
+>> 28\SIZE_BUILD\F06_OTA_APP CLASSES (CODE (C:0800H-C:1FFFH), CONST (C:0800H-C:1FFFH), XDATA (X:0000H-X:00FFH)) REMOVEUN
+>> USED
+
+
+CPU MODE:     8051 MODE
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\STARTUP_APP_0800.OBJ (?C_STARTUP)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_UART0.OBJ (LIB_UART0)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\USER_COM.OBJ (USER_COM)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\MAIN.OBJ (MAIN)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\INT.OBJ (INT)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\DATA.OBJ (DATA)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\INIT.OBJ (INIT)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\KEY.OBJ (KEY)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\TIME.OBJ (TIME)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\YG_ADC_NUM.OBJ (YG_ADC_NUM)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_ADC.OBJ (LIB_ADC)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_PWM0.OBJ (LIB_PWM0)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\LIB_PWM2.OBJ (LIB_PWM2)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\CONMONCT_LIGHT.OBJ (CONMONCT_LIGHT)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\RX_CHOOSE.OBJ (RX_CHOOSE)
+         COMMENT TYPE 1: C51 Compiler
+  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\MOTOR_PWM.OBJ (MOTOR_PWM)
+         COMMENT TYPE 1: C51 Compiler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?ULDIV)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?CCASE)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (PRINTF)
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 2
+
+
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDOPTR)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTPTR)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+  D:\KEIL_V5\C51\LIB\C51S.LIB (?C?PLDIIDATA)
+         COMMENT TYPE 1: A51 / ASM51 Assembler
+
+
+ACTIVE MEMORY CLASSES OF MODULE:  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\F06_OTA_AP
+>> P (?C_STARTUP)
+
+BASE        START       END         USED      MEMORY CLASS
+==========================================================
+C:000000H   C:000800H   C:001FFFH   0015E7H   CODE
+C:000000H   C:000800H   C:001FFFH             CONST
+X:000000H   X:000000H   X:0000FFH   00003AH   XDATA
+I:000000H   I:000000H   I:0000FFH   000001H   IDATA
+I:000000H   I:000000H   I:00007FH   00003AH   DATA
+X:000000H   X:000000H   X:0000FFH   000017H   PDATA
+I:000020H.0 I:000020H.0 I:00002FH.7           BIT
+
+
+MEMORY MAP OF MODULE:  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\F06_OTA_APP (?C_START
+>> UP)
+
+
+START     STOP      LENGTH    ALIGN  RELOC    MEMORY CLASS   SEGMENT NAME
+=========================================================================
+
+* * * * * * * * * * *   D A T A   M E M O R Y   * * * * * * * * * * * * *
+000000H   000007H   000008H   ---    AT..     DATA           "REG BANK 0"
+000008H   00001AH   000013H   BYTE   UNIT     DATA           _DATA_GROUP_
+00001BH   000027H   00000DH   BYTE   UNIT     DATA           ?DT?INT
+000028H   00002DH   000006H   BYTE   UNIT     DATA           ?DT?CONMONCT_LIGHT
+00002EH   000031H   000004H   BYTE   UNIT     DATA           ?DT?MOTOR_PWM
+000032H   000034H   000003H   BYTE   UNIT     DATA           ?DT?RX_CHOOSE
+000035H   000036H   000002H   BYTE   UNIT     DATA           ?DT?INIT
+000037H   000038H   000002H   BYTE   UNIT     DATA           ?DT?YG_ADC_NUM
+000039H   000039H   000001H   BYTE   UNIT     DATA           ?DT?MAIN
+00003AH   00003AH   000001H   BYTE   UNIT     IDATA          ?STACK
+
+* * * * * * * * * * *   C O D E   M E M O R Y   * * * * * * * * * * * * *
+000800H   000802H   000003H   ---    OFFS..   CODE           ?CO??C_STARTUP?0
+000803H   000805H   000003H   ---    OFFS..   CODE           ?CO?INT?4
+000806H   000812H   00000DH   BYTE   UNIT     CODE           ?PR?CONMONCT_WAIT_LIGHT_DISABLE?CONMONCT_LIGHT
+000813H   000815H   000003H   ---    OFFS..   CODE           ?CO?INT?1
+000816H   000838H   000023H   BYTE   UNIT     CODE           ?PR?_DELAY_1MS?USER_COM
+000839H   000839H   000001H   BYTE   UNIT     CODE           ?PR?INT0INTERRUPT?INT
+00083AH   00083AH   000001H   ---    ---      **GAP**
+00083BH   00083DH   000003H   ---    OFFS..   CODE           ?CO?INT?2
+00083EH   000842H   000005H   ---    ---      **GAP**
+000843H   000845H   000003H   ---    OFFS..   CODE           ?CO?INT?3
+000846H   000850H   00000BH   BYTE   UNIT     CODE           ?PR?_UART0_BRR_WR?LIB_UART0
+000851H   000852H   000002H   ---    ---      **GAP**
+000853H   000855H   000003H   ---    OFFS..   CODE           ?CO?INT?0
+000856H   000AFCH   0002A7H   BYTE   UNIT     CODE           ?C?LIB_CODE
+000AFDH   000C6CH   000170H   BYTE   UNIT     CODE           ?PR?_PS3_DATA_MODE_27?DATA
+000C6DH   000DC4H   000158H   BYTE   UNIT     CODE           ?PR?_XINPUT_DATA_MODE?DATA
+000DC5H   000EE4H   000120H   BYTE   UNIT     CODE           ?PR?_ANDROID_DATA_MODE?DATA
+000EE5H   000FD7H   0000F3H   BYTE   UNIT     CODE           ?PR?_COUNT_ADC_PERCENT?YG_ADC_NUM
+000FD8H   0010BBH   0000E4H   BYTE   UNIT     CODE           ?PR?KEY_INIT?KEY
+0010BCH   00118EH   0000D3H   BYTE   UNIT     CODE           ?C_C51STARTUP
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 3
+
+
+00118FH   001253H   0000C5H   BYTE   UNIT     CODE           ?PR?DATA
+001254H   001310H   0000BDH   BYTE   UNIT     CODE           ?C_INITSEG
+001311H   0013BAH   0000AAH   BYTE   UNIT     CODE           ?PR?_DINPUT_DATA_MODE1?DATA
+0013BBH   001455H   00009BH   BYTE   UNIT     CODE           ?PR?_TRIGGER_PERCENT_L2?YG_ADC_NUM
+001456H   0014E1H   00008CH   BYTE   UNIT     CODE           ?PR?CHOOSE_MODE_VALUE?DATA
+0014E2H   00156BH   00008AH   BYTE   UNIT     CODE           ?PR?CHECK_FUNCTION_SHOULDER?KEY
+00156CH   0015F1H   000086H   BYTE   UNIT     CODE           ?PR?KEY_JOYSTICK_CHOOSE?KEY
+0015F2H   00166AH   000079H   BYTE   UNIT     CODE           ?PR?_TRIGGER_PERCENT_R2?YG_ADC_NUM
+00166BH   0016E0H   000076H   BYTE   UNIT     CODE           ?PR?_KEY_JOYSTICK?YG_ADC_NUM
+0016E1H   001752H   000072H   BYTE   UNIT     CODE           ?PR?REASON_RX_DATA_CHOOSE_FUNTION?RX_CHOOSE
+001753H   0017C3H   000071H   BYTE   UNIT     CODE           ?PR?CHECK_DIRECTION_MODE?KEY
+0017C4H   00181EH   00005BH   BYTE   UNIT     CODE           ?PR?_DINPUT_DATA_MODE2?DATA
+00181FH   001878H   00005AH   BYTE   UNIT     CODE           ?PR?INT5INTERRUPT?INT
+001879H   0018C9H   000051H   BYTE   UNIT     CODE           ?PR?_DIRECTION_HAT?DATA
+0018CAH   001917H   00004EH   BYTE   UNIT     CODE           ?PR?_CONTROL_LIGHT?INIT
+001918H   001964H   00004DH   BYTE   UNIT     CODE           ?PR?_CHOOSE_MODE?DATA
+001965H   0019B0H   00004CH   BYTE   UNIT     CODE           ?PR?MAIN?MAIN
+0019B1H   0019FBH   00004BH   BYTE   UNIT     CODE           ?PR?_SEND_DATA?DATA
+0019FCH   001A45H   00004AH   BYTE   UNIT     CODE           ?PR?DINPUT_BUTTONS?DATA
+001A46H   001A8FH   00004AH   BYTE   UNIT     CODE           ?PR?KEY_CONTROL_CHOOSE?KEY
+001A90H   001AD6H   000047H   BYTE   UNIT     CODE           ?PR?_CONMONCT_WAIT_LIGHT_ENABLE?CONMONCT_LIGHT
+001AD7H   001B19H   000043H   BYTE   UNIT     CODE           ?PR?SYSTEM_INIT?INIT
+001B1AH   001B5AH   000041H   BYTE   UNIT     CODE           ?PR?CONMONCT_LIGHT
+001B5BH   001B8EH   000034H   BYTE   UNIT     CODE           ?PR?_AXIS16?DATA
+001B8FH   001BC1H   000033H   BYTE   UNIT     CODE           ?PR?PORT_INIT?INIT
+001BC2H   001BF2H   000031H   BYTE   UNIT     CODE           ?PR?CHOOSE_FIRST_DATA?YG_ADC_NUM
+001BF3H   001C20H   00002EH   BYTE   UNIT     CODE           ?PR?INT3INTERRUPT?INT
+001C21H   001C4DH   00002DH   BYTE   UNIT     CODE           ?PR?_LEFT_AXES?DATA
+001C4EH   001C7AH   00002DH   BYTE   UNIT     CODE           ?PR?_RIGHT_AXES?DATA
+001C7BH   001CA0H   000026H   BYTE   UNIT     CODE           ?PR?DINPUT_FACE_BUTTONS?DATA
+001CA1H   001CBFH   00001FH   BYTE   UNIT     CODE           ?PR?TIM3_INIT?INIT
+001CC0H   001CDDH   00001EH   BYTE   UNIT     CODE           ?PR?INIT
+001CDEH   001CFBH   00001EH   BYTE   UNIT     CODE           ?CO?KEY
+001CFCH   001D17H   00001CH   BYTE   UNIT     CODE           ?PR?ADC_INIT?INIT
+001D18H   001D31H   00001AH   BYTE   UNIT     CODE           ?PR?INT1INTERRUPT?INT
+001D32H   001D4BH   00001AH   BYTE   UNIT     CODE           ?PR?TIM2_INIT?INIT
+001D4CH   001D63H   000018H   BYTE   UNIT     CODE           ?PR?CLEAR_KEY?KEY
+001D64H   001D7AH   000017H   BYTE   UNIT     CODE           ?PR?TIM1_INIT?INIT
+001D7BH   001D90H   000016H   BYTE   UNIT     CODE           ?PR?UART0_RX8_DAT?LIB_UART0
+001D91H   001DA6H   000016H   BYTE   UNIT     CODE           ?PR?INT2INTERRUPT?INT
+001DA7H   001DBBH   000015H   BYTE   UNIT     CODE           ?PR?UART_INIT?INIT
+001DBCH   001DCFH   000014H   BYTE   UNIT     CODE           ?PR?_INITIAL_AXIS?YG_ADC_NUM
+001DD0H   001DDEH   00000FH   BYTE   UNIT     CODE           ?PR?ADC_DATA_RD?LIB_ADC
+001DDFH   001DE8H   00000AH   BYTE   UNIT     CODE           ?PR?KEY
+001DE9H   001DEEH   000006H   BYTE   UNIT     CODE           ?PR?_UART0_TX_DAT?LIB_UART0
+
+* * * * * * * * * * *  X D A T A   M E M O R Y  * * * * * * * * * * * * *
+000000H   00000BH   00000CH   BYTE   INPAGE   PDATA          ?PD?YG_ADC_NUM
+00000CH   000014H   000009H   BYTE   INPAGE   PDATA          ?PD?DATA
+000015H   000016H   000002H   BYTE   INPAGE   PDATA          ?PD?MAIN
+000017H   000034H   00001EH   BYTE   UNIT     XDATA          _XDATA_GROUP_
+000035H   000050H   00001CH   BYTE   UNIT     XDATA          ?XD?KEY
+
+* * * * * * * * *   R E M O V E D     S E G M E N T S   * * * * * * * *
+   *DEL*:           00000FH   BYTE   UNIT     CODE           ?PR?UART0_BRR_RD?LIB_UART0
+   *DEL*:           000013H   BYTE   UNIT     CODE           ?PR?UART0_RX9_DAT?LIB_UART0
+   *DEL*:           000006H   BYTE   UNIT     CODE           ?PR?_PUTCHAR?LIB_UART0
+   *DEL*:           000052H   BYTE   UNIT     CODE           ?PR?_KEY_AND_DIS?USER_COM
+   *DEL*:           000002H   BYTE   UNIT     DATA           ?DT?_KEY_AND_DIS?USER_COM
+   *DEL*:           00001DH   BYTE   UNIT     CODE           ?PR?_P07_P04_DIS?USER_COM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?_P07_P04_DIS?USER_COM
+   *DEL*:           00001CH   BYTE   UNIT     CODE           ?PR?_P1_STEP_DIS?USER_COM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?_P1_STEP_DIS?USER_COM
+   *DEL*:           00003DH   BYTE   UNIT     CODE           ?PR?KEY_BIT?USER_COM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?KEY_BIT?USER_COM
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 4
+
+
+   *DEL*:           00003DH   BYTE   UNIT     CODE           ?PR?KEY2_BIT?USER_COM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?KEY2_BIT?USER_COM
+   *DEL*:           000009H   BYTE   UNIT     CODE           ?PR?USER_COM
+   *DEL*:           000015H   BYTE   UNIT     CODE           ?PR?_CLR_DATA_BUFF?DATA
+   *DEL*:           00005FH   BYTE   UNIT     CODE           ?PR?CLR_PORT?INIT
+   *DEL*:           00001CH   BYTE   UNIT     CODE           ?PR?CHECK_PS3ORXINPUT?INIT
+   *DEL*:           000001H   BYTE   UNIT     CODE           ?PR?LIGHT_WATER?INIT
+   *DEL*:           00001FH   BYTE   UNIT     CODE           ?PR?TIME_INIT?TIME
+   *DEL*:           000092H   BYTE   UNIT     CODE           ?PR?TRIGGER_FRIST_VALUE?YG_ADC_NUM
+   *DEL*:           000009H   BYTE   UNIT     DATA           ?DT?TRIGGER_FRIST_VALUE?YG_ADC_NUM
+   *DEL*:           000042H   BYTE   UNIT     CODE           ?PR?TEXT_P05_AD?YG_ADC_NUM
+   *DEL*:           000002H   BYTE   UNIT     DATA           ?DT?TEXT_P05_AD?YG_ADC_NUM
+   *DEL*:           000079H   BYTE   UNIT     CODE           ?PR?CHECK_P05_AD_BEFORE?YG_ADC_NUM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?CHECK_P05_AD_BEFORE?YG_ADC_NUM
+   *DEL*:           00005DH   BYTE   UNIT     CODE           ?PR?CHECK_P05_AD?YG_ADC_NUM
+   *DEL*:           000001H   BYTE   UNIT     DATA           ?DT?CHECK_P05_AD?YG_ADC_NUM
+   *DEL*:           000004H   BYTE   UNIT     CODE           ?CO?YG_ADC_NUM
+   *DEL*:           000023H   BYTE   UNIT     CODE           ?PR?YG_ADC_NUM
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?_PWM0_R0_WR?LIB_PWM0
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?_PWM0_R1_WR?LIB_PWM0
+   *DEL*:           000008H   BYTE   UNIT     CODE           ?PR?PWM0_R0_RD?LIB_PWM0
+   *DEL*:           000008H   BYTE   UNIT     CODE           ?PR?PWM0_R1_RD?LIB_PWM0
+   *DEL*:           000003H   BYTE   UNIT     CODE           ?PR?_PWM0_DT_WR?LIB_PWM0
+   *DEL*:           000003H   BYTE   UNIT     CODE           ?PR?PWM0_DT_RD?LIB_PWM0
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?LIB_PWM0
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?_PWM2_R0_WR?LIB_PWM2
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?_PWM2_R1_WR?LIB_PWM2
+   *DEL*:           000008H   BYTE   UNIT     CODE           ?PR?PWM2_R0_RD?LIB_PWM2
+   *DEL*:           000008H   BYTE   UNIT     CODE           ?PR?PWM2_R1_RD?LIB_PWM2
+   *DEL*:           000003H   BYTE   UNIT     CODE           ?PR?_PWM2_DT_WR?LIB_PWM2
+   *DEL*:           000003H   BYTE   UNIT     CODE           ?PR?PWM2_DT_RD?LIB_PWM2
+   *DEL*:           00000BH   BYTE   UNIT     CODE           ?PR?LIB_PWM2
+   *DEL*:           000030H   BYTE   UNIT     CODE           ?PR?AD_JUDGE?CONMONCT_LIGHT
+   *DEL*:           000092H   BYTE   UNIT     CODE           ?PR?CONMONCT_LIGHT_INIT?CONMONCT_LIGHT
+   *DEL*:           00000DH   BYTE   UNIT     CODE           ?PR?PWM0_INIT?MOTOR_PWM
+   *DEL*:           000037H   BYTE   UNIT     CODE           ?PR?PWM2_INIT?MOTOR_PWM
+   *DEL*:           000026H   BYTE   UNIT     CODE           ?PR?_LMOTORCONTROL_PWM2?MOTOR_PWM
+   *DEL*:           000023H   BYTE   UNIT     CODE           ?PR?_RMOTORCONTROL_PWM0?MOTOR_PWM
+   *DEL*:           00000EH   BYTE   UNIT     CODE           ?PR?PWM_TEXT?MOTOR_PWM
+   *DEL*:           000045H   BYTE   UNIT     CODE           ?PR?MOTOR_PWM
+   *DEL*:           00035CH   BYTE   UNIT     CODE           ?PR?PRINTF?PRINTF
+   *DEL*:           000014H   BYTE   UNIT     DATA           ?DT?PRINTF?PRINTF
+   *DEL*:           000001H.1 BIT    UNIT     BIT            ?BI?PRINTF?PRINTF
+
+
+
+OVERLAY MAP OF MODULE:   D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\F06_OTA_APP (?C_STA
+>> RTUP)
+
+
+FUNCTION/MODULE                               DATA_GROUP   XDATA_GROUP
+--> CALLED FUNCTION/MODULE                    START  STOP  START  STOP
+======================================================================
+?C_C51STARTUP                                 ----- -----  ----- -----
+  +--> MAIN/MAIN
+  +--> ?C_INITSEG
+
+MAIN/MAIN                                     0008H 000BH  ----- -----
+  +--> SYSTEM_INIT/INIT
+  +--> PORT_INIT/INIT
+  +--> UART_INIT/INIT
+  +--> KEY_INIT/KEY
+  +--> ADC_INIT/INIT
+  +--> TIM1_INIT/INIT
+  +--> TIM2_INIT/INIT
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 5
+
+
+  +--> TIM3_INIT/INIT
+  +--> CHOOSE_FIRST_DATA/YG_ADC_NUM
+  +--> REASON_RX_DATA_CHOOSE_FUNTION/RX_CHOOSE
+  +--> CHOOSE_MODE_VALUE/DATA
+  +--> KEY_CONTROL_CHOOSE/KEY
+  +--> _CONMONCT_WAIT_LIGHT_ENABLE/CONMONCT_LIGHT
+
+SYSTEM_INIT/INIT                              ----- -----  ----- -----
+  +--> _DELAY_1MS/USER_COM
+
+_DELAY_1MS/USER_COM                           ----- -----  ----- -----
+
+PORT_INIT/INIT                                ----- -----  ----- -----
+
+UART_INIT/INIT                                ----- -----  ----- -----
+  +--> _UART0_BRR_WR/LIB_UART0
+
+_UART0_BRR_WR/LIB_UART0                       ----- -----  ----- -----
+
+KEY_INIT/KEY                                  ----- -----  ----- -----
+
+ADC_INIT/INIT                                 ----- -----  ----- -----
+  +--> _DELAY_1MS/USER_COM
+
+TIM1_INIT/INIT                                ----- -----  ----- -----
+
+TIM2_INIT/INIT                                ----- -----  ----- -----
+
+TIM3_INIT/INIT                                ----- -----  ----- -----
+
+CHOOSE_FIRST_DATA/YG_ADC_NUM                  ----- -----  ----- -----
+  +--> _INITIAL_AXIS/YG_ADC_NUM
+
+_INITIAL_AXIS/YG_ADC_NUM                      ----- -----  ----- -----
+  +--> _KEY_JOYSTICK/YG_ADC_NUM
+
+_KEY_JOYSTICK/YG_ADC_NUM                      0019H 001AH  ----- -----
+  +--> _DELAY_1MS/USER_COM
+  +--> ADC_DATA_RD/LIB_ADC
+
+ADC_DATA_RD/LIB_ADC                           ----- -----  ----- -----
+
+REASON_RX_DATA_CHOOSE_FUNTION/RX_CHOOSE       ----- -----  ----- -----
+  +--> _CONMONCT_WAIT_LIGHT_ENABLE/CONMONCT_LIGHT
+  +--> CONMONCT_WAIT_LIGHT_DISABLE/CONMONCT_LIGHT
+
+_CONMONCT_WAIT_LIGHT_ENABLE/CONMONCT_LIG+     ----- -----  ----- -----
+... HT
+  +--> CONMONCT_LIGHT
+
+CONMONCT_LIGHT                                ----- -----  ----- -----
+
+CONMONCT_WAIT_LIGHT_DISABLE/CONMONCT_LIG+     ----- -----  ----- -----
+... HT
+  +--> CONMONCT_LIGHT
+
+CHOOSE_MODE_VALUE/DATA                        ----- -----  ----- -----
+
+KEY_CONTROL_CHOOSE/KEY                        000CH 000DH  0017H 0034H
+  +--> ?CO?KEY
+  +--> CHECK_DIRECTION_MODE/KEY
+  +--> CHECK_FUNCTION_SHOULDER/KEY
+  +--> KEY_JOYSTICK_CHOOSE/KEY
+  +--> _CONTROL_LIGHT/INIT
+  +--> _CHOOSE_MODE/DATA
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 6
+
+
+  +--> _DELAY_1MS/USER_COM
+  +--> CLEAR_KEY/KEY
+
+?CO?KEY                                       ----- -----  ----- -----
+
+CHECK_DIRECTION_MODE/KEY                      ----- -----  ----- -----
+  +--> KEY
+  +--> _DELAY_1MS/USER_COM
+
+KEY                                           ----- -----  ----- -----
+
+CHECK_FUNCTION_SHOULDER/KEY                   000EH 000EH  ----- -----
+  +--> _DELAY_1MS/USER_COM
+  +--> KEY
+
+KEY_JOYSTICK_CHOOSE/KEY                       000EH 000EH  ----- -----
+  +--> _COUNT_ADC_PERCENT/YG_ADC_NUM
+  +--> _TRIGGER_PERCENT_L2/YG_ADC_NUM
+  +--> _TRIGGER_PERCENT_R2/YG_ADC_NUM
+
+_COUNT_ADC_PERCENT/YG_ADC_NUM                 000FH 0016H  ----- -----
+  +--> _KEY_JOYSTICK/YG_ADC_NUM
+
+_TRIGGER_PERCENT_L2/YG_ADC_NUM                000FH 0018H  ----- -----
+  +--> _KEY_JOYSTICK/YG_ADC_NUM
+
+_TRIGGER_PERCENT_R2/YG_ADC_NUM                000FH 0018H  ----- -----
+  +--> _KEY_JOYSTICK/YG_ADC_NUM
+
+_CONTROL_LIGHT/INIT                           ----- -----  ----- -----
+  +--> INIT
+
+INIT                                          ----- -----  ----- -----
+
+_CHOOSE_MODE/DATA                             000EH 0010H  ----- -----
+  +--> _XINPUT_DATA_MODE/DATA
+  +--> _DINPUT_DATA_MODE1/DATA
+  +--> _DINPUT_DATA_MODE2/DATA
+  +--> _ANDROID_DATA_MODE/DATA
+  +--> _PS3_DATA_MODE_27/DATA
+
+_XINPUT_DATA_MODE/DATA                        0011H 0012H  ----- -----
+  +--> DATA
+  +--> _AXIS16/DATA
+  +--> _SEND_DATA/DATA
+
+DATA                                          ----- -----  ----- -----
+
+_AXIS16/DATA                                  0013H 0014H  ----- -----
+
+_SEND_DATA/DATA                               0014H 0018H  ----- -----
+  +--> DATA
+  +--> _UART0_TX_DAT/LIB_UART0
+
+_UART0_TX_DAT/LIB_UART0                       ----- -----  ----- -----
+
+_DINPUT_DATA_MODE1/DATA                       0011H 0012H  ----- -----
+  +--> DATA
+  +--> _LEFT_AXES/DATA
+  +--> DINPUT_FACE_BUTTONS/DATA
+  +--> DINPUT_BUTTONS/DATA
+  +--> _SEND_DATA/DATA
+
+_LEFT_AXES/DATA                               ----- -----  ----- -----
+  +--> DATA
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 7
+
+
+
+DINPUT_FACE_BUTTONS/DATA                      ----- -----  ----- -----
+
+DINPUT_BUTTONS/DATA                           ----- -----  ----- -----
+
+_DINPUT_DATA_MODE2/DATA                       0011H 0013H  ----- -----
+  +--> DATA
+  +--> _LEFT_AXES/DATA
+  +--> _RIGHT_AXES/DATA
+  +--> _DIRECTION_HAT/DATA
+  +--> DINPUT_FACE_BUTTONS/DATA
+  +--> DINPUT_BUTTONS/DATA
+  +--> _SEND_DATA/DATA
+
+_RIGHT_AXES/DATA                              ----- -----  ----- -----
+  +--> DATA
+
+_DIRECTION_HAT/DATA                           ----- -----  ----- -----
+
+_ANDROID_DATA_MODE/DATA                       0011H 0012H  ----- -----
+  +--> DATA
+  +--> _LEFT_AXES/DATA
+  +--> _RIGHT_AXES/DATA
+  +--> _DIRECTION_HAT/DATA
+  +--> _SEND_DATA/DATA
+
+_PS3_DATA_MODE_27/DATA                        0011H 0012H  ----- -----
+  +--> DATA
+  +--> _DIRECTION_HAT/DATA
+  +--> _LEFT_AXES/DATA
+  +--> _RIGHT_AXES/DATA
+  +--> _SEND_DATA/DATA
+
+CLEAR_KEY/KEY                                 ----- -----  ----- -----
+
+?C_INITSEG                                    ----- -----  ----- -----
+
+*** NEW ROOT ********************************
+
+INT5INTERRUPT/INT                             ----- -----  ----- -----
+  +--> UART0_RX8_DAT/LIB_UART0
+
+UART0_RX8_DAT/LIB_UART0                       ----- -----  ----- -----
+
+*** NEW ROOT ********************************
+
+INT1INTERRUPT/INT                             ----- -----  ----- -----
+
+*** NEW ROOT ********************************
+
+INT2INTERRUPT/INT                             ----- -----  ----- -----
+
+*** NEW ROOT ********************************
+
+INT3INTERRUPT/INT                             ----- -----  ----- -----
+
+*** NEW ROOT ********************************
+
+INT0INTERRUPT/INT                             ----- -----  ----- -----
+
+
+
+PUBLIC SYMBOLS OF MODULE:  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\F06_OTA_APP (?C_S
+>> TARTUP)
+
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 8
+
+
+
+      VALUE       CLASS    TYPE      PUBLIC SYMBOL NAME
+      =================================================
+*DEL*:00000000H   DATA     ---       ?_PRINTF517?BYTE
+*DEL*:00000000H   DATA     ---       ?_PRINTF?BYTE
+*DEL*:00000000H   DATA     ---       ?_SPRINTF517?BYTE
+*DEL*:00000000H   DATA     ---       ?_SPRINTF?BYTE
+      01000A6FH   CODE     ---       ?C?CCASE
+      01000AAEH   CODE     ---       ?C?CLDOPTR
+      01000A95H   CODE     ---       ?C?CLDPTR
+      00000000H   NUMBER   ---       ?C?CODESEG
+      01000926H   CODE     ---       ?C?COPY
+      01000ADBH   CODE     ---       ?C?CSTPTR
+      01000AEDH   CODE     ---       ?C?PLDIIDATA
+      0100094CH   CODE     ---       ?C?UIDIV
+      010009DDH   CODE     ---       ?C?ULDIV
+      00000000H   NUMBER   ---       ?C?XDATASEG
+      0100114AH   CODE     ---       ?C_START
+      01000800H   CODE     ---       ?C_STARTUP
+      01000DC5H   CODE     ---       _ANDROID_DATA_MODE
+      01001918H   CODE     ---       _CHOOSE_MODE
+*DEL*:00000000H   CODE     ---       _CLR_DATA_BUFF
+      01001A90H   CODE     ---       _CONMONCT_WAIT_LIGHT_ENABLE
+      010018CAH   CODE     ---       _CONTROL_LIGHT
+      01000EE5H   CODE     ---       _COUNT_ADC_PERCENT
+      01000816H   CODE     ---       _DELAY_1MS
+      01001311H   CODE     ---       _DINPUT_DATA_MODE1
+      010017C4H   CODE     ---       _DINPUT_DATA_MODE2
+*DEL*:00000000H   CODE     ---       _KEY_AND_DIS
+      0100166BH   CODE     ---       _KEY_JOYSTICK
+*DEL*:00000000H   CODE     ---       _LMOTORCONTROL_PWM2
+*DEL*:00000000H   CODE     ---       _P07_P04_DIS
+*DEL*:00000000H   CODE     ---       _P1_STEP_DIS
+*DEL*:00000062H   CODE     ---       _PRINTF
+*DEL*:00000062H   CODE     ---       _PRINTF517
+      01000AFDH   CODE     ---       _PS3_DATA_MODE_27
+*DEL*:00000000H   CODE     ---       _PUTCHAR
+*DEL*:00000000H   CODE     ---       _PWM0_DT_WR
+*DEL*:00000000H   CODE     ---       _PWM0_R0_WR
+*DEL*:00000000H   CODE     ---       _PWM0_R1_WR
+*DEL*:00000000H   CODE     ---       _PWM2_DT_WR
+*DEL*:00000000H   CODE     ---       _PWM2_R0_WR
+*DEL*:00000000H   CODE     ---       _PWM2_R1_WR
+*DEL*:00000000H   CODE     ---       _RMOTORCONTROL_PWM0
+      010019B1H   CODE     ---       _SEND_DATA
+*DEL*:0000005CH   CODE     ---       _SPRINTF
+*DEL*:0000005CH   CODE     ---       _SPRINTF517
+      010013BBH   CODE     ---       _TRIGGER_PERCENT_L2
+      010015F2H   CODE     ---       _TRIGGER_PERCENT_R2
+      01000846H   CODE     ---       _UART0_BRR_WR
+      01001DE9H   CODE     ---       _UART0_TX_DAT
+      01000C6DH   CODE     ---       _XINPUT_DATA_MODE
+*DEL*:00000000H   CODE     ---       AD_JUDGE
+      00000038H   DATA     ---       ADC_BEFORE_FLAG
+      01001DD0H   CODE     ---       ADC_DATA_RD
+      01001CFCH   CODE     ---       ADC_INIT
+      00000034H   DATA     ---       BEFORE_LIGHT
+      01001753H   CODE     ---       CHECK_DIRECTION_MODE
+      010014E2H   CODE     ---       CHECK_FUNCTION_SHOULDER
+*DEL*:00000000H   CODE     ---       CHECK_P05_AD
+*DEL*:00000000H   CODE     ---       CHECK_P05_AD_BEFORE
+      00000036H   DATA     ---       CHECK_PORT_CNT
+*DEL*:00000000H   CODE     ---       CHECK_PS3ORXINPUT
+      01001BC2H   CODE     ---       CHOOSE_FIRST_DATA
+      01001456H   CODE     ---       CHOOSE_MODE_VALUE
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 9
+
+
+      01001D4CH   CODE     ---       CLEAR_KEY
+*DEL*:00000000H   CODE     ---       CLR_PORT
+      00000025H   DATA     ---       COMMONCT
+      0000002CH   DATA     ---       COMMONCT_FLAG
+      00000029H   DATA     ---       COMMONCT_FLAG_DIS
+      0000002AH   DATA     ---       COMMONCT_TYPE
+      00000039H   DATA     ---       CONMONCT_FRIST
+      0000002DH   DATA     ---       CONMONCT_GAME
+*DEL*:00000000H   CODE     ---       CONMONCT_LIGHT_INIT
+      00000028H   DATA     ---       CONMONCT_WAIT
+      01000806H   CODE     ---       CONMONCT_WAIT_LIGHT_DISABLE
+      0200004FH   XDATA    ---       CONTINUOUS_FLAG
+      0200000CH   PDATA    ---       DATA_ADC_NUM1
+      0200000DH   PDATA    ---       DATA_ADC_NUM2
+      0200000EH   PDATA    ---       DINPUT_ADC
+      02000013H   PDATA    ---       INPUT_STATUS
+      02000014H   PDATA    ---       INPUT_STATUS_1
+      01000839H   CODE     ---       INT0INTERRUPT
+      01001D18H   CODE     ---       INT1INTERRUPT
+      01001D91H   CODE     ---       INT2INTERRUPT
+      01001BF3H   CODE     ---       INT3INTERRUPT
+      0100181FH   CODE     ---       INT5INTERRUPT
+      0200003EH   XDATA    ---       KEY
+*DEL*:00000000H   CODE     ---       KEY2_BIT
+      00000037H   DATA     ---       KEY_ADC_CNT
+*DEL*:00000000H   CODE     ---       KEY_BIT
+      01001A46H   CODE     ---       KEY_CONTROL_CHOOSE
+      01000FD8H   CODE     ---       KEY_INIT
+      0100156CH   CODE     ---       KEY_JOYSTICK_CHOOSE
+      02000050H   XDATA    ---       L2
+      00000032H   DATA     ---       L_MOTOR_NUM
+      02000000H   PDATA    ---       L_TRIGGER
+      02000036H   XDATA    ---       LB
+      02000037H   XDATA    ---       LF
+      02000004H   PDATA    ---       LFB_FIRST_DATA
+*DEL*:00000000H   CODE     ---       LIGHT_WATER
+      0200003AH   XDATA    ---       LL
+      02000008H   PDATA    ---       LLR_FIRST_DATA
+      0000002EH   DATA     ---       LMOTOR_NUMBER
+      0200003CH   XDATA    ---       LR
+      01001965H   CODE     ---       MAIN
+      02000015H   PDATA    ---       MIN_CNT
+      02000010H   PDATA    ---       MODE
+      02000011H   PDATA    ---       MODE_TOUCH_FLAG
+      01001B8FH   CODE     ---       PORT_INIT
+      00000035H   DATA     ---       PS3_XINPUT_TYPE
+*DEL*:00000000H   CODE     ---       PWM0_DT_RD
+*DEL*:00000000H   CODE     ---       PWM0_INIT
+*DEL*:00000000H   CODE     ---       PWM0_R0_RD
+*DEL*:00000000H   CODE     ---       PWM0_R1_RD
+*DEL*:00000000H   CODE     ---       PWM2_DT_RD
+*DEL*:00000000H   CODE     ---       PWM2_INIT
+*DEL*:00000000H   CODE     ---       PWM2_R0_RD
+*DEL*:00000000H   CODE     ---       PWM2_R1_RD
+*DEL*:00000000H   CODE     ---       PWM_TEXT
+      02000035H   XDATA    ---       R2
+      00000033H   DATA     ---       R_MOTOR_NUM
+      00000027H   DATA     ---       R_RXDATA
+      0000001BH   DATA     ---       R_SENDTXCODE
+      02000002H   PDATA    ---       R_TRIGGER
+      02000038H   XDATA    ---       RB
+      010016E1H   CODE     ---       REASON_RX_DATA_CHOOSE_FUNTION
+      02000039H   XDATA    ---       RF
+      02000006H   PDATA    ---       RFB_FIRST_DATA
+      0200003BH   XDATA    ---       RL
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 10
+
+
+      0200000AH   PDATA    ---       RLR_FIRST_DATA
+      00000030H   DATA     ---       RMOTOR_NUMBER
+      0200003DH   XDATA    ---       RR
+      00000026H   DATA     ---       RX_CNT
+      0000001FH   DATA     ---       RX_DATA_BUFF
+      0000001EH   DATA     ---       RX_FLAG
+      01001AD7H   CODE     ---       SYSTEM_INIT
+*DEL*:00000000H   CODE     ---       TEXT_P05_AD
+      01001D64H   CODE     ---       TIM1_INIT
+      01001D32H   CODE     ---       TIM2_INIT
+      01001CA1H   CODE     ---       TIM3_INIT
+*DEL*:00000000H   CODE     ---       TIME_INIT
+      02000012H   PDATA    ---       TIME_STATUS
+      0000001CH   DATA     ---       TM1_CNT
+      00000024H   DATA     ---       TM1_MAX_CNT
+      0000001DH   DATA     ---       TM2_CNT
+      0200004EH   XDATA    ---       TOUCH_KEY
+*DEL*:00000000H   CODE     ---       TRIGGER_FRIST_VALUE
+*DEL*:00000000H   CODE     ---       UART0_BRR_RD
+      01001D7BH   CODE     ---       UART0_RX8_DAT
+*DEL*:00000000H   CODE     ---       UART0_RX9_DAT
+      01001DA7H   CODE     ---       UART_INIT
+      0000002BH   DATA     ---       WAIT_LIGHT_TYPE
+
+
+
+SYMBOL TABLE OF MODULE:  D:\蜜创\游戏手柄_F03\F062_TYPEGAME_2.5\TMP\APP_COMPRESS_20261028\SIZE_BUILD\F06_OTA_APP (?C_STA
+>> RTUP)
+
+      VALUE       REP       CLASS    TYPE      SYMBOL NAME
+      ====================================================
+      ---         MODULE    ---      ---       ?C_STARTUP
+      01000800H   PUBLIC    CODE     ---       ?C_STARTUP
+
+      ---         MODULE    ---      ---       LIB_UART0
+      01001D7BH   PUBLIC    CODE     ---       UART0_RX8_DAT
+      01001DE9H   PUBLIC    CODE     ---       _UART0_TX_DAT
+      01000846H   PUBLIC    CODE     ---       _UART0_BRR_WR
+
+      ---         MODULE    ---      ---       USER_COM
+      01000816H   PUBLIC    CODE     ---       _DELAY_1MS
+
+      ---         MODULE    ---      ---       MAIN
+      00000039H   PUBLIC    DATA     ---       CONMONCT_FRIST
+      02000015H   PUBLIC    PDATA    ---       MIN_CNT
+      01001965H   PUBLIC    CODE     ---       MAIN
+
+      ---         MODULE    ---      ---       INT
+      00000027H   PUBLIC    DATA     ---       R_RXDATA
+      00000026H   PUBLIC    DATA     ---       RX_CNT
+      00000025H   PUBLIC    DATA     ---       COMMONCT
+      00000024H   PUBLIC    DATA     ---       TM1_MAX_CNT
+      0000001FH   PUBLIC    DATA     ---       RX_DATA_BUFF
+      0000001EH   PUBLIC    DATA     ---       RX_FLAG
+      0000001DH   PUBLIC    DATA     ---       TM2_CNT
+      0000001CH   PUBLIC    DATA     ---       TM1_CNT
+      0000001BH   PUBLIC    DATA     ---       R_SENDTXCODE
+      01000839H   PUBLIC    CODE     ---       INT0INTERRUPT
+      01001BF3H   PUBLIC    CODE     ---       INT3INTERRUPT
+      01001D91H   PUBLIC    CODE     ---       INT2INTERRUPT
+      01001D18H   PUBLIC    CODE     ---       INT1INTERRUPT
+      0100181FH   PUBLIC    CODE     ---       INT5INTERRUPT
+
+      ---         MODULE    ---      ---       DATA
+      02000014H   PUBLIC    PDATA    ---       INPUT_STATUS_1
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 11
+
+
+      02000013H   PUBLIC    PDATA    ---       INPUT_STATUS
+      02000012H   PUBLIC    PDATA    ---       TIME_STATUS
+      02000011H   PUBLIC    PDATA    ---       MODE_TOUCH_FLAG
+      02000010H   PUBLIC    PDATA    ---       MODE
+      0200000EH   PUBLIC    PDATA    ---       DINPUT_ADC
+      0200000DH   PUBLIC    PDATA    ---       DATA_ADC_NUM2
+      0200000CH   PUBLIC    PDATA    ---       DATA_ADC_NUM1
+      01000AFDH   PUBLIC    CODE     ---       _PS3_DATA_MODE_27
+      01000DC5H   PUBLIC    CODE     ---       _ANDROID_DATA_MODE
+      01000C6DH   PUBLIC    CODE     ---       _XINPUT_DATA_MODE
+      010017C4H   PUBLIC    CODE     ---       _DINPUT_DATA_MODE2
+      01001311H   PUBLIC    CODE     ---       _DINPUT_DATA_MODE1
+      010019B1H   PUBLIC    CODE     ---       _SEND_DATA
+      01001918H   PUBLIC    CODE     ---       _CHOOSE_MODE
+      01001456H   PUBLIC    CODE     ---       CHOOSE_MODE_VALUE
+
+      ---         MODULE    ---      ---       INIT
+      00000036H   PUBLIC    DATA     ---       CHECK_PORT_CNT
+      00000035H   PUBLIC    DATA     ---       PS3_XINPUT_TYPE
+      010018CAH   PUBLIC    CODE     ---       _CONTROL_LIGHT
+      01001D64H   PUBLIC    CODE     ---       TIM1_INIT
+      01001D32H   PUBLIC    CODE     ---       TIM2_INIT
+      01001CA1H   PUBLIC    CODE     ---       TIM3_INIT
+      01001CFCH   PUBLIC    CODE     ---       ADC_INIT
+      01001DA7H   PUBLIC    CODE     ---       UART_INIT
+      01001B8FH   PUBLIC    CODE     ---       PORT_INIT
+      01001AD7H   PUBLIC    CODE     ---       SYSTEM_INIT
+
+      ---         MODULE    ---      ---       KEY
+      02000050H   PUBLIC    XDATA    ---       L2
+      0200004FH   PUBLIC    XDATA    ---       CONTINUOUS_FLAG
+      0200004EH   PUBLIC    XDATA    ---       TOUCH_KEY
+      0200003EH   PUBLIC    XDATA    ---       KEY
+      0200003DH   PUBLIC    XDATA    ---       RR
+      0200003CH   PUBLIC    XDATA    ---       LR
+      0200003BH   PUBLIC    XDATA    ---       RL
+      0200003AH   PUBLIC    XDATA    ---       LL
+      02000039H   PUBLIC    XDATA    ---       RF
+      02000038H   PUBLIC    XDATA    ---       RB
+      02000037H   PUBLIC    XDATA    ---       LF
+      02000036H   PUBLIC    XDATA    ---       LB
+      02000035H   PUBLIC    XDATA    ---       R2
+      01001753H   PUBLIC    CODE     ---       CHECK_DIRECTION_MODE
+      010014E2H   PUBLIC    CODE     ---       CHECK_FUNCTION_SHOULDER
+      0100156CH   PUBLIC    CODE     ---       KEY_JOYSTICK_CHOOSE
+      01001D4CH   PUBLIC    CODE     ---       CLEAR_KEY
+      01001A46H   PUBLIC    CODE     ---       KEY_CONTROL_CHOOSE
+      01000FD8H   PUBLIC    CODE     ---       KEY_INIT
+
+      ---         MODULE    ---      ---       TIME
+
+      ---         MODULE    ---      ---       YG_ADC_NUM
+      00000038H   PUBLIC    DATA     ---       ADC_BEFORE_FLAG
+      00000037H   PUBLIC    DATA     ---       KEY_ADC_CNT
+      0200000AH   PUBLIC    PDATA    ---       RLR_FIRST_DATA
+      02000008H   PUBLIC    PDATA    ---       LLR_FIRST_DATA
+      02000006H   PUBLIC    PDATA    ---       RFB_FIRST_DATA
+      02000004H   PUBLIC    PDATA    ---       LFB_FIRST_DATA
+      02000002H   PUBLIC    PDATA    ---       R_TRIGGER
+      02000000H   PUBLIC    PDATA    ---       L_TRIGGER
+      010015F2H   PUBLIC    CODE     ---       _TRIGGER_PERCENT_R2
+      010013BBH   PUBLIC    CODE     ---       _TRIGGER_PERCENT_L2
+      0100166BH   PUBLIC    CODE     ---       _KEY_JOYSTICK
+      01000EE5H   PUBLIC    CODE     ---       _COUNT_ADC_PERCENT
+      01001BC2H   PUBLIC    CODE     ---       CHOOSE_FIRST_DATA
+LX51 LINKER/LOCATER V4.66.1.0                                                         10/28/2026  10:58:28  PAGE 12
+
+
+
+      ---         MODULE    ---      ---       LIB_ADC
+      01001DD0H   PUBLIC    CODE     ---       ADC_DATA_RD
+
+      ---         MODULE    ---      ---       LIB_PWM0
+
+      ---         MODULE    ---      ---       LIB_PWM2
+
+      ---         MODULE    ---      ---       CONMONCT_LIGHT
+      0000002DH   PUBLIC    DATA     ---       CONMONCT_GAME
+      0000002CH   PUBLIC    DATA     ---       COMMONCT_FLAG
+      0000002BH   PUBLIC    DATA     ---       WAIT_LIGHT_TYPE
+      0000002AH   PUBLIC    DATA     ---       COMMONCT_TYPE
+      00000029H   PUBLIC    DATA     ---       COMMONCT_FLAG_DIS
+      00000028H   PUBLIC    DATA     ---       CONMONCT_WAIT
+      01000806H   PUBLIC    CODE     ---       CONMONCT_WAIT_LIGHT_DISABLE
+      01001A90H   PUBLIC    CODE     ---       _CONMONCT_WAIT_LIGHT_ENABLE
+
+      ---         MODULE    ---      ---       RX_CHOOSE
+      00000034H   PUBLIC    DATA     ---       BEFORE_LIGHT
+      00000033H   PUBLIC    DATA     ---       R_MOTOR_NUM
+      00000032H   PUBLIC    DATA     ---       L_MOTOR_NUM
+      010016E1H   PUBLIC    CODE     ---       REASON_RX_DATA_CHOOSE_FUNTION
+
+      ---         MODULE    ---      ---       MOTOR_PWM
+      00000030H   PUBLIC    DATA     ---       RMOTOR_NUMBER
+      0000002EH   PUBLIC    DATA     ---       LMOTOR_NUMBER
+
+      ---         MODULE    ---      ---       ?C_INIT
+      0100114AH   PUBLIC    CODE     ---       ?C_START
+
+      ---         MODULE    ---      ---       ?C?COPY
+      01000926H   PUBLIC    CODE     ---       ?C?COPY
+
+      ---         MODULE    ---      ---       ?C?UIDIV
+      0100094CH   PUBLIC    CODE     ---       ?C?UIDIV
+
+      ---         MODULE    ---      ---       ?C?ULDIV
+      010009DDH   PUBLIC    CODE     ---       ?C?ULDIV
+
+      ---         MODULE    ---      ---       ?C?CCASE
+      01000A6FH   PUBLIC    CODE     ---       ?C?CCASE
+
+      ---         MODULE    ---      ---       PRINTF
+
+      ---         MODULE    ---      ---       ?C?CLDPTR
+      01000A95H   PUBLIC    CODE     ---       ?C?CLDPTR
+
+      ---         MODULE    ---      ---       ?C?CLDOPTR
+      01000AAEH   PUBLIC    CODE     ---       ?C?CLDOPTR
+
+      ---         MODULE    ---      ---       ?C?CSTPTR
+      01000ADBH   PUBLIC    CODE     ---       ?C?CSTPTR
+
+      ---         MODULE    ---      ---       ?C?PLDIIDATA
+      01000AEDH   PUBLIC    CODE     ---       ?C?PLDIIDATA
+
+Program Size: data=59.0 xdata=81 const=0 code=5607
+LX51 RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

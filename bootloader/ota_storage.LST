@@ -1,4 +1,4 @@
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/17/2026 09:58:15 PAGE 1   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/19/2026 15:02:27 PAGE 1   
 
 
 C51 COMPILER V9.52.0.0, COMPILATION OF MODULE OTA_STORAGE
@@ -13,9 +13,9 @@ line level    source
    3          
    4          /* EEPROM 镜像记录首地址：0x8200 为状态标记，后续存放长度和 SUM16。 */
    5          #define RECORD_BASE 0x8200U
-   6          /* 升级中标记：BEGIN 成功后写入，表示应用尚不可启动。 */
+   6          /* 升级中标记：C3 开始升级后写入，表示应用尚不可启动。 */
    7          #define MARK_UPDATING 0x5BU
-   8          /* 有效镜像标记：END 校验并提交成功后写入，允许启动应用。 */
+   8          /* 有效镜像标记：C5 校验并提交成功后写入，允许启动应用。 */
    9          #define MARK_VALID 0xA6U
   10          
   11          /* 用 MOVC 读取 Flash 或 EEPROM 映射到程序空间的字节。 */
@@ -62,7 +62,7 @@ line level    source
   52   1          /* 官方 SDK 使用 0x53 锁定；锁定读回为 0，写入数据也必须已读回一致。*/
   53   1          IAP_PR = 0x53U;
   54   1          CLR_WDT;
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/17/2026 09:58:15 PAGE 2   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/19/2026 15:02:27 PAGE 2   
 
   55   1          return (unsigned char)(IAP_PR == 0U && written != 0U);
   56   1      }
@@ -126,7 +126,7 @@ line level    source
  113   1          unsigned char i;
  114   1          unsigned char fields[4];
  115   1      
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/17/2026 09:58:15 PAGE 3   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       10/19/2026 15:02:27 PAGE 3   
 
  116   1          marker = (state == OTA_STATE_VALID) ? MARK_VALID : MARK_UPDATING;
  117   1          fields[0] = (unsigned char)length;
@@ -134,24 +134,29 @@ line level    source
  119   1          fields[2] = sum[0];
  120   1          fields[3] = sum[1];
  121   1      
- 122   1          for (i = 0U; i < 4U; ++i)
- 123   1          {
- 124   2              if (write_byte((unsigned int)(RECORD_BASE + 1U + i), fields[i], 0x5AU) == 0U)
- 125   2              {
- 126   3                  return 0U;
- 127   3              }
- 128   2          }
- 129   1      
- 130   1          if (write_byte(RECORD_BASE, marker, 0x5AU) == 0U)
- 131   1          {
- 132   2              return 0U;
+ 122   1          /* 先使旧有效标记失效，掉电时不得误启动已擦写的应用。 */
+ 123   1          if (write_byte(RECORD_BASE, 0x00U, 0x5AU) == 0U)
+ 124   1          {
+ 125   2              return 0U;
+ 126   2          }
+ 127   1          for (i = 0U; i < 4U; ++i)
+ 128   1          {
+ 129   2              if (write_byte((unsigned int)(RECORD_BASE + 1U + i), fields[i], 0x5AU) == 0U)
+ 130   2              {
+ 131   3                  return 0U;
+ 132   3              }
  133   2          }
- 134   1          return 1U;
- 135   1      }
+ 134   1      
+ 135   1          if (write_byte(RECORD_BASE, marker, 0x5AU) == 0U)
+ 136   1          {
+ 137   2              return 0U;
+ 138   2          }
+ 139   1          return 1U;
+ 140   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    319    ----
+   CODE SIZE        =    334    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

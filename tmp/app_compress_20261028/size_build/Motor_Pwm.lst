@@ -1,0 +1,130 @@
+C51 COMPILER V9.52.0.0   MOTOR_PWM                                                         10/28/2026 10:58:28 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE MOTOR_PWM
+OBJECT MODULE PLACED IN D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Motor_Pwm.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE 1_demo\Project\src\Motor_Pwm.c INCDIR(2_CMSIS,Library\Include,1_demo\use
+                    -r_com,1_demo\Project\src) OBJECT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Motor_Pwm.o
+                    -bj) PRINT(D:\�۴�\��Ϸ�ֱ�_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\Motor_Pwm.lst) OPTIMIZE(9,SIZE) IN
+                    -TVECTOR(0X800)
+
+line level    source
+
+   1          #include "Motor_Pwm.h"
+   2          #include "lib_pwm2.h"
+   3          #include "lib_pwm0.h"
+   4          
+   5          u16 LMotor_number = 0x00;
+   6          u16 RMotor_number = 0x00;
+   7          
+   8          void Pwm0_init(void)
+   9          {
+  10   1              P01_IN_DIS;
+  11   1              P01_PD_DIS;
+  12   1              P01_PU_DIS;
+  13   1              P01_OUT_EN;
+  14   1              
+  15   1              P01_FUN_PWM01;       //P01输出PWM01,注意P01要设置为输出
+  16   1      
+  17   1              PWM0_EDGE_MD;        //pwm0边沿模式
+  18   1              PWM0_CH1_H_L;        //pwm01正向输出
+  19   1      
+  20   1              PWM0_TMR3_S;         //PWM时基选择为TMR3
+  21   1              TMR3_CYH = 0X0F;     //PWM最大周期为0XFFF
+  22   1              TMR3_CYL = 0XFF;
+  23   1              PWM0_R1_WR(0);  //PWM00输出占空比为1/2
+  24   1              TMR3_HRC;            //选择HRC 最快28m
+  25   1              TMR3_EN;             //TMR3使能
+  26   1              
+  27   1              PWM0_MD_EN;          //pwm使能
+  28   1      }
+  29          
+  30          void Pwm2_init(void)
+  31          {
+  32   1              P21_IN_DIS;
+  33   1              P21_OUT_EN;
+  34   1              
+  35   1              P21_FUN_PWM21;       //P21输出PWM21,注意P21要设置为输出
+  36   1      
+  37   1              PWM2_EDGE_MD;        //pwm2边沿模式
+  38   1              PWM2_CH1_H_L;        //pwm21正向输出
+  39   1      
+  40   1              PWM2_TMR3_S;         //PWM时基选择为TMR3
+  41   1              TMR3_CYH = 0X0F;     //PWM最大周期为0XFFF
+  42   1              TMR3_CYL = 0XFF;
+  43   1              PWM0_R1_WR(0);  //PWM00输出占空比为1/2
+  44   1              TMR3_HRC;            //选择HRC 最快28m
+  45   1              TMR3_EN;             //TMR3使能
+  46   1              
+  47   1              PWM2_MD_EN;          //pwm使能
+  48   1      }
+  49          
+  50          void LMotorControl_Pwm2(u8 Value)
+  51          {
+  52   1              u16 pwm_value = Value * 41;
+C51 COMPILER V9.52.0.0   MOTOR_PWM                                                         10/28/2026 10:58:28 PAGE 2   
+
+  53   1              
+  54   1              PWM2_MD_DIS;
+  55   1      
+  56   1              if(pwm_value > 0xFFF)
+  57   1              {
+  58   2                      P21_FUN_IO;
+  59   2                      P21_SET;
+  60   2                      return;
+  61   2              }
+  62   1              P21_FUN_PWM21;
+  63   1              PWM2_R1_WR(pwm_value);
+  64   1              PWM2_MD_EN;
+  65   1              
+  66   1      }
+  67          
+  68          void RMotorControl_Pwm0(u8 Value)
+  69          {
+  70   1              u16 pwm_value = Value * 41;
+  71   1              
+  72   1              PWM0_MD_DIS;
+  73   1              if(pwm_value > 0xFFF)
+  74   1              {
+  75   2                      P01_FUN_IO;
+  76   2                      P01_SET;
+  77   2                      return;
+  78   2              }
+  79   1              P01_FUN_PWM01;
+  80   1              PWM0_R1_WR(pwm_value);
+  81   1              PWM0_MD_EN;
+  82   1      }
+  83          
+  84          void pwm_text()
+  85          {
+  86   1                      P01_IN_DIS;
+  87   1                      P01_PD_DIS;
+  88   1                      P01_PU_DIS;
+  89   1                      P01_OUT_EN;
+  90   1      
+  91   1                      P01_FUN_PWM01;       //P01输出PWM01,注意P01要设置为输出
+  92   1      
+  93   1                      PWM0_EDGE_MD;        //pwm0边沿模式
+  94   1                      PWM0_CH1_H_L;        //pwm01正向输出
+  95   1                      PWM0_TMR3_S;         //PWM时基选择为TMR3
+  96   1                      TMR3_CYH = 0X0F;     //PWM最大周期为0XFFF
+  97   1                      TMR3_CYL = 0XFF;
+  98   1                      PWM0_R1_WR(0x0500);  //PWM00输出占空比为1/2
+  99   1                      TMR3_HRC;            //选择HRC 最快28m
+ 100   1                      TMR3_EN;             //TMR3使能
+ 101   1                      PWM0_MD_EN;          //pwm使能
+ 102   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    224    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      4    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

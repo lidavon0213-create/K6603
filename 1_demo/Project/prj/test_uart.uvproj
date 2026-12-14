@@ -78,13 +78,13 @@
           </BeforeMake>
           <AfterMake>
             <RunUserProg1>1</RunUserProg1>
-            <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name>powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\check_app_hex.ps1"</UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <RunUserProg2>1</RunUserProg2>
+            <UserProg1Name>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "..\..\..\factory\sync_factory.ps1" -Source App</UserProg1Name>
+            <UserProg2Name>"C:\msys64\mingw32\bin\objcopy.exe" -I ihex -O binary --gap-fill 0xFF ".\ota_app_build\f06_ota_app.hex" ".\ota_app_build\f06_ota_app.bin"</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
-            <nStopA1X>0</nStopA1X>
-            <nStopA2X>0</nStopA2X>
+            <nStopA1X>1</nStopA1X>
+            <nStopA2X>1</nStopA2X>
           </AfterMake>
           <SelectedForBatchBuild>0</SelectedForBatchBuild>
           <SVCSIdString></SVCSIdString>
@@ -314,7 +314,7 @@
             <uAregs>0</uAregs>
             <UseInterruptVector>1</UseInterruptVector>
             <Fuzzy>3</Fuzzy>
-            <Optimize>8</Optimize>
+            <Optimize>9</Optimize>
             <WarningLevel>2</WarningLevel>
             <SizeSpeed>1</SizeSpeed>
             <ObjectExtend>1</ObjectExtend>
@@ -324,7 +324,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\..\user_com;..\src</IncludePath>
+              <IncludePath>..\..\..\2_CMSIS;..\..\..\Library\Include;..\..\user_com;..\src</IncludePath>
             </VariousControls>
           </C51>
           <Ax51>
@@ -392,6 +392,11 @@
               <FilePath>..\..\..\Library\Source\lib_uart0.c</FilePath>
             </File>
             <File>
+              <FileName>lib_iap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\Library\Source\lib_iap.c</FilePath>
+            </File>
+            <File>
               <FileName>user_com.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\user_com\user_com.c</FilePath>
@@ -442,34 +447,29 @@
               <FilePath>..\..\..\Library\Source\lib_adc.c</FilePath>
             </File>
             <File>
-              <FileName>sleep_game.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\sleep_game.c</FilePath>
-            </File>
-            <File>
               <FileName>conmonct_light.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src\conmonct_light.c</FilePath>
             </File>
             <File>
-              <FileName>Key_New.c</FileName>
+              <FileName>lib_pwm0.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\Key_New.c</FilePath>
+              <FilePath>..\..\..\Library\Source\lib_pwm0.c</FilePath>
             </File>
             <File>
-              <FileName>Sleep_New.c</FileName>
+              <FileName>lib_pwm2.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\Sleep_New.c</FilePath>
+              <FilePath>..\..\..\Library\Source\lib_pwm2.c</FilePath>
             </File>
             <File>
-              <FileName>uart_rx_buffer.c</FileName>
+              <FileName>Rx_Choose.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\uart_rx_buffer.c</FilePath>
+              <FilePath>..\src\Rx_Choose.c</FilePath>
             </File>
             <File>
-              <FileName>uart_rx.c</FileName>
+              <FileName>Motor_Pwm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\uart_rx.c</FilePath>
+              <FilePath>..\src\Motor_Pwm.c</FilePath>
             </File>
           </Files>
         </Group>

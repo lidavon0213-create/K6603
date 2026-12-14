@@ -1,5 +1,6 @@
 #include "conmonct_light.h"
 
+u8 wait_light_type = 0;
 
 u8 commonct_flag = 0;	//连接次数
 u8 commonct_flag_dis = 0;	
@@ -7,10 +8,62 @@ u8 commonct_type = 0;	//连接状态
 u8 conmonct_game = 0x00;
 u8 conmonct_wait = 0x00;
 extern u16 sleep_number;
-
-
 extern u8 commonct;
+extern u8 tm1_max_cnt;
 
+
+void conmonct_wait_light_enable(u8 light_type)
+{
+	/* 等待灯独立控制单颗 LED，停止协议灯的 P15 分时驱动。 */
+	light_p15_mux = 0;
+	P15_OUT_DIS;
+	P15_IN_DIS;
+	P20_OUT_DIS;
+	P20_IN_DIS;
+
+	switch (light_type)
+	{
+	case 1: // 只亮 LED1
+		P15_CLR;
+		P15_OUT_EN;
+		break;
+	case 2: // 只亮 LED4
+		P20_CLR;
+		P20_OUT_EN;
+		break;
+	case 3: // 只亮 LED3
+		P20_SET;
+		P20_OUT_EN;
+		break;
+	case 4: // 只亮 LED2
+		P15_SET;
+		P15_OUT_EN;
+		break;
+	default:
+		tm1_max_cnt += 10;
+		wait_light_type = 1;
+		break;
+	}
+}
+
+/**
+ * 功能：关闭等待灯与串口闪灯，释放灯脚以便切换到对应协议灯效。
+ * 参数：无。
+ * 返回值：无。
+ */
+void conmonct_wait_light_disable(void)
+{
+	TMR3_DIS;
+	TMR3_INT_IF_CLR;
+	light_p15_mux = 0;
+	TMR1_DIS;
+
+	P15_OUT_DIS;
+	P15_IN_DIS;
+	
+	P20_OUT_DIS;
+	P20_IN_DIS;
+}
 /*
 void conmonct_light_init()
 {

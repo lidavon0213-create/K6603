@@ -1,0 +1,6 @@
+{
+  "1_demo/Project/src/key.c": "bf35d475262ad42a9ded9584a746211a43605e404a95ec8529729a2043acb65e",
+  "1_demo/Project/src/main.c": "5b6188846cf0152b689a635083a2e4e29886d79f65b0866df51a4a976cb5e0b1",
+  "1_demo/Project/src/data.c": "64a6c3347b8f504816668b544f592aa60ee225c227851ab171b8fbd1f9bc8644",
+  "bootloader/keil_build/f06_bootloader.hex": "66dd7741219bf77dcd90a0c1719b103dfa10600580fa232f9ad04ef5c022862f"
+}

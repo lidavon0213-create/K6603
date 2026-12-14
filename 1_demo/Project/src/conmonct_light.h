@@ -35,10 +35,16 @@
 #include "Mcu_sfr.h"
 #include "lib_adc.h"
 
+extern u8 wait_light_type;
+
 
 uint16_t AD_judge(void);
 
 u8 conmonct_light_init(void);
+
+void conmonct_wait_light_disable(void);
+
+void conmonct_wait_light_enable(u8 light_type);
 
 
 /*

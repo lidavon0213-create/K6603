@@ -120,7 +120,7 @@
         <SetRegEntry>
           <Number>0</Number>
           <Key>MPT51</Key>
-          <Name>OptionFile=CodeOption.bin IncludeOption=1 Erase=1 Program=1 Verify=1 Reset=0</Name>
+          <Name>OptionFile=CodeOption.bin IncludeOption=1 Erase=0 Program=1 Verify=1 Reset=1</Name>
         </SetRegEntry>
       </TargetDriverDllRegistry>
       <Breakpoint/>
@@ -330,8 +330,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\src\sleep_game.c</PathWithFileName>
-      <FilenameWithoutPath>sleep_game.c</FilenameWithoutPath>
+      <PathWithFileName>..\src\conmonct_light.c</PathWithFileName>
+      <FilenameWithoutPath>conmonct_light.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -342,8 +342,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\src\conmonct_light.c</PathWithFileName>
-      <FilenameWithoutPath>conmonct_light.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\Library\Source\lib_pwm0.c</PathWithFileName>
+      <FilenameWithoutPath>lib_pwm0.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -354,8 +354,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\src\Key_New.c</PathWithFileName>
-      <FilenameWithoutPath>Key_New.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\Library\Source\lib_pwm2.c</PathWithFileName>
+      <FilenameWithoutPath>lib_pwm2.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -366,8 +366,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\src\Sleep_New.c</PathWithFileName>
-      <FilenameWithoutPath>Sleep_New.c</FilenameWithoutPath>
+      <PathWithFileName>..\src\Rx_Choose.c</PathWithFileName>
+      <FilenameWithoutPath>Rx_Choose.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -378,20 +378,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\src\uart_rx_buffer.c</PathWithFileName>
-      <FilenameWithoutPath>uart_rx_buffer.c</FilenameWithoutPath>
-      <RteFlg>0</RteFlg>
-      <bShared>0</bShared>
-    </File>
-    <File>
-      <GroupNumber>3</GroupNumber>
-      <FileNumber>17</FileNumber>
-      <FileType>1</FileType>
-      <tvExp>0</tvExp>
-      <tvExpOptDlg>0</tvExpOptDlg>
-      <bDave2>0</bDave2>
-      <PathWithFileName>..\src\uart_rx.c</PathWithFileName>
-      <FilenameWithoutPath>uart_rx.c</FilenameWithoutPath>
+      <PathWithFileName>..\src\Motor_Pwm.c</PathWithFileName>
+      <FilenameWithoutPath>Motor_Pwm.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

@@ -36,8 +36,25 @@
 
 #define tim_adc 0
 
+extern pdata u16 LFB_first_data;
+extern pdata u16 LLR_first_data;
+extern pdata u16 RFB_first_data;
+extern pdata u16 RLR_first_data;
+extern pdata u16 R_Trigger;
+extern pdata u16 L_Trigger;
+extern u8 key_adc_cnt;
+extern u8 adc_before_flag;
+
 u8 count_adc_percent(u8 channe,u8 way);
 uint16_t key_Joystick(u8 channe);
 void choose_first_data(void);
+void Trigger_Frist_Value(void);
+u8 Trigger_Percent_L2(u8 channe,u16 first_value);
+u8 Trigger_Percent_R2(u8 channe,u16 first_value);
+
+
+u16 Text_P05_AD(void);
+u8 Check_P05_AD(void);
+	
 
 #endif

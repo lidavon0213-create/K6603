@@ -11,6 +11,7 @@ try {
         '-DOta_HwLoad=Test_Ota_HwLoad' `
         '-DOta_HwSave=Test_Ota_HwSave' `
         '-DOta_HwSend=Test_Ota_HwSend' `
+        '-DOta_HwClearRequest=Test_Ota_HwClearRequest' `
         bootloader/tests/test_ota.c bootloader/ota_protocol.c `
         -o bootloader/tests/test_ota.exe
     if ($LASTEXITCODE -ne 0) { throw 'OTA 主机测试编译失败' }

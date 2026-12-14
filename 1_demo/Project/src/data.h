@@ -33,6 +33,22 @@
 #define DEF_CLR_BIT7                0x7F
 /*********************************************************************/
 
+extern pdata u8 data_adc_num1;
+extern pdata u8 data_adc_num;
+
+extern pdata u16 Dinput_AD; 
+
+extern pdata u8 mode;
+extern pdata u8 mode_touch_flag;
+
+extern pdata u8 time_status;
+extern pdata u8 input_status;
+extern pdata u8 input_status_1;
+
+
+
+
+
 typedef union {
 	 struct flag_bits {
 		unsigned char flag_0:1;
@@ -46,6 +62,25 @@ typedef union {
 	} bits;
 }FLAG_bit_t;
 
-void send_data(u8* data_buff);
+void send_data(u8 xdata* data_buff,u8 send_length);
+
+void Dinput_data_mode1(u8 xdata* data_buff,u8 length);
+void Dinput_data_mode2(u8 xdata* data_buff,u8 length);
+
+void Xinput_data_mode(u8 xdata* data_buff,u8 length);
+
+void Android_data_mode(u8 xdata* data_buff,u8 length);
+
+void PS3_data_mode(u8 xdata* data_buff,u8 length);
+void PS3_data_mode_27(u8 xdata* data_buff,u8 length);
+
+
+void CLR_data_buff(u8 xdata* data_buff,u8 length);
+
+void choose_mode_value();
+
+void choose_mode(u8 mode_value,u8 xdata* data_buff);
+
+
 
 #endif

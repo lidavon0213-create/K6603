@@ -16,25 +16,24 @@ function Invoke-Keil {
 Push-Location $root
 try {
     $sources = @(
-        'Library\Source\lib_uart0.c', 'user_com\user_com.c',
+        'Library\Source\lib_uart0.c', '1_demo\user_com\user_com.c',
+        'Library\Source\lib_iap.c',
         '1_demo\Project\src\main.c', '1_demo\Project\src\int.c',
         '1_demo\Project\src\data.c', '1_demo\Project\src\Init.c',
         '1_demo\Project\src\key.c', '1_demo\Project\src\time.c',
         '1_demo\Project\src\YG_adc_num.c', 'Library\Source\lib_adc.c',
-        '1_demo\Project\src\sleep_game.c',
+        'Library\Source\lib_pwm0.c', 'Library\Source\lib_pwm2.c',
         '1_demo\Project\src\conmonct_light.c',
-        '1_demo\Project\src\Key_New.c', '1_demo\Project\src\Sleep_New.c',
-        '1_demo\Project\src\uart_rx_buffer.c',
-        '1_demo\Project\src\uart_rx.c'
+        '1_demo\Project\src\Rx_Choose.c', '1_demo\Project\src\Motor_Pwm.c'
     )
     $objects = @()
     foreach ($source in $sources) {
         $name = [IO.Path]::GetFileNameWithoutExtension($source)
         $object = Join-Path $buildDir "$name.obj"
         Invoke-Keil 'C51.EXE' @($source,
-            'INCDIR(2_CMSIS,Library\Include,user_com,1_demo\Project\src)',
+            'INCDIR(2_CMSIS,Library\Include,1_demo\user_com,1_demo\Project\src)',
             "OBJECT($object)", "PRINT($buildDir\$name.lst)",
-            'OPTIMIZE(9,SIZE)', 'INTVECTOR(0x800)') | Out-Null
+            'OPTIMIZE(9,SPEED)', 'INTVECTOR(0x800)') | Out-Null
         $objects += $object
     }
     $startup = Join-Path $buildDir 'startup_app_0800.obj'

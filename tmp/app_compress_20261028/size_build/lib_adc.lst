@@ -1,0 +1,53 @@
+C51 COMPILER V9.52.0.0   LIB_ADC                                                           10/28/2026 10:58:28 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE LIB_ADC
+OBJECT MODULE PLACED IN D:\蜜创\游戏手柄_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\lib_adc.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE Library\Source\lib_adc.c INCDIR(2_CMSIS,Library\Include,1_demo\user_com,
+                    -1_demo\Project\src) OBJECT(D:\蜜创\游戏手柄_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\lib_adc.obj) PRIN
+                    -T(D:\蜜创\游戏手柄_F03\F062_TypeGame_2.5\tmp\app_compress_20261028\size_build\lib_adc.lst) OPTIMIZE(9,SIZE) INTVECTOR(0X
+                    -800)
+
+line level    source
+
+   1          /*********************************************************
+   2          *Copyright (C)
+   3          *文件名:
+   4          *作  者:
+   5          *版  本:        V1.00
+   6          *日  期:
+   7          **********************************************************/
+   8          
+   9          #include "lib_adc.h"
+  10          
+  11          /*********************************************************
+  12          函数名: ADC_DATA_RD
+  13          描  述: 读取接收数据
+  14          输入值: 无
+  15          输出值: 16位值
+  16          返回值: 无
+  17          **********************************************************/
+  18          unsigned int ADC_DATA_RD(void)
+  19          {
+  20   1              unsigned int  tmp_data;
+  21   1              tmp_data = ADC_DH;
+  22   1              tmp_data = tmp_data <<8;
+  23   1              tmp_data = tmp_data + ADC_DL;
+  24   1      
+  25   1              return  tmp_data;
+  26   1      }
+  27          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     15    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
