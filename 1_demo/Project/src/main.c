@@ -37,7 +37,7 @@ void main()
 	/* 此板只有四轴 ADC，P11 的 R1 使用数字按键检测。 */
 
 	GIE_EN;
-
+	//check github mode vs code
 	while (1)
 	{
 		CLR_WDT;
