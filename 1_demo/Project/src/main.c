@@ -46,6 +46,7 @@ void main()
 		/* 与 4.2 一致：收到模式命令后直接允许上报。 */
 		//check github mode
 		//check github mode two
+		//check github mode vs code text
 		if (Rx_flag)
 		{
 			CLR_WDT;
