@@ -44,6 +44,7 @@ void main()
 		Reason_Rx_Data_Choose_Funtion();
 
 		/* 与 4.2 一致：收到模式命令后直接允许上报。 */
+		//check github mode
 		if (Rx_flag)
 		{
 			CLR_WDT;
