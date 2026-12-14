@@ -47,7 +47,9 @@ void main()
 		//check github mode
 		//check github mode two
 		//check github mode vs code text
-		if (Rx_flag)
+		//check github mode vs code text two
+		if(Rx_flag == 1)
+		//if (Rx_flag)
 		{
 			CLR_WDT;
 
