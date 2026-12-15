@@ -2,10 +2,9 @@
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "tmp/h34_schematic_20261029"
-OUT.mkdir(parents=True, exist_ok=True)
 
 
 def read(name):
@@ -41,12 +40,12 @@ program = read("tests/game_3_2/register_model.h") + r'''
 #undef CLK_SHIFT_D
 #define CLK_SHIFT_D (test_regs[0xff].byte)
 static u8 key[16],LF,LB,LL,LR,RF,RB,RL,RR,L2,R2,continuous_flag,mode_touch_flag;
-static volatile u8 light_p15_mux;
+static volatile u8 light_mux_mode;
 static u8 Rx_flag,tm1_cnt,tm1_max_cnt,wait_light_type;
 static u16 LFB_first_data,LLR_first_data,RFB_first_data,RLR_first_data;
 static unsigned int pressed,bounce,delays,adc_reads;
 static unsigned int adc_values[32];
-/* 按键编号：上下右左、Y/A/X/B、左右摇杆按下、R1、MODE、TURBO。 */
+/* 按键编号：上下右左、Y/A/X/B、左右摇杆按下、R2、MODE、TURBO。 */
 static unsigned char down(unsigned int bit) { return (pressed & (1U<<bit))!=0U; }
 static void sample_inputs(void)
 {
@@ -79,7 +78,33 @@ for name in ("key_init", "clear_key", "key_Joystick_choose", "check_function_sho
     program += function(key_source, name)
 program += "\n#define tim_adc 0\n" + function(adc_source, "key_Joystick")
 program += function(adc_source, "initial_axis") + function(adc_source, "choose_first_data")
+program += "\n"
+# 复用当前工程的组包和发送函数，仅用内存缓冲区替代串口。
+data_source = read("1_demo/Project/src/data.c")
+program += "\n".join(re.findall(r"^#define DEF_SET_BIT[0-7].*$", read("1_demo/Project/src/data.h"), re.M))
 program += r'''
+#define xdata
+static u8 mode, frame[31], frame_len;
+/**
+ * 功能：按发送顺序记录串口字节。
+ * 参数：value 为当前发送的字节。
+ * 返回值：无。
+ */
+static void UART0_TX_DAT(u8 value)
+{
+    assert(frame_len < sizeof(frame));
+    frame[frame_len++] = value;
+}
+'''
+program += data_source[data_source.index("void send_data("):data_source.index("void CLR_data_buff(")]
+program += function(data_source, "choose_mode")
+program += function(key_source, "key_control_choose")
+program += r'''
+/**
+ * 功能：核对扫描后的按键状态及数字扳机值。
+ * 参数：mask 为模拟按下的按键位图。
+ * 返回值：无。
+ */
 static void assert_keys(unsigned int mask)
 {
     unsigned int i;
@@ -91,14 +116,72 @@ static void assert_keys(unsigned int mask)
     expected[15]=(mask>>4)&1U; expected[3]=(mask>>5)&1U;
     expected[7]=(mask>>6)&1U; expected[14]=(mask>>7)&1U;
     expected[4]=(mask>>8)&1U; expected[6]=(mask>>9)&1U;
-    expected[2]=(mask>>10)&1U;
     expected[12]=(mask>>11)&1U;
-    for(i=0;i<16;i++) { assert(key[i]==expected[i]); }
-    assert(R2==0U);
+    for (i = 0U; i < 16U; ++i)
+    {
+        assert(key[i] == expected[i]);
+    }
+    assert(R2 == ((mask & (1U << 10)) ? 0xFFU : 0U));
     assert(L2==0U);
     assert(continuous_flag==((mask&(1U<<12)) && !(mask&(1U<<11)) ? 0xBBU : 0U));
     assert(mode_touch_flag==expected[12]);
 }
+/**
+ * 功能：从 P11 扫描到实际组包，验证五种协议下按住和松开 R2 均不误报 R1。
+ * 参数：无。
+ * 返回值：无。
+ */
+static void check_r2_reports(void)
+{
+    unsigned int step, i;
+    const u8 *payload = frame + 3;
+    bounce = 0U;
+    clear_key();
+    for (mode = 1U; mode <= 5U; ++mode)
+    {
+        for (step = 0U; step < 4U; ++step)
+        {
+            u8 active = (step == 1U || step == 2U);
+            u8 value = active ? 0xFFU : 0U;
+            u8 crc = 0U;
+            pressed = active ? (1U << 10) : 0U;
+            frame_len = 0U;
+            sample_inputs();
+            key_control_choose();
+            assert(frame_len >= 4U && frame[0] == 0xAAU && frame[1] == mode);
+            for (i = 3U; i < frame_len - 1U; ++i)
+            {
+                crc ^= frame[i];
+            }
+            assert(crc == frame[frame_len - 1U]);
+            assert(R2 == 0U && key[2] == 0U);
+            if (mode == 1U)
+            {
+                assert(frame_len == 18U && !(payload[3] & 0x02U) && payload[5] == value);
+            }
+            else if (mode == 2U || mode == 3U)
+            {
+                assert(frame_len == 12U && (payload[6] & 0x0AU) == (active ? 0x08U : 0U));
+            }
+            else if (mode == 4U)
+            {
+                assert(frame_len == 14U && !(payload[6] & 0x80U));
+                assert((payload[7] & 0x02U) == (active ? 0x02U : 0U) && payload[8] == value);
+            }
+            else
+            {
+                assert(frame_len == 31U && (payload[0] & 0xA0U) == (active ? 0x80U : 0U));
+                assert(payload[16] == 0U && payload[18] == value);
+            }
+        }
+    }
+    puts("P11 数字 R2 通过五种协议的按下、持续按住、松开、R1 隔离和校验检查。");
+}
+/**
+ * 功能：验证按键、摇杆采样和协议灯的引脚状态。
+ * 参数：无。
+ * 返回值：全部通过时返回 0。
+ */
 int main(void)
 {
     unsigned int mask,i;
@@ -126,7 +209,7 @@ int main(void)
         key_Joystick_choose();
         assert(LF==12U && LB==11U && LL==23U && LR==24U);
         assert(RF==46U && RB==45U && RL==37U && RR==38U);
-        assert(R2==0U && key[2]==((mask>>10)&1U));
+        assert(R2 == ((mask & (1U << 10)) ? 0xFFU : 0U) && key[2] == 0U);
     }
     /* 每个单键在消抖等待时松开，不应保留其按下标志。 */
     for(i=0;i<13;i++)
@@ -145,81 +228,117 @@ int main(void)
     choose_first_data();
     assert(LFB_first_data==2000U && LLR_first_data==1900U);
     assert(RFB_first_data==1900U && RLR_first_data==2000U);
-    /* H3.5 新灯组合；XInput 两灯共用 P15，通过中断分时点亮。 */
-    for(i=0;i<=5;i++)
+    /* XInput 共用 P15，安卓共用 P20，重复刷新时不能重置灯脚电平。 */
+    for (i = 0U; i <= 5U; ++i)
     {
         control_light(i);
-        assert(P0_OE==0U && (P1_OE&~0x20U)==4U);
-        assert((P1_IE&0x20U)==0U && (P2_IE&1U)==0U);
-        assert((P1_OE&0x20U)==(i ? 0x20U : 0U));
-        assert((P2_OE&1U)==((i==2U || i==3U || i==4U) ? 1U : 0U));
-        assert(light_p15_mux==(i==1U));
-        if(i==2U) { assert(P15==0U && P20==0U); }
-        if(i==1U)
+        assert(P0_OE == 0U && (P1_OE & ~0x20U) == 4U);
+        assert((P1_IE & 0x20U) == 0U && (P2_IE & 1U) == 0U);
+        assert((P1_OE & 0x20U) == ((i && i != 4U) ? 0x20U : 0U));
+        assert((P2_OE & 1U) == ((i >= 2U && i <= 4U) ? 1U : 0U));
+        assert(light_mux_mode == ((i == 1U || i == 4U) ? i : 0U));
+        if (i == 1U || i == 4U)
         {
-            unsigned int tick;
-            unsigned char previous;
-            assert(TMR1_C0&0x80U);
-            for(tick=0U;tick<1000U;tick++)
+            unsigned int tick, high = 0U;
+            unsigned char previous, idle = (i == 1U ? P20 : P15);
+            assert(TMR1_C0 & 0x80U);
+            for (tick = 0U; tick < 1000U; ++tick)
             {
-                previous=P15;
-                control_light(1U);
-                assert(P15==previous);
-                TMR1_IF=0U; INT1Interrupt(); assert(P15==previous);
-                TMR1_IF=1U; INT1Interrupt(); assert(P15!=previous);
-                assert((P2_OE&1U)==0U && (P1_OE&~0x20U)==4U);
+                previous = (i == 1U ? P15 : P20);
+                control_light(i);
+                assert((i == 1U ? P15 : P20) == previous);
+                TMR1_IF = 0U;
+                INT1Interrupt();
+                assert((i == 1U ? P15 : P20) == previous);
+                TMR1_IF = 1U;
+                INT1Interrupt();
+                assert((i == 1U ? P15 : P20) != previous && !TMR1_IF);
+                assert((i == 1U ? P20 : P15) == idle);
+                assert((P1_OE & 0x20U) == (i == 1U ? 0x20U : 0U));
+                assert((P2_OE & 1U) == (i == 4U ? 1U : 0U));
+                high += (i == 1U ? P15 : P20);
             }
-            previous=P15; TMR3_EN;
-            TMR1_IF=1U; INT1Interrupt(); assert(P15==previous);
+            assert(high == 500U);
+            previous = (i == 1U ? P15 : P20);
+            TMR3_EN;
+            TMR1_IF = 1U;
+            INT1Interrupt();
+            assert((i == 1U ? P15 : P20) == previous);
             TMR3_DIS;
         }
-        if(i==3U) { assert(P15==0U && P20==1U); }
-        if(i==4U) { assert(P15==1U && P20==1U); }
-        if(i==5U) { assert(P15==0U); }
+        if (i == 2U || i == 3U)
+        {
+            assert(P15 == 0U && P20 == (i == 3U));
+        }
+        if (i == 5U)
+        {
+            assert(P15 == 0U);
+        }
     }
-    /* 已进入模式时退出模式1关闭定时器；等待连接时保留等待灯计时。 */
-    for(i=0U;i<2U;i++)
-    {
-        Rx_flag=!i;
-        if(i) { TMR1_EN; } else { TMR1_DIS; }
-        control_light(1U); control_light(1U); control_light(5U);
-        assert(((TMR1_C0&0x80U)!=0U)==i && !light_p15_mux);
-        TMR1_IF=1U; INT1Interrupt(); assert(P15==0U);
-    }
-    Rx_flag=1U;
-    control_light(1U); control_light(0U);
-    assert(!light_p15_mux && !(P1_OE&0x20U) && !(P2_OE&1U));
-    /* 等待灯只亮单颗 LED，定时器继续计时但不得翻转 P15。 */
-    Rx_flag=0U; TMR1_EN;
-    for(i=1U;i<=4U;i++)
+    /* 退出分时模式时，仅等待连接需要保留定时器1计时。 */
+    for (i = 0U; i < 2U; ++i)
     {
         unsigned char previous;
+        Rx_flag = !i;
         control_light(1U);
+        control_light(4U);
+        assert(light_mux_mode == 4U && !(P1_OE & 0x20U));
+        control_light(5U);
+        assert(((TMR1_C0 & 0x80U) != 0U) == i && !light_mux_mode);
+        previous = P20;
+        TMR1_IF = 1U;
+        INT1Interrupt();
+        assert(P15 == 0U && P20 == previous);
+    }
+    Rx_flag = 1U;
+    control_light(4U);
+    control_light(1U);
+    assert(light_mux_mode == 1U && !(P2_OE & 1U));
+    control_light(0U);
+    assert(!light_mux_mode && !(P1_OE & 0x20U) && !(P2_OE & 1U));
+    /* 等待灯只亮单颗 LED，定时器继续计时但不得翻转灯脚。 */
+    Rx_flag = 0U;
+    TMR1_EN;
+    for (i = 1U; i <= 4U; ++i)
+    {
+        unsigned char previous15, previous20;
+        control_light(i <= 2U ? 1U : 4U);
         conmonct_wait_light_enable(i);
-        assert(!light_p15_mux && (TMR1_C0&0x80U));
-        assert((P1_OE&0x20U)==((i==1U || i==4U) ? 0x20U : 0U));
-        assert((P2_OE&1U)==((i==2U || i==3U) ? 1U : 0U));
-        assert((P1_OE&~0x20U)==4U && P0_OE==0U);
-        if(i==1U) { assert(P15==0U); }
-        if(i==2U) { assert(P20==0U); }
-        if(i==3U) { assert(P20==1U); }
-        if(i==4U) { assert(P15==1U); }
-        previous=P15; TMR1_IF=1U; INT1Interrupt(); assert(P15==previous);
+        assert(!light_mux_mode && (TMR1_C0 & 0x80U));
+        assert((P1_OE & 0x20U) == ((i == 1U || i == 4U) ? 0x20U : 0U));
+        assert((P2_OE & 1U) == ((i == 2U || i == 3U) ? 1U : 0U));
+        assert((P1_OE & ~0x20U) == 4U && P0_OE == 0U);
+        if (i == 1U || i == 4U)
+        {
+            assert(P15 == (i == 4U));
+        }
+        else
+        {
+            assert(P20 == (i == 3U));
+        }
+        previous15 = P15;
+        previous20 = P20;
+        TMR1_IF = 1U;
+        INT1Interrupt();
+        assert(P15 == previous15 && P20 == previous20);
     }
     tm1_max_cnt=50U; wait_light_type=5U;
     conmonct_wait_light_enable(5U);
     assert(tm1_max_cnt==60U && wait_light_type==1U);
     assert(!(P1_OE&0x20U) && !(P2_OE&1U) && (TMR1_C0&0x80U));
     conmonct_wait_light_enable(1U); conmonct_wait_light_disable();
-    assert(!light_p15_mux && !(TMR1_C0&0x80U));
+    assert(!light_mux_mode && !(TMR1_C0&0x80U));
     assert(!(P1_OE&0x20U) && !(P2_OE&1U));
+    check_r2_reports();
     puts("H3.4 原理图：18个IO配置、8192组按键组合、13组消抖、ADC通道与校准、灯极性检查通过。");
     return 0;
 }
 '''
-path = OUT / "board.c"
-executable = OUT / "board.exe"
-path.write_text(program, encoding="utf-8")
-subprocess.run(["C:/msys64/mingw32/bin/gcc.exe", "-std=c99", "-Wall", "-Wextra", "-Werror",
-                "-I", str(ROOT / "2_CMSIS"), str(path), "-o", str(executable)], check=True)
-subprocess.run([str(executable)], check=True, timeout=15)
+with tempfile.TemporaryDirectory(prefix="h34_schematic_", dir=ROOT / "tmp") as directory:
+    OUT = Path(directory)
+    path = OUT / "board.c"
+    executable = OUT / "board.exe"
+    path.write_text(program, encoding="utf-8")
+    subprocess.run(["C:/msys64/mingw32/bin/gcc.exe", "-std=c99", "-finput-charset=UTF-8", "-Wall", "-Wextra", "-Werror",
+                    "-I", str(ROOT / "2_CMSIS"), str(path), "-o", str(executable)], check=True)
+    subprocess.run([str(executable)], check=True, timeout=15)

@@ -16,7 +16,8 @@
 extern unsigned char handshake_seen;
 
 void Ota_Init(void);
-void Ota_Input(unsigned char value);
+/* 返回 1 表示 C5 已应答，主循环应等待串口发送完毕后复位。 */
+unsigned char Ota_Input(unsigned char value);
 void Ota_Timeout(void);
 unsigned char Ota_AppValid(void);
 unsigned char Ota_HandshakeSeen(void);

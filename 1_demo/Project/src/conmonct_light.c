@@ -12,10 +12,14 @@ extern u8 commonct;
 extern u8 tm1_max_cnt;
 
 
+/**
+ * 功能：停止协议灯分时驱动，显示单颗等待灯。
+ * 参数：light_type 为等待灯序号。
+ * 返回值：无。
+ */
 void conmonct_wait_light_enable(u8 light_type)
 {
-	/* 等待灯独立控制单颗 LED，停止协议灯的 P15 分时驱动。 */
-	light_p15_mux = 0;
+	light_mux_mode = 0;
 	P15_OUT_DIS;
 	P15_IN_DIS;
 	P20_OUT_DIS;
@@ -55,7 +59,7 @@ void conmonct_wait_light_disable(void)
 {
 	TMR3_DIS;
 	TMR3_INT_IF_CLR;
-	light_p15_mux = 0;
+	light_mux_mode = 0;
 	TMR1_DIS;
 
 	P15_OUT_DIS;

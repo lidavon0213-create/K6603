@@ -18,6 +18,11 @@ xdata u8 continuous_flag = 0;
 
 #define delay_time 5
 
+/**
+ * 功能：初始化按键、摇杆及指示灯引脚。
+ * 参数：无。
+ * 返回值：无。
+ */
 void key_init(void)
 {
 	/* 撤销旧 GPIO/ADC 复用，P12/P13 的 UART 复用由 PORT_Init 保留。 */
@@ -51,7 +56,7 @@ void key_init(void)
 	P10_PD_DIS;
 	P10_PU_EN;
 
-	/* 实板 P11 是 R1，P04/P02 分别是左右摇杆按下。 */
+	/* 实板 P11 是 R2，P04/P02 分别是左右摇杆按下。 */
 	P11_OUT_DIS;
 	P11_IN_EN;
 	P11_PD_DIS;
@@ -165,14 +170,19 @@ void key_Joystick_choose(void)
 
 }
 
+/**
+ * 功能：扫描并消抖 R2、摇杆按键及功能键，记录本轮按键状态。
+ * 参数：无。
+ * 返回值：无。
+ */
 void check_function_shoulder(void)
 {
-	if (P1_1 == 0) // R1，按实板功能修正原理图标记
+	if (P1_1 == 0) // R2 数字按键，低电平按下
 	{
 		delay_1ms(delay_time);
 		if (P1_1 == 0)
 		{
-			key[2] = 1;
+			R2 = 0xFFU;
 		}
 	}
 

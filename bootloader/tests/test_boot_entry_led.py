@@ -1,4 +1,4 @@
-"""执行当前 Boot 主循环，验证软件入口、六秒超时、升级成功应答、自动复位及无灯效。"""
+"""执行当前 Boot 主循环，验证软件入口、六秒超时、整包校验失败后重新升级、成功复位及无灯效。"""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -58,21 +58,30 @@ static const unsigned char c5[] = {0x55,0x55,0xC5,0x80};
 static void advance_timer(void)
 {
     assert(!GIE && (TMR2_C0 & 0x80U) && UART0_TXC == 0x02U);
-    assert(sent_count >= 5U && request == 0U && record == 0xA6U);
-    assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC5\x01\x01", 5U) == 0);
+    assert(sent_count >= 5U);
+    if (send_c3 == 11U)
+    {
+        assert(request == 0xC1U && record == 0x5BU && !Ota_AppValid());
+        assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC5\x01\x00", 5U) == 0);
+    }
+    else
+    {
+        assert(request == 0U && record == 0xA6U && Ota_AppValid());
+        assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC5\x01\x01", 5U) == 0);
+    }
     assert(WDT_C == 0x10U && elapsed_ticks < 2U);
     ++elapsed_ticks;
     TMR2_IF = 1U;
 }
 /**
- * 功能：验证成功应答和看门狗顺序，模拟芯片复位。
+ * 功能：验证 C5 应答和看门狗顺序，模拟芯片复位。
  * 参数：无。
  * 返回值：不返回。
  */
 static void simulate_reset(void)
 {
     assert(!GIE && WDT_C == 3U && watchdog_feeds == 1U && elapsed_ticks == 2U);
-    assert(Ota_AppValid() && Ota_HandshakeSeen());
+    assert(Ota_HandshakeSeen());
     reset_seen = 1U;
     longjmp(done, 1);
 }
@@ -84,6 +93,10 @@ static void simulate_reset(void)
 static void tick(void)
 {
     unsigned int begin_tick = send_c3 == 7U ? 586U : (send_c3 == 8U ? 587U : 100U);
+    if (send_c3 == 12U)
+    {
+        begin_tick = 620U;
+    }
     if (WDT_C == 3U)
     {
         assert(!GIE && elapsed_ticks == 2U);
@@ -117,11 +130,34 @@ static void tick(void)
     {
         Boot_RxBuffer[Boot_RxHead++] = 0x55U;
     }
-    if (send_c3 == 5U || send_c3 == 9U || send_c3 == 10U || send_c3 == 11U)
+    /* 校验失败复位后，等到超过六秒才重发相同的 C3 和第 0 包。 */
+    if (send_c3 == 12U)
     {
-        if (send_c3 != 10U && steps >= 150U && steps < 150U + sizeof(c4))
+        if (steps == begin_tick)
+        {
+            assert(!Ota_HandshakeSeen() && !Ota_AppValid() && clear_calls == 0U);
+            assert(sent_count >= 10U);
+            assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC1\x01\x01", 5U) == 0);
+        }
+        if (steps >= 650U && steps < 650U + sizeof(c4))
+        {
+            Boot_RxBuffer[Boot_RxHead++] = c4[steps - 650U];
+        }
+        if (steps >= 680U && steps < 680U + sizeof(c5))
+        {
+            Boot_RxBuffer[Boot_RxHead++] = c5[steps - 680U];
+        }
+    }
+    if (send_c3 == 5U || send_c3 == 9U || send_c3 == 10U ||
+        send_c3 == 11U || send_c3 == 13U || send_c3 == 14U)
+    {
+        if (send_c3 != 10U && send_c3 != 13U && steps >= 150U && steps < 150U + sizeof(c4))
         {
             Boot_RxBuffer[Boot_RxHead++] = c4[steps - 150U];
+        }
+        if (send_c3 == 14U && steps == 200U)
+        {
+            save_ok = 0U;
         }
         if (send_c3 == 11U && steps == 200U)
         {
@@ -251,7 +287,7 @@ static void scenario(unsigned char pins, unsigned char valid, unsigned char kind
     }
 }
 /**
- * 功能：验证软件入口、六秒边界、合法握手及完成后清除请求。
+ * 功能：验证软件入口、六秒边界、整包校验失败后重传和升级成功启动。
  * 参数：无。
  * 返回值：检查通过返回零。
  */
@@ -304,10 +340,38 @@ int main(void)
     /* 未握手时发送 C5 不触发复位，原有六秒回退仍生效。 */
     scenario(0U, 1U, 10U, 0xC1U, 1U);
     assert(!reset_seen && jumped && steps == 599U);
-    /* 固件校验失败或升级请求清除失败，继续驻留并允许重试。 */
+    /* 模拟损坏的应用，确认先返回失败，再自动复位。 */
     scenario(0U, 1U, 11U, 0xC1U, 1U);
-    assert(!reset_seen && !jumped && steps == 700U && request == 0xC1U);
-    assert(record == 0x5BU && clear_calls == 0U);
+    assert(reset_seen && !jumped && steps == 203U && request == 0xC1U);
+    assert(record == 0x5BU && clear_calls == 0U && flash_area[1] != 0x34U);
+    /* 保留上次失败后的 EEPROM 和 Flash，重新运行 Boot。 */
+    send_c3 = 12U;
+    running = jumped = reset_seen = elapsed_ticks = watchdog_feeds = 0U;
+    steps = sent_count = 0U;
+    if (setjmp(done) == 0)
+    {
+        run_boot();
+    }
+    assert(reset_seen && !jumped && steps == 683U && request == 0U);
+    assert(record == 0xA6U && clear_calls == 1U && flash_area[1] == 0x34U);
+    assert(sent_count >= 15U);
+    assert(memcmp(sent + sent_count - 15U, "\x55\x55\xC3\x01\x01", 5U) == 0);
+    assert(memcmp(sent + sent_count - 10U, "\x55\x55\xC4\x01\x01", 5U) == 0);
+    running = jumped = reset_seen = 0U;
+    steps = sent_count = 0U;
+    if (setjmp(done) == 0)
+    {
+        run_boot();
+    }
+    assert(!reset_seen && jumped && steps == 0U && sent_count == 0U);
+    /* 缺包、保存有效记录失败、清除请求失败均不触发复位。 */
+    for (kind = 13U; kind <= 14U; ++kind)
+    {
+        scenario(0U, 1U, kind, 0xC1U, 1U);
+        assert(!reset_seen && !jumped && steps == 700U && request == 0xC1U);
+        assert(record == 0x5BU && clear_calls == 0U);
+        assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC5\x01\x00", 5U) == 0);
+    }
     scenario(0U, 1U, 5U, 0xC1U, 0U);
     assert(!reset_seen && !jumped && steps == 700U && request == 0xC1U);
     assert(record == 0xA6U && clear_calls == 1U);
@@ -336,7 +400,7 @@ int main(void)
         }
         assert(!reset_seen && jumped && steps == 0U && sent_count == 0U);
     }
-    puts("Boot 软件入口、六秒超时边界、合法 C3、C5 失败驻留、重试、成功应答后看门狗复位及新应用直跳检查通过。");
+    puts("Boot 软件入口、六秒超时边界、合法 C3、C5 整包校验失败复位、超时后从第 0 包重传、写入失败驻留及成功启动检查通过。");
     return 0;
 }
 """

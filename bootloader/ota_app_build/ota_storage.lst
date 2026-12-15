@@ -1,4 +1,4 @@
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/12/2026 17:18:17 PAGE 1   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/15/2026 12:06:23 PAGE 1   
 
 
 C51 COMPILER V9.52.0.0, COMPILATION OF MODULE OTA_STORAGE
@@ -62,7 +62,7 @@ line level    source
   52   1      
   53   1          /* 官方 SDK 使用 0x53 锁定；锁定读回为 0，写入数据也必须已读回一致。*/
   54   1          IAP_PR = 0x53U;
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/12/2026 17:18:17 PAGE 2   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/15/2026 12:06:23 PAGE 2   
 
   55   1          CLR_WDT;
   56   1          return (unsigned char)(IAP_PR == 0U && written != 0U);
@@ -126,7 +126,7 @@ line level    source
  114   1          *state = (marker == MARK_VALID) ? OTA_STATE_VALID : OTA_STATE_UPDATING; // 获取当前的状态
  115   1      
  116   1          *length = (unsigned int)code_read(RECORD_BASE + 1U) |
-C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/12/2026 17:18:17 PAGE 3   
+C51 COMPILER V9.52.0.0   OTA_STORAGE                                                       12/15/2026 12:06:23 PAGE 3   
 
  117   1                    ((unsigned int)code_read(RECORD_BASE + 2U) << 8); // 8201和8202两个字节存储了长度�
              -��息

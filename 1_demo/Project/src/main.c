@@ -34,7 +34,7 @@ void main()
 	tim3_init();
 
 	choose_first_data();
-	/* 此板只有四轴 ADC，P11 的 R1 使用数字按键检测。 */
+	/* 此板只有四轴 ADC，P11 的 R2 使用数字按键检测。 */
 
 	GIE_EN;
 	//check github mode vs code

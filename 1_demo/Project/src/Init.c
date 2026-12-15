@@ -4,8 +4,8 @@
 
 u8 check_port_cnt = 0;
 u8 Ps3_Xinput_type = 0;
-/* LED1/LED2 共用 P15，由定时器1分时点亮。 */
-volatile bit light_p15_mux = 0;
+/* 定时器1分时驱动：0 关闭，1 对应 XInput 的 P15，4 对应安卓的 P20。 */
+volatile unsigned char light_mux_mode = 0;
 extern u8 Rx_flag;
 
 void system_init()
@@ -157,12 +157,21 @@ void check_Ps3OrXinput(void)
 	}
 }
 
+/**
+ * 功能：按协议选择指示灯，共用同一引脚的两颗灯由定时器1交替点亮。
+ * 参数：light_type 为当前协议模式，0 表示关灯。
+ * 返回值：无。
+ */
 void control_light(u8 light_type)
 {
-	/* 仅离开模式1时停止交替驱动，持续模式1时保持定时器运行。 */
-	if (light_p15_mux && light_type != 1)
+	if (light_mux_mode != 0U)
 	{
-		light_p15_mux = 0;
+		/* 重复刷新同一模式时保留当前灯脚电平。 */
+		if (light_mux_mode == light_type)
+		{
+			return;
+		}
+		light_mux_mode = 0U;
 		/* 等待连接时定时器1还负责切换等待灯，需继续运行。 */
 		if (Rx_flag)
 		{
@@ -179,9 +188,8 @@ void control_light(u8 light_type)
 	switch (light_type)
 	{
 	case 1: // XInput：LED1、LED2，快速交替 P15 电平
-		/* 保留当前电平，避免主循环重复调用造成某颗灯常灭。 */
 		P15_OUT_EN;
-		light_p15_mux = 1;
+		light_mux_mode = 1U;
 		TMR1_EN;
 		break;
 
@@ -198,11 +206,10 @@ void control_light(u8 light_type)
 		P20_SET;
 		P20_OUT_EN;
 		break;
-	case 4: // Android：LED2、LED3
-		P15_SET;
-		P15_OUT_EN;
-		P20_SET;
+	case 4: // 安卓：P15 保持高阻，P20 高亮 LED3、低亮 LED4
 		P20_OUT_EN;
+		light_mux_mode = 4U;
+		TMR1_EN;
 		break;
 	case 5: // PS3：LED1
 		P15_CLR;

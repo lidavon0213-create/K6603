@@ -52,6 +52,18 @@ static jmp_buf reset_done;
 #define End_Value 0xAAU
 #define u8 unsigned char
 #define bit unsigned char
+static unsigned char tx_count, expected_gie;
+/**
+ * 功能：记录查询回复字节数并确认发送前已恢复原中断状态。
+ * 参数：value 为发送的字节。
+ * 返回值：无。
+ */
+void UART0_TX_DAT(unsigned char value)
+{
+    (void)value;
+    assert(GIE == expected_gie && tx_count < 25U);
+    ++tx_count;
+}
 /**
  * 功能：模拟 SDK 的 IAP 解锁接口。
  * 参数：无。
@@ -185,12 +197,46 @@ int main(void)
 {
     static const unsigned char command[] = {0x55,0xC1,1,1,0xAA};
     static const unsigned char normal[] = {0x55,0x12,1,1,0xAA};
+    static const unsigned char query[] =
+    {
+        0x55U, 0xC6U, 0x00U, 0x00U, 0xAAU
+    };
     unsigned char changed[5];
     unsigned char zero = 0U;
     unsigned int position, value, index;
     unsigned char interrupt_state, mode_state;
     memset(eeprom, 0xA6, sizeof(eeprom));
     eeprom[5] = 0xFFU;
+    /* 改动任意一个字节后都不应产生 C6 回复。 */
+    for (position = 0U; position < 5U; ++position)
+    {
+        for (value = 0U; value < 256U; ++value)
+        {
+            if (value == query[position])
+            {
+                continue;
+            }
+            memcpy(changed, query, 5U);
+            changed[position] = (unsigned char)value;
+            feed(changed, 5U);
+            app_iteration();
+            assert(!tx_count && !attempts && !resets);
+        }
+    }
+    for (interrupt_state = 0U; interrupt_state < 2U; ++interrupt_state)
+    {
+        expected_gie = interrupt_state;
+        GIE = interrupt_state;
+        feed(query, 4U);
+        app_iteration();
+        assert(!tx_count);
+        feed(query + 4U, 1U);
+        app_iteration();
+        assert(tx_count == 25U && GIE == interrupt_state);
+        assert(!attempts && !resets && !unlocks && eeprom[5] == 0xFFU);
+        tx_count = 0U;
+    }
+    puts("C6 查询的错误帧、残帧、原中断状态和升级标记隔离检查通过。");
     for (position = 0U; position < 5U; ++position)
     {
         for (value = 0U; value < 256U; ++value)

@@ -28,7 +28,7 @@ void Ota_HwSend(unsigned char value)
 }
 
 /**
- * 功能：为 C5 成功应答预留完整的发送时间，再通过看门狗复位启动新应用。
+ * 功能：等待 C5 应答发完，再通过看门狗复位，由 EEPROM 记录决定启动应用或重新升级。
  * 参数：无。
  * 返回值：不返回。
  */
@@ -77,7 +77,7 @@ static void jump_application(void)
 }
 
 /**
- * 功能：处理升级请求，未握手超时后启动有效应用，升级成功后自动复位。
+ * 功能：处理升级请求，未握手超时后启动有效应用，升级成功或整包校验和不匹配时复位。
  * 参数：无。
  * 返回值：不返回。
  */
@@ -157,9 +157,7 @@ void main(void)
         {
             value = Boot_RxBuffer[Boot_RxTail];
             ++Boot_RxTail;
-            Ota_Input(value);
-            /* C3 握手后，只有 C5 提交镜像并清除请求成功才会恢复有效状态。 */
-            if (Ota_HandshakeSeen() != 0U && Ota_AppValid() != 0U)
+            if (Ota_Input(value) != 0U)
             {
                 reset_after_upgrade();
             }

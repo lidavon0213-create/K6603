@@ -80,13 +80,14 @@ static unsigned char App_UpgradeWriteMarker(void)
 }
 
 /**
- * 功能：解析模式和升级命令，0x56 进入普通 PS3，0xDD 进入 PS3 并同步闪灯。
+ * 功能：解析模式、升级和在线查询命令，收到完整 C6 查询帧后连续回复五包。
  * 参数：无。
  * 返回值：无。
  */
 void Reason_Rx_Data_Choose_Funtion(void)
 {
     u8 command;
+    u8 i;
     u8 interrupt_enabled = GIE;
 
     /* 在关闭中断期间判断完整帧并取走命令，防止串口中断改写接收缓冲。 */
@@ -116,6 +117,34 @@ void Reason_Rx_Data_Choose_Funtion(void)
             {
                 /* 停止喂狗，等待硬件复位后由 Boot 检查升级请求。 */
             }
+        }
+        return;
+    }
+
+    /* C6 在线查询只响应两个参数均为零的完整帧。 */
+    if (Rx_data_buff[0] == 0x55U &&
+        Rx_data_buff[1] == 0xC6U &&
+        Rx_data_buff[2] == 0x00U &&
+        Rx_data_buff[3] == 0x00U &&
+        Rx_data_buff[4] == 0xAAU)
+    {
+        Rx_data_buff[4] = 0U;
+        if (interrupt_enabled != 0U)
+        {
+            GIE_EN;
+        }
+        else
+        {
+            GIE_DIS;
+        }
+
+        for (i = 0U; i < 5U; ++i)
+        {
+            UART0_TX_DAT(0x55U);
+            UART0_TX_DAT(0xC6U);
+            UART0_TX_DAT(0x01U);
+            UART0_TX_DAT(0x01U);
+            UART0_TX_DAT(0xAAU);
         }
         return;
     }

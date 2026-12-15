@@ -51,15 +51,26 @@ void INT5Interrupt() interrupt 10
 	INT5_IF_CLR;
 }
 
+/**
+ * 功能：分时点亮协议指示灯，并维护等待灯计时。
+ * 参数：无。
+ * 返回值：无。
+ */
 void INT1Interrupt() interrupt 2
 {
-
 	if (TMR1_IF)
 	{
 		/* 定时器3闪灯时暂停分时驱动，避免两路灯效互相覆盖。 */
-		if (light_p15_mux && ((TMR3_C0 & 0x80) == 0))
+		if ((TMR3_C0 & 0x80U) == 0U)
 		{
-			P15 ^= 1;
+			if (light_mux_mode == 1U)
+			{
+				P15_REVS;
+			}
+			else if (light_mux_mode == 4U)
+			{
+				P20_REVS;
+			}
 		}
 
 		if (tm1_cnt == tm1_max_cnt)
@@ -69,7 +80,7 @@ void INT1Interrupt() interrupt 2
 		}
 
 		tm1_cnt++;
-		TMR1_IF = 0;
+		TMR1_INT_IF_CLR;
 	}
 }
 

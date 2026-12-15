@@ -1,4 +1,4 @@
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 1   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 12:06:23 PAGE 1   
 
 
 C51 COMPILER V9.52.0.0, COMPILATION OF MODULE BOOT_MAIN
@@ -38,7 +38,8 @@ line level    source
   28   1      }
   29          
   30          /**
-  31           * 功能：为 C5 成功应答预留完整的发送时间，再通过看门狗复位启动新应用。
+  31           * 功能：等待 C5 应答发完，再通过看门狗复位，由 EEPROM 记录决定启动应用或重�
+             -��升级。
   32           * 参数：无。
   33           * 返回值：不返回。
   34           */
@@ -61,9 +62,9 @@ line level    source
   50   1          WDT_SYSCLK_1MS;
   51   1          CLR_WDT;
   52   1          for (;;)
-  53   1          {
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 2   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 12:06:23 PAGE 2   
 
+  53   1          {
   54   2              /* 停止喂狗，复位后由 Boot 重新校验应用。 */
   55   2          }
   56   1      }
@@ -90,7 +91,8 @@ line level    source
   77   1      }
   78          
   79          /**
-  80           * 功能：处理升级请求，未握手超时后启动有效应用，升级成功后自动复位。
+  80           * 功能：处理升级请求，未握手超时后启动有效应用，升级成功或整包校验和不�
+             -��配时复位。
   81           * 参数：无。
   82           * 返回值：不返回。
   83           */
@@ -124,10 +126,10 @@ line level    source
  111   1          UART0_BRL = 69U;
  112   1          UART0_BRH = 0U;
  113   1          UART0_TX8_1S;
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 12:06:23 PAGE 3   
+
  114   1          UART0_RX8;
  115   1          UART0_RX0_IF_CLR;
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 3   
-
  116   1      
  117   1          /* 约 10 ms 的独立 LRC 节拍，用于就绪通知和残帧超时。 */
  118   1          TMR2_DIS;
@@ -172,63 +174,61 @@ line level    source
  157   2              {
  158   3                  value = Boot_RxBuffer[Boot_RxTail];
  159   3                  ++Boot_RxTail;
- 160   3                  Ota_Input(value);
- 161   3                  /* C3 握手后，只有 C5 提交镜像并清除请求成功才会恢复有效状态。 */
- 162   3                  if (Ota_HandshakeSeen() != 0U && Ota_AppValid() != 0U)
- 163   3                  {
- 164   4                      reset_after_upgrade();
- 165   4                  }
- 166   3                  /* 收到字节后重新计算约 30 ms 的残帧空闲超时。 */
- 167   3                  frame_idle_ticks = 0U;
- 168   3              }
- 169   2      
- 170   2              /* 轮询定时标志，不使用定时器中断。 */
- 171   2              if (TMR2_IF != 0U)
- 172   2              {
- 173   3                  TMR2_IF = 0U;
- 174   3      
- 175   3                  /* 仅完整合法 C3 取消倒计时，噪声和残帧不延长等待。 */
- 176   3                  if (Ota_HandshakeSeen() == 0U && wait_ticks != 0U)
- 177   3                  {
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 4   
+ 160   3                  if (Ota_Input(value) != 0U)
+ 161   3                  {
+ 162   4                      reset_after_upgrade();
+ 163   4                  }
+ 164   3                  /* 收到字节后重新计算约 30 ms 的残帧空闲超时。 */
+ 165   3                  frame_idle_ticks = 0U;
+ 166   3              }
+ 167   2      
+ 168   2              /* 轮询定时标志，不使用定时器中断。 */
+ 169   2              if (TMR2_IF != 0U)
+ 170   2              {
+ 171   3                  TMR2_IF = 0U;
+ 172   3      
+ 173   3                  /* 仅完整合法 C3 取消倒计时，噪声和残帧不延长等待。 */
+ 174   3                  if (Ota_HandshakeSeen() == 0U && wait_ticks != 0U)
+ 175   3                  {
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 12:06:23 PAGE 4   
 
- 178   4                      --wait_ticks;
- 179   4                      if (wait_ticks == 0U && Ota_AppValid() != 0U &&
- 180   4                          Ota_HwClearRequest() != 0U)
- 181   4                      {
- 182   5                          jump_application();
- 183   5                      }
- 184   4                  }
- 185   3      
- 186   3                  /* 按原间隔发送就绪通知，接收合法 C3 后停止通知。 */
- 187   3                  if (send_ticks < BOOT_SEND_TICKS)
- 188   3                  {
- 189   4                      ++send_ticks;
- 190   4                  }
- 191   3                  else
- 192   3                  {
- 193   4                      Ota_NotifyReady();
- 194   4                      send_ticks = 0U;
- 195   4                  }
- 196   3      
- 197   3                  if (frame_idle_ticks < BOOT_FRAME_GAP_TICKS)
- 198   3                  {
- 199   4                      ++frame_idle_ticks;
- 200   4      
- 201   4                      if (frame_idle_ticks == BOOT_FRAME_GAP_TICKS)
- 202   4                      {
- 203   5                          Ota_Timeout();
- 204   5                      }
- 205   4                  }
- 206   3              }
- 207   2      
- 208   2              /* 应用无效、升级已开始或清除请求失败时继续驻留。 */
- 209   2          }
- 210   1      }
+ 176   4                      --wait_ticks;
+ 177   4                      if (wait_ticks == 0U && Ota_AppValid() != 0U &&
+ 178   4                          Ota_HwClearRequest() != 0U)
+ 179   4                      {
+ 180   5                          jump_application();
+ 181   5                      }
+ 182   4                  }
+ 183   3      
+ 184   3                  /* 按原间隔发送就绪通知，接收合法 C3 后停止通知。 */
+ 185   3                  if (send_ticks < BOOT_SEND_TICKS)
+ 186   3                  {
+ 187   4                      ++send_ticks;
+ 188   4                  }
+ 189   3                  else
+ 190   3                  {
+ 191   4                      Ota_NotifyReady();
+ 192   4                      send_ticks = 0U;
+ 193   4                  }
+ 194   3      
+ 195   3                  if (frame_idle_ticks < BOOT_FRAME_GAP_TICKS)
+ 196   3                  {
+ 197   4                      ++frame_idle_ticks;
+ 198   4      
+ 199   4                      if (frame_idle_ticks == BOOT_FRAME_GAP_TICKS)
+ 200   4                      {
+ 201   5                          Ota_Timeout();
+ 202   5                      }
+ 203   4                  }
+ 204   3              }
+ 205   2      
+ 206   2              /* 应用无效、升级已开始或清除请求失败时继续驻留。 */
+ 207   2          }
+ 208   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    410    ----
+   CODE SIZE        =    398    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =    256    ----
    PDATA SIZE       =   ----    ----

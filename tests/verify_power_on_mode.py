@@ -53,9 +53,25 @@ typedef unsigned int u16;
 #define key_Joystick_choose() ((void)0)
 #define clear_key() ((void)0)
 #define choose_mode(selected_mode, buffer) ((void)(selected_mode), (void)(buffer), ++reports)
-static u8 light_p15_mux, conmonct_frist, wait_light_type, tm1_max_cnt, Rx_flag, mode, rx_byte;
+static u8 light_mux_mode, tm1_cnt, conmonct_frist, wait_light_type, tm1_max_cnt, Rx_flag, mode, rx_byte;
 static unsigned int reports;
 static volatile u8 Rx_data_buff[5], Rx_cnt;
+static u8 reply_count;
+/**
+ * 功能：逐字节检查在线应答内容，确认取帧及恢复中断均在发送之前完成。
+ * 参数：value 为应用发送的字节。
+ * 返回值：无。
+ */
+void UART0_TX_DAT(u8 value)
+{
+    static const u8 reply[] =
+    {
+        0x55U, 0xC6U, 0x01U, 0x01U, 0xAAU
+    };
+    assert(GIE && Rx_data_buff[4] == 0U);
+    assert(reply_count < 25U && value == reply[reply_count % 5U]);
+    ++reply_count;
+}
 /**
  * 功能：模拟 SDK 串口分频写入。
  * 参数：value 为分频值。
@@ -91,7 +107,7 @@ for name in ["key_init", "key_control_choose"]:
     program += extract(key_source, name) + "\n"
 for name in ["conmonct_wait_light_enable", "conmonct_wait_light_disable"]:
     program += extract(light_source, name) + "\n"
-for name in ["INT5Interrupt", "INT2Interrupt"]:
+for name in ["INT5Interrupt", "INT1Interrupt", "INT2Interrupt"]:
     program += extract(interrupt_source, name) + "\n"
 program += extract(handler_source, "Reason_Rx_Data_Choose_Funtion") + "\n"
 program += r'''
@@ -120,7 +136,7 @@ static void reset_application(unsigned char pressed)
 {
     unsigned int index;
     memset(test_regs, 0, sizeof(test_regs));
-    light_p15_mux = conmonct_frist = Rx_flag = rx_byte = Rx_cnt = 0U;
+    tm1_cnt = light_mux_mode = conmonct_frist = Rx_flag = rx_byte = Rx_cnt = 0U;
     mode = 1U;
     wait_light_type = 1U;
     tm1_max_cnt = 50U;
@@ -150,6 +166,31 @@ static void send_frame(const unsigned char *bytes)
     one_iteration();
 }
 /**
+ * 功能：验证单次查询只回复五包，保持模式、灯脚、定时器和正常上报。
+ * 参数：无。
+ * 返回值：无。
+ */
+static void check_query(void)
+{
+    static const u8 query[] =
+    {
+        0x55U, 0xC6U, 0x00U, 0x00U, 0xAAU
+    };
+    u8 saved_flag = Rx_flag, saved_mode = mode, saved_mux = light_mux_mode;
+    u8 timer1 = TMR1_C0, timer3 = TMR3_C0, p15 = P15, p20 = P20;
+    u8 oe1 = P1_OE, oe2 = P2_OE;
+    unsigned int before = reports;
+    assert(reply_count == 0U);
+    send_frame(query);
+    assert(reply_count == 25U);
+    one_iteration();
+    assert(reply_count == 25U && reports == before + (saved_flag ? 2U : 0U));
+    assert(Rx_flag == saved_flag && mode == saved_mode && light_mux_mode == saved_mux);
+    assert(TMR1_C0 == timer1 && TMR3_C0 == timer3 && P15 == p15 && P20 == p20);
+    assert(P1_OE == oe1 && P2_OE == oe2);
+    reply_count = 0U;
+}
+/**
  * 功能：确认串口闪灯启动时的标志、灯脚及定时器状态。
  * 参数：无。
  * 返回值：无。
@@ -159,7 +200,7 @@ static void expect_flash(void)
     assert(Rx_flag == 1U && mode == 5U);
     assert((P0_OE & 0xC0U) == 0U && (P0_IE & 0xC0U) == 0xC0U);
     assert((TMR3_C0 & 0x80U) != 0U && (TMR1_C0 & 0x80U) == 0U);
-    assert(!light_p15_mux && P15 == 1U && P20 == 1U);
+    assert(!light_mux_mode && P15 == 1U && P20 == 1U);
     assert((P1_OE & 0x20U) != 0U && (P2_OE & 1U) != 0U);
 }
 /**
@@ -249,6 +290,17 @@ int main(void)
         send_frame(frame);
         assert((TMR3_C0 & 0x80U) == 0U && TMR3_IF == 0U);
         assert(mode == modes[index]);
+        if (commands[index] == 0x78U)
+        {
+            assert(light_mux_mode == 4U && (TMR1_C0 & 0x80U));
+            assert(!(P1_OE & 0x20U) && !(P1_IE & 0x20U) && (P2_OE & 1U));
+            saved_p15 = P15;
+            saved_p20 = P20;
+            TMR1_IF = 1U;
+            INT1Interrupt();
+            assert(P15 == saved_p15 && P20 != saved_p20);
+        }
+        check_query();
         assert(Rx_flag == (commands[index] == 0x56U ? 1U : (commands[index] == 0xCCU ? 0U : 2U)));
         saved_p15 = P15;
         saved_p20 = P20;
@@ -260,9 +312,12 @@ int main(void)
     reset_application(0U);
     send_frame(flash_command);
     memcpy(frame, flash_command, 5U);
+    check_query();
+    check_query();
     frame[1] = 0xEEU;
     send_frame(frame);
     expect_flash();
+    puts("C6 查询通过，等待、各上报模式及闪灯状态均回复五包，模式和灯效保持不变。");
     puts("串口闪灯检查通过：上电 MODE 不触发、0x56 普通 PS3 和 0xDD 闪灯 PS3 全参数检查、同步翻转、六种命令退出及重复进入。");
     return 0;
 }

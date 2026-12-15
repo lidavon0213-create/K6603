@@ -9,7 +9,7 @@
 
 extern unsigned char check_port_cnt;
 extern unsigned char Ps3_Xinput_type;
-extern volatile bit light_p15_mux;
+extern volatile unsigned char light_mux_mode;
 
 
 void PORT_Init(void);

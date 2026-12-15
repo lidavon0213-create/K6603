@@ -1,4 +1,4 @@
-LX51 LINKER/LOCATER V4.66.1.0                                                           12/15/2026  11:36:44  PAGE 1
+LX51 LINKER/LOCATER V4.66.1.0                                                           12/15/2026  16:51:08  PAGE 1
 
 
 LX51 LINKER/LOCATER V4.66.1.0, INVOKED BY:
@@ -30,9 +30,9 @@ ACTIVE MEMORY CLASSES OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 
 BASE        START       END         USED      MEMORY CLASS
 ==========================================================
-C:000000H   C:000000H   C:00FFFFH   000785H   CODE
+C:000000H   C:000000H   C:00FFFFH   00079BH   CODE
 I:000000H   I:000000H   I:0000FFH   000049H   IDATA
-I:000000H   I:000000H   I:00007FH   00002BH   DATA
+I:000000H   I:000000H   I:00007FH   00002CH   DATA
 X:000000H   X:000000H   X:00FFFFH   000100H   XDATA
 
 
@@ -45,11 +45,11 @@ START     STOP      LENGTH    ALIGN  RELOC    MEMORY CLASS   SEGMENT NAME
 * * * * * * * * * * *   D A T A   M E M O R Y   * * * * * * * * * * * * *
 000000H   000007H   000008H   ---    AT..     DATA           "REG BANK 0"
 000008H   000017H   000010H   BYTE   UNIT     DATA           ?DT?OTA_PROTOCOL
-000018H   000026H   00000FH   BYTE   UNIT     DATA           _DATA_GROUP_
-000027H   000029H   000003H   BYTE   UNIT     DATA           ?DT?BOOT_MAIN
-00002AH   00002AH   000001H   BYTE   UNIT     DATA           ?DT?BOOT_STARTUP
-00002BH   000072H   000048H   BYTE   UNIT     IDATA          ?ID?OTA_PROTOCOL
-000073H   000073H   000001H   BYTE   UNIT     IDATA          ?STACK
+000018H   000027H   000010H   BYTE   UNIT     DATA           _DATA_GROUP_
+000028H   00002AH   000003H   BYTE   UNIT     DATA           ?DT?BOOT_MAIN
+00002BH   00002BH   000001H   BYTE   UNIT     DATA           ?DT?BOOT_STARTUP
+00002CH   000073H   000048H   BYTE   UNIT     IDATA          ?ID?OTA_PROTOCOL
+000074H   000074H   000001H   BYTE   UNIT     IDATA          ?STACK
 
 * * * * * * * * * * *   C O D E   M E M O R Y   * * * * * * * * * * * * *
 000000H   000002H   000003H   ---    OFFS..   CODE           ?CO??C_STARTUP?0
@@ -67,31 +67,31 @@ START     STOP      LENGTH    ALIGN  RELOC    MEMORY CLASS   SEGMENT NAME
 00004EH   000052H   000005H   ---    ---      **GAP**
 000053H   000055H   000003H   ---    OFFS..   CODE           ?CO?BOOT_VECTORS?5
 000056H   00005AH   000005H   ---    ---      **GAP**
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 2
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 2
 
 
 00005BH   00005DH   000003H   ---    OFFS..   CODE           ?CO?BOOT_VECTORS?6
-00005EH   0001B1H   000154H   BYTE   UNIT     CODE           ?PR?MAIN?BOOT_MAIN
-0001B2H   0002A7H   0000F6H   BYTE   UNIT     CODE           ?PR?HANDLE_DATA?OTA_PROTOCOL
-0002A8H   000381H   0000DAH   BYTE   UNIT     CODE           ?PR?HANDLE_BEGIN?OTA_PROTOCOL
-000382H   000423H   0000A2H   BYTE   UNIT     CODE           ?PR?_OTA_INPUT?OTA_PROTOCOL
-000424H   00049CH   000079H   BYTE   UNIT     CODE           ?PR?_WRITE_BYTE?OTA_STORAGE
-00049DH   000508H   00006CH   BYTE   UNIT     CODE           BOOT_UART_CODE
-000509H   00056AH   000062H   BYTE   UNIT     CODE           ?PR?OTA_INIT?OTA_PROTOCOL
-00056BH   0005C3H   000059H   BYTE   UNIT     CODE           ?PR?_OTA_HWSAVE?OTA_STORAGE
-0005C4H   00061BH   000058H   BYTE   UNIT     CODE           ?PR?HANDLE_END?OTA_PROTOCOL
-00061CH   00066FH   000054H   BYTE   UNIT     CODE           ?PR?_OTA_HWLOAD?OTA_STORAGE
-000670H   0006B4H   000045H   BYTE   UNIT     CODE           ?C_C51STARTUP
-0006B5H   0006F9H   000045H   BYTE   UNIT     CODE           ?PR?SUM16_FLASH_MATCHES?OTA_PROTOCOL
-0006FAH   000718H   00001FH   BYTE   UNIT     CODE           ?PR?_RESPOND?OTA_PROTOCOL
-000719H   000736H   00001EH   BYTE   UNIT     CODE           ?PR?OTA_NOTIFYREADY?OTA_PROTOCOL
-000737H   00074EH   000018H   BYTE   UNIT     CODE           ?PR?OTA_HWCLEARREQUEST?OTA_STORAGE
-00074FH   000763H   000015H   BYTE   UNIT     CODE           ?PR?RESET_AFTER_UPGRADE?BOOT_MAIN
-000764H   000777H   000014H   BYTE   UNIT     CODE           ?PR?_OTA_HWWRITE?OTA_STORAGE
-000778H   000785H   00000EH   BYTE   UNIT     CODE           ?PR?_OTA_HWSEND?BOOT_MAIN
-000786H   00078DH   000008H   BYTE   UNIT     CODE           ?PR?_CODE_READ?OTA_STORAGE
-00078EH   000794H   000007H   BYTE   UNIT     CODE           ?PR?_OTA_HWREAD?OTA_STORAGE
-000795H   00079AH   000006H   BYTE   UNIT     CODE           ?PR?OTA_TIMEOUT?OTA_PROTOCOL
+00005EH   0001A5H   000148H   BYTE   UNIT     CODE           ?PR?MAIN?BOOT_MAIN
+0001A6H   00029BH   0000F6H   BYTE   UNIT     CODE           ?PR?HANDLE_DATA?OTA_PROTOCOL
+00029CH   000375H   0000DAH   BYTE   UNIT     CODE           ?PR?HANDLE_BEGIN?OTA_PROTOCOL
+000376H   000424H   0000AFH   BYTE   UNIT     CODE           ?PR?_OTA_INPUT?OTA_PROTOCOL
+000425H   00049DH   000079H   BYTE   UNIT     CODE           ?PR?_WRITE_BYTE?OTA_STORAGE
+00049EH   00050AH   00006DH   BYTE   UNIT     CODE           ?PR?HANDLE_END?OTA_PROTOCOL
+00050BH   000576H   00006CH   BYTE   UNIT     CODE           BOOT_UART_CODE
+000577H   0005D8H   000062H   BYTE   UNIT     CODE           ?PR?OTA_INIT?OTA_PROTOCOL
+0005D9H   000631H   000059H   BYTE   UNIT     CODE           ?PR?_OTA_HWSAVE?OTA_STORAGE
+000632H   000685H   000054H   BYTE   UNIT     CODE           ?PR?_OTA_HWLOAD?OTA_STORAGE
+000686H   0006CAH   000045H   BYTE   UNIT     CODE           ?C_C51STARTUP
+0006CBH   00070FH   000045H   BYTE   UNIT     CODE           ?PR?SUM16_FLASH_MATCHES?OTA_PROTOCOL
+000710H   00072EH   00001FH   BYTE   UNIT     CODE           ?PR?_RESPOND?OTA_PROTOCOL
+00072FH   00074CH   00001EH   BYTE   UNIT     CODE           ?PR?OTA_NOTIFYREADY?OTA_PROTOCOL
+00074DH   000764H   000018H   BYTE   UNIT     CODE           ?PR?OTA_HWCLEARREQUEST?OTA_STORAGE
+000765H   000779H   000015H   BYTE   UNIT     CODE           ?PR?RESET_AFTER_UPGRADE?BOOT_MAIN
+00077AH   00078DH   000014H   BYTE   UNIT     CODE           ?PR?_OTA_HWWRITE?OTA_STORAGE
+00078EH   00079BH   00000EH   BYTE   UNIT     CODE           ?PR?_OTA_HWSEND?BOOT_MAIN
+00079CH   0007A3H   000008H   BYTE   UNIT     CODE           ?PR?_CODE_READ?OTA_STORAGE
+0007A4H   0007AAH   000007H   BYTE   UNIT     CODE           ?PR?_OTA_HWREAD?OTA_STORAGE
+0007ABH   0007B0H   000006H   BYTE   UNIT     CODE           ?PR?OTA_TIMEOUT?OTA_PROTOCOL
 
 * * * * * * * * * * *  X D A T A   M E M O R Y  * * * * * * * * * * * * *
 000000H   0000FFH   000100H   BYTE   UNIT     XDATA          ?XD?BOOT_MAIN
@@ -120,8 +120,8 @@ MAIN/BOOT_MAIN                                ----- -----  0018H 001BH
   +--> JUMP_APPLICATION/BOOT_MAIN
   +--> OTA_TIMEOUT/OTA_PROTOCOL
   +--> _OTA_INPUT/OTA_PROTOCOL
-  +--> OTA_HANDSHAKESEEN/OTA_PROTOCOL
   +--> RESET_AFTER_UPGRADE/BOOT_MAIN
+  +--> OTA_HANDSHAKESEEN/OTA_PROTOCOL
   +--> OTA_HWCLEARREQUEST/OTA_STORAGE
   +--> OTA_NOTIFYREADY/OTA_PROTOCOL
 
@@ -135,13 +135,13 @@ _OTA_HWREAD/OTA_STORAGE                       ----- -----  ----- -----
 
 _CODE_READ/OTA_STORAGE                        ----- -----  ----- -----
 
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 3
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 3
 
 
 _OTA_HWLOAD/OTA_STORAGE                       ----- -----  ----- -----
   +--> _CODE_READ/OTA_STORAGE
 
-SUM16_FLASH_MATCHES/OTA_PROTOCOL              ----- -----  001CH 001FH
+SUM16_FLASH_MATCHES/OTA_PROTOCOL              ----- -----  001EH 0021H
   +--> _OTA_HWREAD/OTA_STORAGE
 
 OTA_APPVALID/OTA_PROTOCOL                     ----- -----  ----- -----
@@ -150,46 +150,46 @@ JUMP_APPLICATION/BOOT_MAIN                    ----- -----  ----- -----
 
 OTA_TIMEOUT/OTA_PROTOCOL                      ----- -----  ----- -----
 
-_OTA_INPUT/OTA_PROTOCOL                       ----- -----  ----- -----
+_OTA_INPUT/OTA_PROTOCOL                       ----- -----  001CH 001CH
+  +--> OTA_TIMEOUT/OTA_PROTOCOL
   +--> HANDLE_BEGIN/OTA_PROTOCOL
   +--> HANDLE_DATA/OTA_PROTOCOL
   +--> HANDLE_END/OTA_PROTOCOL
-  +--> OTA_TIMEOUT/OTA_PROTOCOL
 
-HANDLE_BEGIN/OTA_PROTOCOL                     ----- -----  001CH 001FH
+HANDLE_BEGIN/OTA_PROTOCOL                     ----- -----  001DH 0020H
   +--> _OTA_HWSAVE/OTA_STORAGE
   +--> _RESPOND/OTA_PROTOCOL
 
-_OTA_HWSAVE/OTA_STORAGE                       ----- -----  0020H 0024H
+_OTA_HWSAVE/OTA_STORAGE                       ----- -----  0021H 0025H
   +--> _WRITE_BYTE/OTA_STORAGE
 
-_WRITE_BYTE/OTA_STORAGE                       ----- -----  0025H 0026H
+_WRITE_BYTE/OTA_STORAGE                       ----- -----  0026H 0027H
   +--> _CODE_READ/OTA_STORAGE
 
-_RESPOND/OTA_PROTOCOL                         ----- -----  0020H 0021H
+_RESPOND/OTA_PROTOCOL                         ----- -----  0021H 0022H
   +--> _OTA_HWSEND/BOOT_MAIN
 
 _OTA_HWSEND/BOOT_MAIN                         ----- -----  ----- -----
 
-HANDLE_DATA/OTA_PROTOCOL                      ----- -----  001CH 001FH
+HANDLE_DATA/OTA_PROTOCOL                      ----- -----  001DH 0020H
   +--> _OTA_HWWRITE/OTA_STORAGE
   +--> _RESPOND/OTA_PROTOCOL
 
 _OTA_HWWRITE/OTA_STORAGE                      ----- -----  ----- -----
   +--> _WRITE_BYTE/OTA_STORAGE
 
-HANDLE_END/OTA_PROTOCOL                       ----- -----  ----- -----
+HANDLE_END/OTA_PROTOCOL                       ----- -----  001DH 001DH
   +--> OTA_HWCLEARREQUEST/OTA_STORAGE
+  +--> _RESPOND/OTA_PROTOCOL
   +--> SUM16_FLASH_MATCHES/OTA_PROTOCOL
   +--> _OTA_HWSAVE/OTA_STORAGE
-  +--> _RESPOND/OTA_PROTOCOL
 
 OTA_HWCLEARREQUEST/OTA_STORAGE                ----- -----  ----- -----
   +--> _WRITE_BYTE/OTA_STORAGE
 
-OTA_HANDSHAKESEEN/OTA_PROTOCOL                ----- -----  ----- -----
-
 RESET_AFTER_UPGRADE/BOOT_MAIN                 ----- -----  ----- -----
+
+OTA_HANDSHAKESEEN/OTA_PROTOCOL                ----- -----  ----- -----
 
 OTA_NOTIFYREADY/OTA_PROTOCOL                  ----- -----  ----- -----
   +--> _OTA_HWSEND/BOOT_MAIN
@@ -203,7 +203,7 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       =================================================
       00000000H   NUMBER   ---       ?C?CODESEG
       00000000H   NUMBER   ---       ?C?XDATASEG
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 4
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 4
 
 
       0100005EH   CODE     ---       ?C_START
@@ -211,12 +211,12 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 *DEL*:00000000H   CODE     ---       _Boot_StartupCanJump
 *DEL*:00000000H   CODE     ---       _Boot_StartupCanJump_by_pin
 *DEL*:00000000H   CODE     ---       _Boot_StartupSample
-      0100061CH   CODE     ---       _Ota_HwLoad
-      0100078EH   CODE     ---       _Ota_HwRead
-      0100056BH   CODE     ---       _Ota_HwSave
-      01000778H   CODE     ---       _Ota_HwSend
-      01000764H   CODE     ---       _Ota_HwWrite
-      01000382H   CODE     ---       _Ota_Input
+      01000632H   CODE     ---       _Ota_HwLoad
+      010007A4H   CODE     ---       _Ota_HwRead
+      010005D9H   CODE     ---       _Ota_HwSave
+      0100078EH   CODE     ---       _Ota_HwSend
+      0100077AH   CODE     ---       _Ota_HwWrite
+      01000376H   CODE     ---       _Ota_Input
 *SFR* 000000D0H.6 DATA     BIT       AC
 *SFR* 000000E0H   DATA     BYTE      ACC
 *SFR* 000000E7H   DATA     BYTE      ACP_C0
@@ -235,9 +235,9 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 *SFR* 000000C0H   DATA     BYTE      ANA_IF
 *SFR* 000000F0H   DATA     BYTE      B
       02000000H   XDATA    ---       BOOT_RXBUFFER
-      00000028H   DATA     BYTE      BOOT_RXFAULT
-      00000027H   DATA     BYTE      BOOT_RXHEAD
-      00000029H   DATA     BYTE      BOOT_RXTAIL
+      00000029H   DATA     BYTE      BOOT_RXFAULT
+      00000028H   DATA     BYTE      BOOT_RXHEAD
+      0000002AH   DATA     BYTE      BOOT_RXTAIL
 *DEL*:00000000H   CODE     ---       Boot_StartupInit
 *SFR* 000000CBH   DATA     BYTE      CAP2_C
 *SFR* 000000CEH   DATA     BYTE      CAP2_DH
@@ -271,7 +271,7 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 *SFR* 000000B8H   DATA     BYTE      IIC_IF
 *SFR* 000000DCH   DATA     BYTE      IIC_STA
 *SFR* 000000E8H   DATA     BIT       INT0_IE
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 5
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 5
 
 
 *SFR* 00000088H   DATA     BIT       INT0_IF
@@ -317,10 +317,10 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       0100005EH   CODE     ---       main
       01000006H   CODE     ---       Ota_AppValid
       01000010H   CODE     ---       Ota_HandshakeSeen
-      01000737H   CODE     ---       Ota_HwClearRequest
-      01000509H   CODE     ---       Ota_Init
-      01000719H   CODE     ---       Ota_NotifyReady
-      01000795H   CODE     ---       Ota_Timeout
+      0100074DH   CODE     ---       Ota_HwClearRequest
+      01000577H   CODE     ---       Ota_Init
+      0100072FH   CODE     ---       Ota_NotifyReady
+      010007ABH   CODE     ---       Ota_Timeout
 *SFR* 000000D0H.2 DATA     BIT       OV
 *SFR* 000000D0H   DATA     BIT       P
 *SFR* 00000080H   DATA     BYTE      P0
@@ -339,7 +339,7 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 *SFR* 00000080H.4 DATA     BIT       P0_4
 *SFR* 00000080H.5 DATA     BIT       P0_5
 *SFR* 00000080H.6 DATA     BIT       P0_6
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 6
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 6
 
 
 *SFR* 00000080H.7 DATA     BIT       P0_7
@@ -407,7 +407,7 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 *SFR* 000000CEH   DATA     BYTE      PWM2_R0H
 *SFR* 000000CDH   DATA     BYTE      PWM2_R0L
 *SFR* 000000D2H   DATA     BYTE      PWM2_R1H
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 7
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 7
 
 
 *SFR* 000000D1H   DATA     BYTE      PWM2_R1L
@@ -475,59 +475,59 @@ PUBLIC SYMBOLS OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 
 SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 8
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 8
 
 
       VALUE       REP       CLASS    TYPE      SYMBOL NAME
       ====================================================
       ---         MODULE    ---      ---       ?C_STARTUP
       01000000H   PUBLIC    CODE     ---       ?C_STARTUP
-      01000676H   SYMBOL    CODE     ---       IDATALOOP
+      0100068CH   SYMBOL    CODE     ---       IDATALOOP
       00000081H   SYMBOL    DATA     ---       SP
-      01000670H   SYMBOL    CODE     ---       STARTUP1
+      01000686H   SYMBOL    CODE     ---       STARTUP1
       01000000H   LINE      CODE     ---       #15
-      01000670H   LINE      CODE     ---       #19
-      01000673H   LINE      CODE     ---       #20
-      01000675H   LINE      CODE     ---       #21
-      01000676H   LINE      CODE     ---       #23
-      01000677H   LINE      CODE     ---       #24
-      01000679H   LINE      CODE     ---       #25
-      0100067CH   LINE      CODE     ---       #28
-      0100067FH   LINE      CODE     ---       #29
-      01000681H   LINE      CODE     ---       #30
-      01000682H   LINE      CODE     ---       #31
-      01000685H   LINE      CODE     ---       #32
-      01000687H   LINE      CODE     ---       #33
-      01000688H   LINE      CODE     ---       #34
-      0100068BH   LINE      CODE     ---       #35
-      0100068CH   LINE      CODE     ---       #36
-      0100068EH   LINE      CODE     ---       #37
-      01000691H   LINE      CODE     ---       #38
-      01000692H   LINE      CODE     ---       #39
-      01000695H   LINE      CODE     ---       #40
-      01000696H   LINE      CODE     ---       #41
-      01000698H   LINE      CODE     ---       #42
-      01000699H   LINE      CODE     ---       #43
-      0100069CH   LINE      CODE     ---       #44
-      0100069FH   LINE      CODE     ---       #45
-      010006A1H   LINE      CODE     ---       #46
-      010006A2H   LINE      CODE     ---       #47
-      010006A4H   LINE      CODE     ---       #48
-      010006A7H   LINE      CODE     ---       #49
-      010006A9H   LINE      CODE     ---       #50
-      010006AAH   LINE      CODE     ---       #51
-      010006ACH   LINE      CODE     ---       #52
-      010006AFH   LINE      CODE     ---       #53
-      010006B1H   LINE      CODE     ---       #54
-      010006B2H   LINE      CODE     ---       #55
+      01000686H   LINE      CODE     ---       #19
+      01000689H   LINE      CODE     ---       #20
+      0100068BH   LINE      CODE     ---       #21
+      0100068CH   LINE      CODE     ---       #23
+      0100068DH   LINE      CODE     ---       #24
+      0100068FH   LINE      CODE     ---       #25
+      01000692H   LINE      CODE     ---       #28
+      01000695H   LINE      CODE     ---       #29
+      01000697H   LINE      CODE     ---       #30
+      01000698H   LINE      CODE     ---       #31
+      0100069BH   LINE      CODE     ---       #32
+      0100069DH   LINE      CODE     ---       #33
+      0100069EH   LINE      CODE     ---       #34
+      010006A1H   LINE      CODE     ---       #35
+      010006A2H   LINE      CODE     ---       #36
+      010006A4H   LINE      CODE     ---       #37
+      010006A7H   LINE      CODE     ---       #38
+      010006A8H   LINE      CODE     ---       #39
+      010006ABH   LINE      CODE     ---       #40
+      010006ACH   LINE      CODE     ---       #41
+      010006AEH   LINE      CODE     ---       #42
+      010006AFH   LINE      CODE     ---       #43
+      010006B2H   LINE      CODE     ---       #44
+      010006B5H   LINE      CODE     ---       #45
+      010006B7H   LINE      CODE     ---       #46
+      010006B8H   LINE      CODE     ---       #47
+      010006BAH   LINE      CODE     ---       #48
+      010006BDH   LINE      CODE     ---       #49
+      010006BFH   LINE      CODE     ---       #50
+      010006C0H   LINE      CODE     ---       #51
+      010006C2H   LINE      CODE     ---       #52
+      010006C5H   LINE      CODE     ---       #53
+      010006C7H   LINE      CODE     ---       #54
+      010006C8H   LINE      CODE     ---       #55
 
       ---         MODULE    ---      ---       BOOT_VECTORS
-      010004FEH   SYMBOL    CODE     ---       BOOT_UART_DONE
-      010004BAH   SYMBOL    CODE     ---       BOOT_UART_FROM_BOOT
-      010004D5H   SYMBOL    CODE     ---       BOOT_UART_GOOD
-      010004C0H   SYMBOL    CODE     ---       BOOT_UART_ISR
-      010004E6H   SYMBOL    CODE     ---       BOOT_UART_SPACE
-      0100049DH   SYMBOL    CODE     ---       BOOT_UART_VECTOR
+      0100056CH   SYMBOL    CODE     ---       BOOT_UART_DONE
+      01000528H   SYMBOL    CODE     ---       BOOT_UART_FROM_BOOT
+      01000543H   SYMBOL    CODE     ---       BOOT_UART_GOOD
+      0100052EH   SYMBOL    CODE     ---       BOOT_UART_ISR
+      01000554H   SYMBOL    CODE     ---       BOOT_UART_SPACE
+      0100050BH   SYMBOL    CODE     ---       BOOT_UART_VECTOR
       00000000H   SYMBOL    NUMBER   ---       BOOT_VECTORS
       01000003H   LINE      CODE     ---       #9
       01000013H   LINE      CODE     ---       #11
@@ -536,72 +536,72 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       0100004BH   LINE      CODE     ---       #17
       01000053H   LINE      CODE     ---       #19
       0100005BH   LINE      CODE     ---       #21
-      0100049DH   LINE      CODE     ---       #28
-      0100049FH   LINE      CODE     ---       #29
-      010004A1H   LINE      CODE     ---       #30
-      010004A4H   LINE      CODE     ---       #31
-      010004A6H   LINE      CODE     ---       #32
-      010004A8H   LINE      CODE     ---       #33
-      010004A9H   LINE      CODE     ---       #34
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 9
+      0100050BH   LINE      CODE     ---       #28
+      0100050DH   LINE      CODE     ---       #29
+      0100050FH   LINE      CODE     ---       #30
+      01000512H   LINE      CODE     ---       #31
+      01000514H   LINE      CODE     ---       #32
+      01000516H   LINE      CODE     ---       #33
+      01000517H   LINE      CODE     ---       #34
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 9
 
 
-      010004AAH   LINE      CODE     ---       #35
-      010004ABH   LINE      CODE     ---       #36
-      010004ACH   LINE      CODE     ---       #37
-      010004ADH   LINE      CODE     ---       #38
-      010004AFH   LINE      CODE     ---       #39
-      010004B1H   LINE      CODE     ---       #40
-      010004B3H   LINE      CODE     ---       #41
-      010004B5H   LINE      CODE     ---       #42
-      010004B7H   LINE      CODE     ---       #43
-      010004BAH   LINE      CODE     ---       #46
-      010004BCH   LINE      CODE     ---       #47
-      010004BEH   LINE      CODE     ---       #48
-      010004C0H   LINE      CODE     ---       #51
-      010004C2H   LINE      CODE     ---       #52
-      010004C4H   LINE      CODE     ---       #53
-      010004C6H   LINE      CODE     ---       #54
-      010004C8H   LINE      CODE     ---       #55
-      010004CAH   LINE      CODE     ---       #56
-      010004CCH   LINE      CODE     ---       #57
-      010004CEH   LINE      CODE     ---       #58
-      010004D1H   LINE      CODE     ---       #59
-      010004D3H   LINE      CODE     ---       #60
-      010004D5H   LINE      CODE     ---       #63
-      010004D7H   LINE      CODE     ---       #64
-      010004D9H   LINE      CODE     ---       #65
-      010004DBH   LINE      CODE     ---       #66
-      010004DCH   LINE      CODE     ---       #67
-      010004DFH   LINE      CODE     ---       #68
-      010004E1H   LINE      CODE     ---       #69
-      010004E4H   LINE      CODE     ---       #70
-      010004E6H   LINE      CODE     ---       #73
-      010004E8H   LINE      CODE     ---       #74
-      010004EBH   LINE      CODE     ---       #75
-      010004EDH   LINE      CODE     ---       #76
-      010004EFH   LINE      CODE     ---       #77
-      010004F1H   LINE      CODE     ---       #78
-      010004F3H   LINE      CODE     ---       #79
-      010004F5H   LINE      CODE     ---       #80
-      010004F7H   LINE      CODE     ---       #81
-      010004F9H   LINE      CODE     ---       #82
-      010004FBH   LINE      CODE     ---       #83
-      010004FDH   LINE      CODE     ---       #84
-      010004FEH   LINE      CODE     ---       #87
-      01000500H   LINE      CODE     ---       #88
-      01000502H   LINE      CODE     ---       #89
-      01000504H   LINE      CODE     ---       #90
-      01000506H   LINE      CODE     ---       #91
-      01000508H   LINE      CODE     ---       #92
+      01000518H   LINE      CODE     ---       #35
+      01000519H   LINE      CODE     ---       #36
+      0100051AH   LINE      CODE     ---       #37
+      0100051BH   LINE      CODE     ---       #38
+      0100051DH   LINE      CODE     ---       #39
+      0100051FH   LINE      CODE     ---       #40
+      01000521H   LINE      CODE     ---       #41
+      01000523H   LINE      CODE     ---       #42
+      01000525H   LINE      CODE     ---       #43
+      01000528H   LINE      CODE     ---       #46
+      0100052AH   LINE      CODE     ---       #47
+      0100052CH   LINE      CODE     ---       #48
+      0100052EH   LINE      CODE     ---       #51
+      01000530H   LINE      CODE     ---       #52
+      01000532H   LINE      CODE     ---       #53
+      01000534H   LINE      CODE     ---       #54
+      01000536H   LINE      CODE     ---       #55
+      01000538H   LINE      CODE     ---       #56
+      0100053AH   LINE      CODE     ---       #57
+      0100053CH   LINE      CODE     ---       #58
+      0100053FH   LINE      CODE     ---       #59
+      01000541H   LINE      CODE     ---       #60
+      01000543H   LINE      CODE     ---       #63
+      01000545H   LINE      CODE     ---       #64
+      01000547H   LINE      CODE     ---       #65
+      01000549H   LINE      CODE     ---       #66
+      0100054AH   LINE      CODE     ---       #67
+      0100054DH   LINE      CODE     ---       #68
+      0100054FH   LINE      CODE     ---       #69
+      01000552H   LINE      CODE     ---       #70
+      01000554H   LINE      CODE     ---       #73
+      01000556H   LINE      CODE     ---       #74
+      01000559H   LINE      CODE     ---       #75
+      0100055BH   LINE      CODE     ---       #76
+      0100055DH   LINE      CODE     ---       #77
+      0100055FH   LINE      CODE     ---       #78
+      01000561H   LINE      CODE     ---       #79
+      01000563H   LINE      CODE     ---       #80
+      01000565H   LINE      CODE     ---       #81
+      01000567H   LINE      CODE     ---       #82
+      01000569H   LINE      CODE     ---       #83
+      0100056BH   LINE      CODE     ---       #84
+      0100056CH   LINE      CODE     ---       #87
+      0100056EH   LINE      CODE     ---       #88
+      01000570H   LINE      CODE     ---       #89
+      01000572H   LINE      CODE     ---       #90
+      01000574H   LINE      CODE     ---       #91
+      01000576H   LINE      CODE     ---       #92
 
       ---         MODULE    ---      ---       BOOT_MAIN
-      00000029H   PUBLIC    DATA     BYTE      Boot_RxTail
-      00000028H   PUBLIC    DATA     BYTE      Boot_RxFault
-      00000027H   PUBLIC    DATA     BYTE      Boot_RxHead
+      0000002AH   PUBLIC    DATA     BYTE      Boot_RxTail
+      00000029H   PUBLIC    DATA     BYTE      Boot_RxFault
+      00000028H   PUBLIC    DATA     BYTE      Boot_RxHead
       02000000H   PUBLIC    XDATA    ---       Boot_RxBuffer
       0100005EH   PUBLIC    CODE     ---       main
-      01000778H   PUBLIC    CODE     ---       _Ota_HwSend
+      0100078EH   PUBLIC    CODE     ---       _Ota_HwSend
       000000C0H   SFRSYM    DATA     BYTE      AN_IF
       00000089H   SFRSYM    DATA     BYTE      HRC_TRML
       00000080H   SFRSYM    DATA     BYTE      P0
@@ -611,7 +611,7 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000DDH   SFRSYM    DATA     BYTE      IIC0_ADDR
       000000D0H.6 SFRSYM    DATA     BIT       AC
       000000E8H   SFRSYM    DATA     BIT       INT0_IE
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 10
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 10
 
 
       000000E8H.1 SFRSYM    DATA     BIT       INT1_IE
@@ -679,7 +679,7 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000B8H   SFRSYM    DATA     BYTE      SERC_IF
       000000DCH   SFRSYM    DATA     BYTE      IIC_STA
       000000C7H   SFRSYM    DATA     BYTE      PWM1_DT
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 11
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 11
 
 
       000000CFH   SFRSYM    DATA     BYTE      PWM2_DT
@@ -747,7 +747,7 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000F0H   SFRSYM    DATA     BYTE      B
       0000009EH   SFRSYM    DATA     BYTE      CAP_IE
       000000C0H.1 SFRSYM    DATA     BIT       ACP_IF
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 12
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 12
 
 
       0000009FH   SFRSYM    DATA     BYTE      IIC_IE
@@ -815,7 +815,7 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000B2H   SFRSYM    DATA     BYTE      TMR3H
       00000085H   SFRSYM    DATA     BYTE      WDT_OP
       000000B3H   SFRSYM    DATA     BYTE      TMR3_CYL
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 13
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 13
 
 
       000000EAH   SFRSYM    DATA     BYTE      TK_C0
@@ -846,44 +846,44 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000A3H   SFRSYM    DATA     BYTE      TMR3_C1
       000000A1H   SFRSYM    DATA     BYTE      AN_IE
       01000016H   SYMBOL    CODE     ---       jump_application
-      0100074FH   SYMBOL    CODE     ---       reset_after_upgrade
+      01000765H   SYMBOL    CODE     ---       reset_after_upgrade
 
-      01000778H   BLOCK     CODE     ---       LVL=0
+      0100078EH   BLOCK     CODE     ---       LVL=0
       00000007H   SYMBOL    DATA     BYTE      value
-      01000778H   LINE      CODE     ---       #21
-      01000778H   LINE      CODE     ---       #22
-      01000778H   LINE      CODE     ---       #23
-      0100077EH   LINE      CODE     ---       #24
-      0100077EH   LINE      CODE     ---       #25
-      01000781H   LINE      CODE     ---       #26
-      01000783H   LINE      CODE     ---       #27
-      01000785H   LINE      CODE     ---       #28
+      0100078EH   LINE      CODE     ---       #21
+      0100078EH   LINE      CODE     ---       #22
+      0100078EH   LINE      CODE     ---       #23
+      01000794H   LINE      CODE     ---       #24
+      01000794H   LINE      CODE     ---       #25
+      01000797H   LINE      CODE     ---       #26
+      01000799H   LINE      CODE     ---       #27
+      0100079BH   LINE      CODE     ---       #28
       ---         BLOCKEND  ---      ---       LVL=0
 
-      0100074FH   BLOCK     CODE     ---       LVL=0
-      0100074FH   BLOCK     CODE     NEAR LAB  LVL=1
+      01000765H   BLOCK     CODE     ---       LVL=0
+      01000765H   BLOCK     CODE     NEAR LAB  LVL=1
       00000007H   SYMBOL    DATA     BYTE      ticks
       ---         BLOCKEND  ---      ---       LVL=1
-      0100074FH   LINE      CODE     ---       #35
-      0100074FH   LINE      CODE     ---       #36
-      0100074FH   LINE      CODE     ---       #39
-      01000751H   LINE      CODE     ---       #41
-      01000753H   LINE      CODE     ---       #42
-      01000753H   LINE      CODE     ---       #43
-      01000755H   LINE      CODE     ---       #44
-      01000758H   LINE      CODE     ---       #45
-      01000758H   LINE      CODE     ---       #47
-      01000758H   LINE      CODE     ---       #48
-      0100075CH   LINE      CODE     ---       #50
-      0100075FH   LINE      CODE     ---       #51
-      01000762H   LINE      CODE     ---       #52
-      01000762H   LINE      CODE     ---       #53
-      01000762H   LINE      CODE     ---       #55
+      01000765H   LINE      CODE     ---       #35
+      01000765H   LINE      CODE     ---       #36
+      01000765H   LINE      CODE     ---       #39
+      01000767H   LINE      CODE     ---       #41
+      01000769H   LINE      CODE     ---       #42
+      01000769H   LINE      CODE     ---       #43
+      0100076BH   LINE      CODE     ---       #44
+      0100076EH   LINE      CODE     ---       #45
+      0100076EH   LINE      CODE     ---       #47
+      0100076EH   LINE      CODE     ---       #48
+      01000772H   LINE      CODE     ---       #50
+      01000775H   LINE      CODE     ---       #51
+      01000778H   LINE      CODE     ---       #52
+      01000778H   LINE      CODE     ---       #53
+      01000778H   LINE      CODE     ---       #55
       ---         BLOCKEND  ---      ---       LVL=0
 
       01000016H   BLOCK     CODE     ---       LVL=0
       01000016H   LINE      CODE     ---       #63
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 14
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 14
 
 
       01000016H   LINE      CODE     ---       #64
@@ -951,7 +951,7 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       01000100H   LINE      CODE     ---       #136
       01000112H   LINE      CODE     ---       #138
       01000112H   LINE      CODE     ---       #139
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 15
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 15
 
 
       01000115H   LINE      CODE     ---       #140
@@ -972,45 +972,44 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       01000133H   LINE      CODE     ---       #158
       01000141H   LINE      CODE     ---       #159
       01000143H   LINE      CODE     ---       #160
-      01000146H   LINE      CODE     ---       #162
-      01000152H   LINE      CODE     ---       #163
-      01000152H   LINE      CODE     ---       #164
-      01000155H   LINE      CODE     ---       #165
-      01000155H   LINE      CODE     ---       #167
-      01000158H   LINE      CODE     ---       #168
-      01000158H   LINE      CODE     ---       #171
-      0100015BH   LINE      CODE     ---       #172
-      0100015BH   LINE      CODE     ---       #173
-      0100015DH   LINE      CODE     ---       #176
-      01000169H   LINE      CODE     ---       #177
-      01000169H   LINE      CODE     ---       #178
-      01000171H   LINE      CODE     ---       #179
-      01000183H   LINE      CODE     ---       #181
-      01000183H   LINE      CODE     ---       #182
-      01000186H   LINE      CODE     ---       #183
-      01000186H   LINE      CODE     ---       #184
-      01000186H   LINE      CODE     ---       #187
-      0100018DH   LINE      CODE     ---       #188
-      0100018DH   LINE      CODE     ---       #189
-      0100018FH   LINE      CODE     ---       #190
-      01000191H   LINE      CODE     ---       #192
-      01000191H   LINE      CODE     ---       #193
-      01000194H   LINE      CODE     ---       #194
-      01000197H   LINE      CODE     ---       #195
-      01000197H   LINE      CODE     ---       #197
-      010001A1H   LINE      CODE     ---       #198
-      010001A1H   LINE      CODE     ---       #199
-      010001A3H   LINE      CODE     ---       #201
-      010001ACH   LINE      CODE     ---       #202
-      010001ACH   LINE      CODE     ---       #203
-      010001AFH   LINE      CODE     ---       #204
-      010001AFH   LINE      CODE     ---       #205
-      010001AFH   LINE      CODE     ---       #206
-      010001AFH   LINE      CODE     ---       #209
+      01000149H   LINE      CODE     ---       #161
+      01000149H   LINE      CODE     ---       #162
+      0100014CH   LINE      CODE     ---       #163
+      0100014CH   LINE      CODE     ---       #165
+      0100014FH   LINE      CODE     ---       #166
+      0100014FH   LINE      CODE     ---       #169
+      01000152H   LINE      CODE     ---       #170
+      01000152H   LINE      CODE     ---       #171
+      01000154H   LINE      CODE     ---       #174
+      01000160H   LINE      CODE     ---       #175
+      01000160H   LINE      CODE     ---       #176
+      01000168H   LINE      CODE     ---       #177
+      0100017AH   LINE      CODE     ---       #179
+      0100017AH   LINE      CODE     ---       #180
+      0100017DH   LINE      CODE     ---       #181
+      0100017DH   LINE      CODE     ---       #182
+      0100017DH   LINE      CODE     ---       #185
+      01000184H   LINE      CODE     ---       #186
+      01000184H   LINE      CODE     ---       #187
+      01000186H   LINE      CODE     ---       #188
+      01000188H   LINE      CODE     ---       #190
+      01000188H   LINE      CODE     ---       #191
+      0100018BH   LINE      CODE     ---       #192
+      0100018EH   LINE      CODE     ---       #193
+      0100018EH   LINE      CODE     ---       #195
+      01000195H   LINE      CODE     ---       #196
+      01000195H   LINE      CODE     ---       #197
+      01000197H   LINE      CODE     ---       #199
+      010001A0H   LINE      CODE     ---       #200
+      010001A0H   LINE      CODE     ---       #201
+      010001A3H   LINE      CODE     ---       #202
+      010001A3H   LINE      CODE     ---       #203
+      010001A3H   LINE      CODE     ---       #204
+      010001A3H   LINE      CODE     ---       #207
       ---         BLOCKEND  ---      ---       LVL=0
 
       ---         MODULE    ---      ---       BOOT_STARTUP
-      0000002AH   SYMBOL    DATA     BYTE      pin_hold
+      0000002BH   SYMBOL    DATA     BYTE      pin_hold
       00000007H   SYMBOL    DATA     BYTE      request_active
       00000007H   SYMBOL    DATA     BYTE      app_valid
       00000005H   SYMBOL    DATA     BYTE      handshake
@@ -1018,18 +1017,18 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
 
       ---         MODULE    ---      ---       OTA_PROTOCOL
       00000010H   PUBLIC    DATA     BYTE      handshake_seen
-      01000382H   PUBLIC    CODE     ---       _Ota_Input
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 16
+      01000376H   PUBLIC    CODE     ---       _Ota_Input
+      0100072FH   PUBLIC    CODE     ---       Ota_NotifyReady
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 16
 
 
-      01000719H   PUBLIC    CODE     ---       Ota_NotifyReady
       01000010H   PUBLIC    CODE     ---       Ota_HandshakeSeen
       01000006H   PUBLIC    CODE     ---       Ota_AppValid
-      01000795H   PUBLIC    CODE     ---       Ota_Timeout
-      01000509H   PUBLIC    CODE     ---       Ota_Init
-      010006FAH   SYMBOL    CODE     ---       _respond
-      010005C4H   SYMBOL    CODE     ---       handle_end
-      0000002BH   SYMBOL    IDATA    ---       frame
+      010007ABH   PUBLIC    CODE     ---       Ota_Timeout
+      01000577H   PUBLIC    CODE     ---       Ota_Init
+      01000710H   SYMBOL    CODE     ---       _respond
+      0100049EH   SYMBOL    CODE     ---       handle_end
+      0000002CH   SYMBOL    IDATA    ---       frame
       00000008H   SYMBOL    DATA     BYTE      frame_total
       00000009H   SYMBOL    DATA     WORD      received_packets
       0000000BH   SYMBOL    DATA     BYTE      frame_used
@@ -1037,76 +1036,76 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       0000000DH   SYMBOL    DATA     WORD      next_offset
       0000000FH   SYMBOL    DATA     BYTE      begin_received
       00000011H   SYMBOL    DATA     ---       image_sum
-      010002A8H   SYMBOL    CODE     ---       handle_begin
+      0100029CH   SYMBOL    CODE     ---       handle_begin
       00000013H   SYMBOL    DATA     BYTE      previous_length
-      010001B2H   SYMBOL    CODE     ---       handle_data
+      010001A6H   SYMBOL    CODE     ---       handle_data
       00000014H   SYMBOL    DATA     WORD      image_length
       00000016H   SYMBOL    DATA     WORD      total_packets
-      010006B5H   SYMBOL    CODE     ---       sum16_flash_matches
+      010006CBH   SYMBOL    CODE     ---       sum16_flash_matches
 
-      010006B5H   BLOCK     CODE     ---       LVL=0
-      010006B5H   BLOCK     CODE     NEAR LAB  LVL=1
-      0000001CH   SYMBOL    DATA     WORD      index
-      0000001EH   SYMBOL    DATA     WORD      sum
+      010006CBH   BLOCK     CODE     ---       LVL=0
+      010006CBH   BLOCK     CODE     NEAR LAB  LVL=1
+      0000001EH   SYMBOL    DATA     WORD      index
+      00000020H   SYMBOL    DATA     WORD      sum
       ---         BLOCKEND  ---      ---       LVL=1
-      010006B5H   LINE      CODE     ---       #36
-      010006B5H   LINE      CODE     ---       #37
-      010006B5H   LINE      CODE     ---       #39
-      010006BAH   LINE      CODE     ---       #40
-      010006C9H   LINE      CODE     ---       #41
-      010006C9H   LINE      CODE     ---       #42
-      010006DFH   LINE      CODE     ---       #43
-      010006E9H   LINE      CODE     ---       #45
-      010006F9H   LINE      CODE     ---       #46
+      010006CBH   LINE      CODE     ---       #36
+      010006CBH   LINE      CODE     ---       #37
+      010006CBH   LINE      CODE     ---       #39
+      010006D0H   LINE      CODE     ---       #40
+      010006DFH   LINE      CODE     ---       #41
+      010006DFH   LINE      CODE     ---       #42
+      010006F5H   LINE      CODE     ---       #43
+      010006FFH   LINE      CODE     ---       #45
+      0100070FH   LINE      CODE     ---       #46
       ---         BLOCKEND  ---      ---       LVL=0
 
-      010006FAH   BLOCK     CODE     ---       LVL=0
-      00000020H   SYMBOL    DATA     BYTE      type
-      00000021H   SYMBOL    DATA     BYTE      result
-      010006FAH   LINE      CODE     ---       #49
-      010006FEH   LINE      CODE     ---       #50
-      010006FEH   LINE      CODE     ---       #51
-      01000703H   LINE      CODE     ---       #52
-      01000708H   LINE      CODE     ---       #53
-      0100070FH   LINE      CODE     ---       #54
-      01000714H   LINE      CODE     ---       #55
+      01000710H   BLOCK     CODE     ---       LVL=0
+      00000021H   SYMBOL    DATA     BYTE      type
+      00000022H   SYMBOL    DATA     BYTE      result
+      01000710H   LINE      CODE     ---       #49
+      01000714H   LINE      CODE     ---       #50
+      01000714H   LINE      CODE     ---       #51
+      01000719H   LINE      CODE     ---       #52
+      0100071EH   LINE      CODE     ---       #53
+      01000725H   LINE      CODE     ---       #54
+      0100072AH   LINE      CODE     ---       #55
       ---         BLOCKEND  ---      ---       LVL=0
 
-      01000509H   BLOCK     CODE     ---       LVL=0
-      01000509H   LINE      CODE     ---       #59
-      01000509H   LINE      CODE     ---       #60
-      01000509H   LINE      CODE     ---       #61
-      0100050CH   LINE      CODE     ---       #62
-      0100050EH   LINE      CODE     ---       #63
-      01000512H   LINE      CODE     ---       #64
-      01000516H   LINE      CODE     ---       #65
-      0100051AH   LINE      CODE     ---       #66
-      0100051CH   LINE      CODE     ---       #67
-      0100051EH   LINE      CODE     ---       #68
-      01000520H   LINE      CODE     ---       #70
-      01000533H   LINE      CODE     ---       #71
-      01000533H   LINE      CODE     ---       #73
-      01000537H   LINE      CODE     ---       #75
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 17
+      01000577H   BLOCK     CODE     ---       LVL=0
+      01000577H   LINE      CODE     ---       #59
+      01000577H   LINE      CODE     ---       #60
+      01000577H   LINE      CODE     ---       #61
+      0100057AH   LINE      CODE     ---       #62
+      0100057CH   LINE      CODE     ---       #63
+      01000580H   LINE      CODE     ---       #64
+      01000584H   LINE      CODE     ---       #65
+      01000588H   LINE      CODE     ---       #66
+      0100058AH   LINE      CODE     ---       #67
+      0100058CH   LINE      CODE     ---       #68
+      0100058EH   LINE      CODE     ---       #70
+      010005A1H   LINE      CODE     ---       #71
+      010005A1H   LINE      CODE     ---       #73
+      010005A5H   LINE      CODE     ---       #75
+      010005A5H   LINE      CODE     ---       #76
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 17
 
 
-      01000537H   LINE      CODE     ---       #76
-      01000554H   LINE      CODE     ---       #78
-      01000554H   LINE      CODE     ---       #79
-      01000556H   LINE      CODE     ---       #81
-      01000556H   LINE      CODE     ---       #82
-      01000567H   LINE      CODE     ---       #84
-      01000567H   LINE      CODE     ---       #85
-      0100056AH   LINE      CODE     ---       #86
-      0100056AH   LINE      CODE     ---       #87
+      010005C2H   LINE      CODE     ---       #78
+      010005C2H   LINE      CODE     ---       #79
+      010005C4H   LINE      CODE     ---       #81
+      010005C4H   LINE      CODE     ---       #82
+      010005D5H   LINE      CODE     ---       #84
+      010005D5H   LINE      CODE     ---       #85
+      010005D8H   LINE      CODE     ---       #86
+      010005D8H   LINE      CODE     ---       #87
       ---         BLOCKEND  ---      ---       LVL=0
 
-      01000795H   BLOCK     CODE     ---       LVL=0
-      01000795H   LINE      CODE     ---       #90
-      01000795H   LINE      CODE     ---       #91
-      01000795H   LINE      CODE     ---       #92
-      01000798H   LINE      CODE     ---       #93
-      0100079AH   LINE      CODE     ---       #94
+      010007ABH   BLOCK     CODE     ---       LVL=0
+      010007ABH   LINE      CODE     ---       #90
+      010007ABH   LINE      CODE     ---       #91
+      010007ABH   LINE      CODE     ---       #92
+      010007AEH   LINE      CODE     ---       #93
+      010007B0H   LINE      CODE     ---       #94
       ---         BLOCKEND  ---      ---       LVL=0
 
       01000006H   BLOCK     CODE     ---       LVL=0
@@ -1123,196 +1122,221 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       01000012H   LINE      CODE     ---       #104
       ---         BLOCKEND  ---      ---       LVL=0
 
-      01000719H   BLOCK     CODE     ---       LVL=0
-      01000719H   LINE      CODE     ---       #107
-      01000719H   LINE      CODE     ---       #108
-      01000719H   LINE      CODE     ---       #109
-      0100071DH   LINE      CODE     ---       #110
-      0100071DH   LINE      CODE     ---       #112
-      0100071DH   LINE      CODE     ---       #113
-      01000722H   LINE      CODE     ---       #114
-      01000727H   LINE      CODE     ---       #115
-      0100072CH   LINE      CODE     ---       #116
-      01000731H   LINE      CODE     ---       #117
-      01000736H   LINE      CODE     ---       #118
+      0100072FH   BLOCK     CODE     ---       LVL=0
+      0100072FH   LINE      CODE     ---       #107
+      0100072FH   LINE      CODE     ---       #108
+      0100072FH   LINE      CODE     ---       #109
+      01000733H   LINE      CODE     ---       #110
+      01000733H   LINE      CODE     ---       #112
+      01000733H   LINE      CODE     ---       #113
+      01000738H   LINE      CODE     ---       #114
+      0100073DH   LINE      CODE     ---       #115
+      01000742H   LINE      CODE     ---       #116
+      01000747H   LINE      CODE     ---       #117
+      0100074CH   LINE      CODE     ---       #118
       ---         BLOCKEND  ---      ---       LVL=0
 
-      010002A8H   BLOCK     CODE     ---       LVL=0
-      010002A8H   BLOCK     CODE     NEAR LAB  LVL=1
-      0000001CH   SYMBOL    DATA     WORD      packets
-      0000001EH   SYMBOL    DATA     WORD      length
+      0100029CH   BLOCK     CODE     ---       LVL=0
+      0100029CH   BLOCK     CODE     NEAR LAB  LVL=1
+      0000001DH   SYMBOL    DATA     WORD      packets
+      0000001FH   SYMBOL    DATA     WORD      length
       00000004H   SYMBOL    DATA     WORD      header_sum
       00000007H   SYMBOL    DATA     BYTE      i
       ---         BLOCKEND  ---      ---       LVL=1
-      010002A8H   LINE      CODE     ---       #121
-      010002A8H   LINE      CODE     ---       #122
-      010002A8H   LINE      CODE     ---       #125
-      010002ABH   LINE      CODE     ---       #128
-      010002ADH   LINE      CODE     ---       #129
-      010002ADH   LINE      CODE     ---       #130
-      010002B7H   LINE      CODE     ---       #131
-      010002BBH   LINE      CODE     ---       #133
-      010002C8H   LINE      CODE     ---       #134
-      010002D5H   LINE      CODE     ---       #141
-      0100030AH   LINE      CODE     ---       #142
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 18
+      0100029CH   LINE      CODE     ---       #121
+      0100029CH   LINE      CODE     ---       #122
+      0100029CH   LINE      CODE     ---       #125
+      0100029FH   LINE      CODE     ---       #128
+      010002A1H   LINE      CODE     ---       #129
+      010002A1H   LINE      CODE     ---       #130
+      010002ABH   LINE      CODE     ---       #131
+      010002AFH   LINE      CODE     ---       #133
+      010002BCH   LINE      CODE     ---       #134
+      010002C9H   LINE      CODE     ---       #141
+      010002FEH   LINE      CODE     ---       #142
+      010002FEH   LINE      CODE     ---       #143
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 18
 
 
-      0100030AH   LINE      CODE     ---       #143
-      0100030EH   LINE      CODE     ---       #145
-      0100030EH   LINE      CODE     ---       #147
-      01000311H   LINE      CODE     ---       #148
-      01000314H   LINE      CODE     ---       #150
-      0100033FH   LINE      CODE     ---       #154
-      0100033FH   LINE      CODE     ---       #156
-      01000343H   LINE      CODE     ---       #158
-      01000343H   LINE      CODE     ---       #160
-      01000346H   LINE      CODE     ---       #162
-      0100034BH   LINE      CODE     ---       #163
-      0100034FH   LINE      CODE     ---       #164
-      0100035DH   LINE      CODE     ---       #165
-      0100035DH   LINE      CODE     ---       #166
-      01000360H   LINE      CODE     ---       #168
-      01000360H   LINE      CODE     ---       #171
-      01000366H   LINE      CODE     ---       #172
-      0100036CH   LINE      CODE     ---       #173
-      01000371H   LINE      CODE     ---       #174
-      01000375H   LINE      CODE     ---       #175
-      01000377H   LINE      CODE     ---       #176
-      0100037AH   LINE      CODE     ---       #177
-      01000381H   LINE      CODE     ---       #178
+      01000302H   LINE      CODE     ---       #145
+      01000302H   LINE      CODE     ---       #147
+      01000305H   LINE      CODE     ---       #148
+      01000308H   LINE      CODE     ---       #150
+      01000333H   LINE      CODE     ---       #154
+      01000333H   LINE      CODE     ---       #156
+      01000337H   LINE      CODE     ---       #158
+      01000337H   LINE      CODE     ---       #160
+      0100033AH   LINE      CODE     ---       #162
+      0100033FH   LINE      CODE     ---       #163
+      01000343H   LINE      CODE     ---       #164
+      01000351H   LINE      CODE     ---       #165
+      01000351H   LINE      CODE     ---       #166
+      01000354H   LINE      CODE     ---       #168
+      01000354H   LINE      CODE     ---       #171
+      0100035AH   LINE      CODE     ---       #172
+      01000360H   LINE      CODE     ---       #173
+      01000365H   LINE      CODE     ---       #174
+      01000369H   LINE      CODE     ---       #175
+      0100036BH   LINE      CODE     ---       #176
+      0100036EH   LINE      CODE     ---       #177
+      01000375H   LINE      CODE     ---       #178
       ---         BLOCKEND  ---      ---       LVL=0
 
-      010001B2H   BLOCK     CODE     ---       LVL=0
-      010001B2H   BLOCK     CODE     NEAR LAB  LVL=1
-      0000001CH   SYMBOL    DATA     BYTE      count
-      0000001DH   SYMBOL    DATA     WORD      seq
+      010001A6H   BLOCK     CODE     ---       LVL=0
+      010001A6H   BLOCK     CODE     NEAR LAB  LVL=1
+      0000001DH   SYMBOL    DATA     BYTE      count
+      0000001EH   SYMBOL    DATA     WORD      seq
       00000004H   SYMBOL    DATA     WORD      packet_sum
       00000006H   SYMBOL    DATA     WORD      address
-      0000001FH   SYMBOL    DATA     BYTE      i
+      00000020H   SYMBOL    DATA     BYTE      i
       ---         BLOCKEND  ---      ---       LVL=1
-      010001B2H   LINE      CODE     ---       #181
-      010001B2H   LINE      CODE     ---       #182
-      010001B2H   LINE      CODE     ---       #183
-      010001BBH   LINE      CODE     ---       #184
-      010001C7H   LINE      CODE     ---       #185
-      010001CAH   LINE      CODE     ---       #190
-      010001D8H   LINE      CODE     ---       #191
-      010001D8H   LINE      CODE     ---       #192
-      010001E3H   LINE      CODE     ---       #193
-      010001E7H   LINE      CODE     ---       #195
-      010001F9H   LINE      CODE     ---       #196
-      010001F9H   LINE      CODE     ---       #197
-      010001FCH   LINE      CODE     ---       #199
-      010001FCH   LINE      CODE     ---       #201
-      01000202H   LINE      CODE     ---       #202
-      01000202H   LINE      CODE     ---       #203
-      01000204H   LINE      CODE     ---       #205
-      01000204H   LINE      CODE     ---       #208
-      01000221H   LINE      CODE     ---       #210
-      01000221H   LINE      CODE     ---       #211
-      01000223H   LINE      CODE     ---       #213
-      01000223H   LINE      CODE     ---       #216
-      01000255H   LINE      CODE     ---       #218
-      01000255H   LINE      CODE     ---       #219
-      01000259H   LINE      CODE     ---       #221
-      01000259H   LINE      CODE     ---       #224
-      01000263H   LINE      CODE     ---       #225
-      01000263H   LINE      CODE     ---       #226
-      01000275H   LINE      CODE     ---       #227
-      01000282H   LINE      CODE     ---       #228
-      01000282H   LINE      CODE     ---       #229
-      01000286H   LINE      CODE     ---       #231
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 19
+      010001A6H   LINE      CODE     ---       #181
+      010001A6H   LINE      CODE     ---       #182
+      010001A6H   LINE      CODE     ---       #183
+      010001AFH   LINE      CODE     ---       #184
+      010001BBH   LINE      CODE     ---       #185
+      010001BEH   LINE      CODE     ---       #190
+      010001CCH   LINE      CODE     ---       #191
+      010001CCH   LINE      CODE     ---       #192
+      010001D7H   LINE      CODE     ---       #193
+      010001DBH   LINE      CODE     ---       #195
+      010001EDH   LINE      CODE     ---       #196
+      010001EDH   LINE      CODE     ---       #197
+      010001F0H   LINE      CODE     ---       #199
+      010001F0H   LINE      CODE     ---       #201
+      010001F6H   LINE      CODE     ---       #202
+      010001F6H   LINE      CODE     ---       #203
+      010001F8H   LINE      CODE     ---       #205
+      010001F8H   LINE      CODE     ---       #208
+      01000215H   LINE      CODE     ---       #210
+      01000215H   LINE      CODE     ---       #211
+      01000217H   LINE      CODE     ---       #213
+      01000217H   LINE      CODE     ---       #216
+      01000249H   LINE      CODE     ---       #218
+      01000249H   LINE      CODE     ---       #219
+      0100024DH   LINE      CODE     ---       #221
+      0100024DH   LINE      CODE     ---       #224
+      01000257H   LINE      CODE     ---       #225
+      01000257H   LINE      CODE     ---       #226
+      01000269H   LINE      CODE     ---       #227
+      01000276H   LINE      CODE     ---       #228
+      01000276H   LINE      CODE     ---       #229
+      0100027AH   LINE      CODE     ---       #231
+      0100027AH   LINE      CODE     ---       #232
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 19
 
 
-      01000286H   LINE      CODE     ---       #232
-      0100028AH   LINE      CODE     ---       #234
-      01000295H   LINE      CODE     ---       #235
-      0100029DH   LINE      CODE     ---       #236
-      010002A0H   LINE      CODE     ---       #237
-      010002A7H   LINE      CODE     ---       #238
+      0100027EH   LINE      CODE     ---       #234
+      01000289H   LINE      CODE     ---       #235
+      01000291H   LINE      CODE     ---       #236
+      01000294H   LINE      CODE     ---       #237
+      0100029BH   LINE      CODE     ---       #238
       ---         BLOCKEND  ---      ---       LVL=0
 
-      010005C4H   BLOCK     CODE     ---       LVL=0
-      010005C4H   LINE      CODE     ---       #245
-      010005C4H   LINE      CODE     ---       #246
-      010005C4H   LINE      CODE     ---       #248
-      010005CFH   LINE      CODE     ---       #249
-      010005CFH   LINE      CODE     ---       #250
-      010005D6H   LINE      CODE     ---       #252
-      010005D6H   LINE      CODE     ---       #288
-      01000604H   LINE      CODE     ---       #291
-      01000604H   LINE      CODE     ---       #292
-      01000608H   LINE      CODE     ---       #294
-      01000608H   LINE      CODE     ---       #297
-      0100060EH   LINE      CODE     ---       #298
-      0100060EH   LINE      CODE     ---       #299
-      01000611H   LINE      CODE     ---       #301
-      01000611H   LINE      CODE     ---       #302
-      01000614H   LINE      CODE     ---       #303
-      0100061BH   LINE      CODE     ---       #304
+      0100049EH   BLOCK     CODE     ---       LVL=0
+      010004A9H   BLOCK     CODE     NEAR LAB  LVL=1
+      0000001DH   SYMBOL    DATA     BYTE      cleared
+      ---         BLOCKEND  ---      ---       LVL=1
+      0100049EH   LINE      CODE     ---       #245
+      0100049EH   LINE      CODE     ---       #246
+      0100049EH   LINE      CODE     ---       #247
+      010004A9H   LINE      CODE     ---       #248
+      010004A9H   LINE      CODE     ---       #249
+      010004AEH   LINE      CODE     ---       #250
+      010004B5H   LINE      CODE     ---       #251
+      010004B8H   LINE      CODE     ---       #252
+      010004B8H   LINE      CODE     ---       #266
+      010004D3H   LINE      CODE     ---       #268
+      010004D3H   LINE      CODE     ---       #269
+      010004D4H   LINE      CODE     ---       #270
+      010004D6H   LINE      CODE     ---       #271
+      010004D6H   LINE      CODE     ---       #274
+      010004DCH   LINE      CODE     ---       #275
+      010004DCH   LINE      CODE     ---       #280
+      010004DDH   LINE      CODE     ---       #282
+      010004DFH   LINE      CODE     ---       #283
+      010004DFH   LINE      CODE     ---       #284
+      010004EDH   LINE      CODE     ---       #285
+      010004EDH   LINE      CODE     ---       #289
+      010004EDH   LINE      CODE     ---       #291
+      010004EFH   LINE      CODE     ---       #292
+      010004EFH   LINE      CODE     ---       #293
+      010004F5H   LINE      CODE     ---       #294
+      010004F5H   LINE      CODE     ---       #295
+      010004FBH   LINE      CODE     ---       #296
+      010004FEH   LINE      CODE     ---       #297
+      010004FEH   LINE      CODE     ---       #298
+      01000501H   LINE      CODE     ---       #299
+      01000508H   LINE      CODE     ---       #300
+      0100050AH   LINE      CODE     ---       #301
       ---         BLOCKEND  ---      ---       LVL=0
 
-      01000382H   BLOCK     CODE     ---       LVL=0
+      01000376H   BLOCK     CODE     ---       LVL=0
       00000007H   SYMBOL    DATA     BYTE      value
-      01000382H   BLOCK     CODE     NEAR LAB  LVL=1
+      01000376H   BLOCK     CODE     NEAR LAB  LVL=1
       00000006H   SYMBOL    DATA     BYTE      length
+      0000001CH   SYMBOL    DATA     BYTE      reset_requested
       ---         BLOCKEND  ---      ---       LVL=1
-      01000382H   LINE      CODE     ---       #307
-      01000382H   LINE      CODE     ---       #308
-      01000382H   LINE      CODE     ---       #310
-      01000386H   LINE      CODE     ---       #311
-      01000386H   LINE      CODE     ---       #312
-      0100038EH   LINE      CODE     ---       #313
-      0100038EH   LINE      CODE     ---       #315
-      0100038EH   LINE      CODE     ---       #316
-      01000390H   LINE      CODE     ---       #318
-      01000390H   LINE      CODE     ---       #319
-      01000395H   LINE      CODE     ---       #320
-      01000395H   LINE      CODE     ---       #321
-      0100039AH   LINE      CODE     ---       #322
-      0100039AH   LINE      CODE     ---       #323
-      0100039DH   LINE      CODE     ---       #325
-      0100039DH   LINE      CODE     ---       #326
-      010003A8H   LINE      CODE     ---       #328
-      010003A8H   LINE      CODE     ---       #329
-      010003B2H   LINE      CODE     ---       #330
-      010003B8H   LINE      CODE     ---       #331
-      010003B8H   LINE      CODE     ---       #332
-      010003BFH   LINE      CODE     ---       #333
-      010003F5H   LINE      CODE     ---       #338
-      010003F5H   LINE      CODE     ---       #339
-      010003F7H   LINE      CODE     ---       #341
-      010003F7H   LINE      CODE     ---       #342
-      010003FCH   LINE      CODE     ---       #343
-      010003FCH   LINE      CODE     ---       #344
-      01000407H   LINE      CODE     ---       #345
-      01000407H   LINE      CODE     ---       #347
-      01000407H   LINE      CODE     ---       #348
-      0100040DH   LINE      CODE     ---       #349
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 20
+      01000376H   LINE      CODE     ---       #308
+      01000376H   LINE      CODE     ---       #309
+      01000376H   LINE      CODE     ---       #311
+      01000379H   LINE      CODE     ---       #312
+      0100037DH   LINE      CODE     ---       #313
+      0100037DH   LINE      CODE     ---       #314
+      01000382H   LINE      CODE     ---       #315
+      01000382H   LINE      CODE     ---       #316
+      01000385H   LINE      CODE     ---       #317
+      01000385H   LINE      CODE     ---       #320
+      01000385H   LINE      CODE     ---       #321
+      0100038AH   LINE      CODE     ---       #322
+      0100038AH   LINE      CODE     ---       #323
+      0100038FH   LINE      CODE     ---       #324
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 20
 
 
-      0100040DH   LINE      CODE     ---       #350
-      01000410H   LINE      CODE     ---       #351
-      01000412H   LINE      CODE     ---       #352
-      01000418H   LINE      CODE     ---       #353
-      01000418H   LINE      CODE     ---       #354
-      0100041BH   LINE      CODE     ---       #355
-      0100041DH   LINE      CODE     ---       #357
-      0100041DH   LINE      CODE     ---       #358
-      01000420H   LINE      CODE     ---       #359
-      01000420H   LINE      CODE     ---       #360
-      01000423H   LINE      CODE     ---       #361
+      0100038FH   LINE      CODE     ---       #325
+      0100038FH   LINE      CODE     ---       #326
+      01000391H   LINE      CODE     ---       #327
+      01000391H   LINE      CODE     ---       #328
+      0100039BH   LINE      CODE     ---       #329
+      0100039EH   LINE      CODE     ---       #330
+      0100039EH   LINE      CODE     ---       #331
+      010003A8H   LINE      CODE     ---       #332
+      010003AEH   LINE      CODE     ---       #333
+      010003AEH   LINE      CODE     ---       #334
+      010003B5H   LINE      CODE     ---       #335
+      010003EBH   LINE      CODE     ---       #340
+      010003EBH   LINE      CODE     ---       #341
+      010003EEH   LINE      CODE     ---       #342
+      010003F1H   LINE      CODE     ---       #343
+      010003F1H   LINE      CODE     ---       #344
+      010003F6H   LINE      CODE     ---       #345
+      010003F6H   LINE      CODE     ---       #346
+      01000401H   LINE      CODE     ---       #347
+      01000401H   LINE      CODE     ---       #348
+      01000404H   LINE      CODE     ---       #349
+      01000404H   LINE      CODE     ---       #350
+      0100040AH   LINE      CODE     ---       #351
+      0100040AH   LINE      CODE     ---       #352
+      0100040DH   LINE      CODE     ---       #353
+      0100040FH   LINE      CODE     ---       #354
+      01000415H   LINE      CODE     ---       #355
+      01000415H   LINE      CODE     ---       #356
+      01000418H   LINE      CODE     ---       #357
+      0100041AH   LINE      CODE     ---       #359
+      0100041AH   LINE      CODE     ---       #360
+      0100041FH   LINE      CODE     ---       #361
+      0100041FH   LINE      CODE     ---       #362
+      01000422H   LINE      CODE     ---       #363
+      01000424H   LINE      CODE     ---       #364
       ---         BLOCKEND  ---      ---       LVL=0
 
       ---         MODULE    ---      ---       OTA_STORAGE
-      0100056BH   PUBLIC    CODE     ---       _Ota_HwSave
-      0100061CH   PUBLIC    CODE     ---       _Ota_HwLoad
-      01000737H   PUBLIC    CODE     ---       Ota_HwClearRequest
-      01000764H   PUBLIC    CODE     ---       _Ota_HwWrite
-      0100078EH   PUBLIC    CODE     ---       _Ota_HwRead
+      010005D9H   PUBLIC    CODE     ---       _Ota_HwSave
+      01000632H   PUBLIC    CODE     ---       _Ota_HwLoad
+      0100074DH   PUBLIC    CODE     ---       Ota_HwClearRequest
+      0100077AH   PUBLIC    CODE     ---       _Ota_HwWrite
+      010007A4H   PUBLIC    CODE     ---       _Ota_HwRead
       000000C0H   SFRSYM    DATA     BYTE      AN_IF
       00000089H   SFRSYM    DATA     BYTE      HRC_TRML
       00000080H   SFRSYM    DATA     BYTE      P0
@@ -1335,6 +1359,9 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       00000088H.4 SFRSYM    DATA     BIT       INT4_IF
       00000080H   SFRSYM    DATA     BIT       P0_0
       000000E8H.6 SFRSYM    DATA     BIT       INT6_IE
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 21
+
+
       00000088H.5 SFRSYM    DATA     BIT       INT5_IF
       00000090H   SFRSYM    DATA     BIT       P1_0
       00000080H.1 SFRSYM    DATA     BIT       P0_1
@@ -1359,9 +1386,6 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       00000090H.5 SFRSYM    DATA     BIT       P1_5
       00000080H.6 SFRSYM    DATA     BIT       P0_6
       000000F8H.1 SFRSYM    DATA     BIT       INT1_IP
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 21
-
-
       000000C8H.2 SFRSYM    DATA     BIT       PWM2_IF
       000000A8H.3 SFRSYM    DATA     BIT       TMR3_IF
       00000090H.6 SFRSYM    DATA     BIT       P1_6
@@ -1403,6 +1427,9 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000E7H   SFRSYM    DATA     BYTE      ACP_C0
       000000E9H   SFRSYM    DATA     BYTE      ACP_C1
       000000DAH   SFRSYM    DATA     BYTE      IIC_C0
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 22
+
+
       000000EBH   SFRSYM    DATA     BYTE      ACP_C2
       000000DBH   SFRSYM    DATA     BYTE      IIC_C1
       000000CBH   SFRSYM    DATA     BYTE      CAP2_C
@@ -1427,9 +1454,6 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       00000090H.3 SFRSYM    DATA     BIT       P13
       00000080H.4 SFRSYM    DATA     BIT       P04
       00000090H.4 SFRSYM    DATA     BIT       P14
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 22
-
-
       00000080H.5 SFRSYM    DATA     BIT       P05
       000000E5H   SFRSYM    DATA     BYTE      ADC_DH
       00000090H.5 SFRSYM    DATA     BIT       P15
@@ -1471,6 +1495,9 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000DDH   SFRSYM    DATA     BYTE      IIC0_BRR
       00000091H   SFRSYM    DATA     BYTE      P2_PUE
       000000D0H   SFRSYM    DATA     BIT       P
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 23
+
+
       000000DCH   SFRSYM    DATA     BYTE      IIC0_STA
       000000BEH   SFRSYM    DATA     BYTE      PWM0_R0H
       000000DEH   SFRSYM    DATA     BYTE      IIC_DATA
@@ -1495,9 +1522,6 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000D0H.4 SFRSYM    DATA     BIT       RS1
       000000C0H.2 SFRSYM    DATA     BIT       LVD_IF
       000000CDH   SFRSYM    DATA     BYTE      PWM2_R0L
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 23
-
-
       000000C9H   SFRSYM    DATA     BYTE      PWM1_R1L
       00000098H.2 SFRSYM    DATA     BIT       IOINT02_IF
       000000EFH   SFRSYM    DATA     BYTE      VREF_C
@@ -1539,6 +1563,9 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000C8H.2 SFRSYM    DATA     BIT       CAP2_IF
       0000008DH   SFRSYM    DATA     BYTE      P2_OE
       000000CDH   SFRSYM    DATA     BYTE      CAP2_DL
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 24
+
+
       000000A2H   SFRSYM    DATA     BYTE      TMR0_C0
       000000BBH   SFRSYM    DATA     BYTE      PWM0_C0
       000000A9H   SFRSYM    DATA     BYTE      TMR1_C0
@@ -1553,162 +1580,159 @@ SYMBOL TABLE OF MODULE:  .\keil_build\f06_bootloader (?C_STARTUP)
       000000CCH   SFRSYM    DATA     BYTE      PWM2_C1
       000000A3H   SFRSYM    DATA     BYTE      TMR3_C1
       000000A1H   SFRSYM    DATA     BYTE      AN_IE
-      01000786H   SYMBOL    CODE     ---       _code_read
-      01000424H   SYMBOL    CODE     ---       _write_byte
+      0100079CH   SYMBOL    CODE     ---       _code_read
+      01000425H   SYMBOL    CODE     ---       _write_byte
 
-      01000786H   BLOCK     CODE     ---       LVL=0
+      0100079CH   BLOCK     CODE     ---       LVL=0
       00000082H   SYMBOL    DATA     WORD      address
-      01000786H   LINE      CODE     ---       #13
-      0100078AH   LINE      CODE     ---       #14
-      0100078AH   LINE      CODE     ---       #15
-      0100078DH   LINE      CODE     ---       #16
+      0100079CH   LINE      CODE     ---       #13
+      010007A0H   LINE      CODE     ---       #14
+      010007A0H   LINE      CODE     ---       #15
+      010007A3H   LINE      CODE     ---       #16
       ---         BLOCKEND  ---      ---       LVL=0
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 24
 
-
-
-      01000424H   BLOCK     CODE     ---       LVL=0
-      00000025H   SYMBOL    DATA     WORD      address
+      01000425H   BLOCK     CODE     ---       LVL=0
+      00000026H   SYMBOL    DATA     WORD      address
       00000005H   SYMBOL    DATA     BYTE      value
       00000003H   SYMBOL    DATA     BYTE      area
-      01000428H   BLOCK     CODE     NEAR LAB  LVL=1
+      01000429H   BLOCK     CODE     NEAR LAB  LVL=1
       00000004H   SYMBOL    DATA     BYTE      attempts
       00000002H   SYMBOL    DATA     BYTE      written
       ---         BLOCKEND  ---      ---       LVL=1
-      01000424H   LINE      CODE     ---       #19
-      01000428H   LINE      CODE     ---       #20
-      01000428H   LINE      CODE     ---       #21
-      01000431H   LINE      CODE     ---       #22
-      01000433H   LINE      CODE     ---       #24
-      0100043EH   LINE      CODE     ---       #25
-      0100043EH   LINE      CODE     ---       #26
-      01000441H   LINE      CODE     ---       #27
-      01000441H   LINE      CODE     ---       #29
-      01000447H   LINE      CODE     ---       #30
-      0100044AH   LINE      CODE     ---       #31
-      0100044FH   LINE      CODE     ---       #32
-      0100044FH   LINE      CODE     ---       #33
-      01000452H   LINE      CODE     ---       #34
-      01000452H   LINE      CODE     ---       #36
-      01000457H   LINE      CODE     ---       #38
-      01000457H   LINE      CODE     ---       #39
-      0100045DH   LINE      CODE     ---       #40
-      01000461H   LINE      CODE     ---       #41
-      01000464H   LINE      CODE     ---       #42
-      01000468H   LINE      CODE     ---       #43
-      0100046CH   LINE      CODE     ---       #44
-      01000471H   LINE      CODE     ---       #45
-      01000482H   LINE      CODE     ---       #46
-      01000485H   LINE      CODE     ---       #47
-      01000485H   LINE      CODE     ---       #48
-      01000485H   LINE      CODE     ---       #49
-      01000485H   LINE      CODE     ---       #50
-      01000487H   LINE      CODE     ---       #51
-      01000487H   LINE      CODE     ---       #54
-      0100048DH   LINE      CODE     ---       #55
-      01000490H   LINE      CODE     ---       #56
-      0100049CH   LINE      CODE     ---       #57
+      01000425H   LINE      CODE     ---       #19
+      01000429H   LINE      CODE     ---       #20
+      01000429H   LINE      CODE     ---       #21
+      01000432H   LINE      CODE     ---       #22
+      01000434H   LINE      CODE     ---       #24
+      0100043FH   LINE      CODE     ---       #25
+      0100043FH   LINE      CODE     ---       #26
+      01000442H   LINE      CODE     ---       #27
+      01000442H   LINE      CODE     ---       #29
+      01000448H   LINE      CODE     ---       #30
+      0100044BH   LINE      CODE     ---       #31
+      01000450H   LINE      CODE     ---       #32
+      01000450H   LINE      CODE     ---       #33
+      01000453H   LINE      CODE     ---       #34
+      01000453H   LINE      CODE     ---       #36
+      01000458H   LINE      CODE     ---       #38
+      01000458H   LINE      CODE     ---       #39
+      0100045EH   LINE      CODE     ---       #40
+      01000462H   LINE      CODE     ---       #41
+      01000465H   LINE      CODE     ---       #42
+      01000469H   LINE      CODE     ---       #43
+      0100046DH   LINE      CODE     ---       #44
+      01000472H   LINE      CODE     ---       #45
+      01000483H   LINE      CODE     ---       #46
+      01000486H   LINE      CODE     ---       #47
+      01000486H   LINE      CODE     ---       #48
+      01000486H   LINE      CODE     ---       #49
+      01000486H   LINE      CODE     ---       #50
+      01000488H   LINE      CODE     ---       #51
+      01000488H   LINE      CODE     ---       #54
+      0100048EH   LINE      CODE     ---       #55
+      01000491H   LINE      CODE     ---       #56
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 25
+
+
+      0100049DH   LINE      CODE     ---       #57
       ---         BLOCKEND  ---      ---       LVL=0
 
-      0100078EH   BLOCK     CODE     ---       LVL=0
+      010007A4H   BLOCK     CODE     ---       LVL=0
       00000006H   SYMBOL    DATA     WORD      address
-      0100078EH   LINE      CODE     ---       #60
-      0100078EH   LINE      CODE     ---       #61
-      0100078EH   LINE      CODE     ---       #63
-      01000791H   LINE      CODE     ---       #64
-      01000794H   LINE      CODE     ---       #65
+      010007A4H   LINE      CODE     ---       #60
+      010007A4H   LINE      CODE     ---       #61
+      010007A4H   LINE      CODE     ---       #63
+      010007A7H   LINE      CODE     ---       #64
+      010007AAH   LINE      CODE     ---       #65
       ---         BLOCKEND  ---      ---       LVL=0
 
-      01000764H   BLOCK     CODE     ---       LVL=0
+      0100077AH   BLOCK     CODE     ---       LVL=0
       00000006H   SYMBOL    DATA     WORD      address
       00000005H   SYMBOL    DATA     BYTE      value
-      01000764H   LINE      CODE     ---       #68
-      01000764H   LINE      CODE     ---       #69
-      01000764H   LINE      CODE     ---       #71
-      0100076FH   LINE      CODE     ---       #72
-      0100076FH   LINE      CODE     ---       #73
-      01000772H   LINE      CODE     ---       #74
-      01000772H   LINE      CODE     ---       #75
-      01000777H   LINE      CODE     ---       #76
+      0100077AH   LINE      CODE     ---       #68
+      0100077AH   LINE      CODE     ---       #69
+      0100077AH   LINE      CODE     ---       #71
+      01000785H   LINE      CODE     ---       #72
+      01000785H   LINE      CODE     ---       #73
+      01000788H   LINE      CODE     ---       #74
+      01000788H   LINE      CODE     ---       #75
+      0100078DH   LINE      CODE     ---       #76
       ---         BLOCKEND  ---      ---       LVL=0
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 25
 
-
-
-      01000737H   BLOCK     CODE     ---       LVL=0
-      01000737H   BLOCK     CODE     NEAR LAB  LVL=1
+      0100074DH   BLOCK     CODE     ---       LVL=0
+      0100074DH   BLOCK     CODE     NEAR LAB  LVL=1
       00000001H   SYMBOL    DATA     BYTE      interrupt_enabled
       00000007H   SYMBOL    DATA     BYTE      cleared
       ---         BLOCKEND  ---      ---       LVL=1
-      01000737H   LINE      CODE     ---       #83
-      01000737H   LINE      CODE     ---       #84
-      01000737H   LINE      CODE     ---       #85
-      0100073CH   LINE      CODE     ---       #88
-      0100073EH   LINE      CODE     ---       #89
-      01000749H   LINE      CODE     ---       #90
-      0100074EH   LINE      CODE     ---       #91
-      0100074EH   LINE      CODE     ---       #92
+      0100074DH   LINE      CODE     ---       #83
+      0100074DH   LINE      CODE     ---       #84
+      0100074DH   LINE      CODE     ---       #85
+      01000752H   LINE      CODE     ---       #88
+      01000754H   LINE      CODE     ---       #89
+      0100075FH   LINE      CODE     ---       #90
+      01000764H   LINE      CODE     ---       #91
+      01000764H   LINE      CODE     ---       #92
       ---         BLOCKEND  ---      ---       LVL=0
 
-      0100061CH   BLOCK     CODE     ---       LVL=0
+      01000632H   BLOCK     CODE     ---       LVL=0
       00000000H   SYMBOL    DATA     ---       state
       00000005H   SYMBOL    DATA     ---       length
       00000004H   SYMBOL    DATA     ---       sum
-      01000620H   BLOCK     CODE     NEAR LAB  LVL=1
+      01000636H   BLOCK     CODE     NEAR LAB  LVL=1
       00000007H   SYMBOL    DATA     BYTE      marker
       ---         BLOCKEND  ---      ---       LVL=1
-      0100061CH   LINE      CODE     ---       #105
-      01000620H   LINE      CODE     ---       #107
-      01000620H   LINE      CODE     ---       #108
-      01000627H   LINE      CODE     ---       #109
-      01000631H   LINE      CODE     ---       #110
-      01000631H   LINE      CODE     ---       #111
-      01000634H   LINE      CODE     ---       #112
-      01000634H   LINE      CODE     ---       #114
-      0100063FH   LINE      CODE     ---       #117
-      01000658H   LINE      CODE     ---       #119
-      01000663H   LINE      CODE     ---       #120
-      0100066DH   LINE      CODE     ---       #122
-      0100066FH   LINE      CODE     ---       #123
+      01000632H   LINE      CODE     ---       #105
+      01000636H   LINE      CODE     ---       #107
+      01000636H   LINE      CODE     ---       #108
+      0100063DH   LINE      CODE     ---       #109
+      01000647H   LINE      CODE     ---       #110
+      01000647H   LINE      CODE     ---       #111
+      0100064AH   LINE      CODE     ---       #112
+      0100064AH   LINE      CODE     ---       #114
+      01000655H   LINE      CODE     ---       #117
+      0100066EH   LINE      CODE     ---       #119
+      01000679H   LINE      CODE     ---       #120
+      01000683H   LINE      CODE     ---       #122
+      01000685H   LINE      CODE     ---       #123
       ---         BLOCKEND  ---      ---       LVL=0
 
-      0100056BH   BLOCK     CODE     ---       LVL=0
+      010005D9H   BLOCK     CODE     ---       LVL=0
       00000007H   SYMBOL    DATA     BYTE      state
       00000004H   SYMBOL    DATA     WORD      length
+LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  16:51:08  PAGE 26
+
+
       00000003H   SYMBOL    DATA     ---       sum
-      0100056BH   BLOCK     CODE     NEAR LAB  LVL=1
-      00000020H   SYMBOL    DATA     BYTE      marker
+      010005D9H   BLOCK     CODE     NEAR LAB  LVL=1
+      00000021H   SYMBOL    DATA     BYTE      marker
       00000001H   SYMBOL    DATA     BYTE      i
-      00000021H   SYMBOL    DATA     ---       fields
+      00000022H   SYMBOL    DATA     ---       fields
       ---         BLOCKEND  ---      ---       LVL=1
-      0100056BH   LINE      CODE     ---       #126
-      0100056BH   LINE      CODE     ---       #128
-      0100056BH   LINE      CODE     ---       #133
-      01000576H   LINE      CODE     ---       #134
-      01000578H   LINE      CODE     ---       #135
-      0100057AH   LINE      CODE     ---       #136
-      0100057FH   LINE      CODE     ---       #137
-      01000585H   LINE      CODE     ---       #140
-      01000592H   LINE      CODE     ---       #141
-      01000592H   LINE      CODE     ---       #142
-      01000594H   LINE      CODE     ---       #143
-      01000594H   LINE      CODE     ---       #144
-      01000596H   LINE      CODE     ---       #145
-      01000596H   LINE      CODE     ---       #146
-      010005ACH   LINE      CODE     ---       #147
-      010005ACH   LINE      CODE     ---       #148
-      010005AEH   LINE      CODE     ---       #149
-      010005AEH   LINE      CODE     ---       #150
-LX51 LINKER/LOCATER V4.66.1.0                                                         12/15/2026  11:36:44  PAGE 26
-
-
-      010005B2H   LINE      CODE     ---       #152
-      010005C2H   LINE      CODE     ---       #153
-      010005C2H   LINE      CODE     ---       #154
-      010005C3H   LINE      CODE     ---       #155
-      010005C3H   LINE      CODE     ---       #156
-      010005C3H   LINE      CODE     ---       #157
+      010005D9H   LINE      CODE     ---       #126
+      010005D9H   LINE      CODE     ---       #128
+      010005D9H   LINE      CODE     ---       #133
+      010005E4H   LINE      CODE     ---       #134
+      010005E6H   LINE      CODE     ---       #135
+      010005E8H   LINE      CODE     ---       #136
+      010005EDH   LINE      CODE     ---       #137
+      010005F3H   LINE      CODE     ---       #140
+      01000600H   LINE      CODE     ---       #141
+      01000600H   LINE      CODE     ---       #142
+      01000602H   LINE      CODE     ---       #143
+      01000602H   LINE      CODE     ---       #144
+      01000604H   LINE      CODE     ---       #145
+      01000604H   LINE      CODE     ---       #146
+      0100061AH   LINE      CODE     ---       #147
+      0100061AH   LINE      CODE     ---       #148
+      0100061CH   LINE      CODE     ---       #149
+      0100061CH   LINE      CODE     ---       #150
+      01000620H   LINE      CODE     ---       #152
+      01000630H   LINE      CODE     ---       #153
+      01000630H   LINE      CODE     ---       #154
+      01000631H   LINE      CODE     ---       #155
+      01000631H   LINE      CODE     ---       #156
+      01000631H   LINE      CODE     ---       #157
       ---         BLOCKEND  ---      ---       LVL=0
 
-Program Size: data=116.0 xdata=256 const=0 code=1925
+Program Size: data=117.0 xdata=256 const=0 code=1947
 LX51 RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

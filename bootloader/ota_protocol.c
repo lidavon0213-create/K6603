@@ -238,93 +238,95 @@ static void handle_data(void)
 }
 
 /**
- * 功能：校验完整镜像，提交有效记录并清除升级请求后应答。
+ * 功能：核对 C5 的包数、长度和整包校验和，提交有效镜像并发送应答。
  * 参数：无。
- * 返回值：无。
+ * 返回值：升级成功或整包校验和不匹配返回 1，请求复位。其他情况返回 0，允许重试。
  */
-static void handle_end(void)
+static unsigned char handle_end(void)
 {
-    // 仅在 C3 已成功处理后才允许 C5，避免上电自动跳转应用。
     if (state == OTA_STATE_VALID && total_packets != 0U)
     {
-        respond(1U, Ota_HwClearRequest());
-        return;
+        unsigned char cleared = Ota_HwClearRequest();
+        respond(1U, cleared);
+        return cleared;
     }
 
 #if Debug_Order
-    if (state != OTA_STATE_UPDATING)
+    if (state != OTA_STATE_UPDATING || received_packets != total_packets)
     {
         respond(1U, 2U);
-        return;
-    }
-    if (received_packets != total_packets)
-    {
-        respond(1U, 2U);
-        return;
-    }
-    if (received_packets != total_packets)
-    {
-        respond(1U, 3U);
-        return;
+        return 0U;
     }
     if (next_offset != image_length)
     {
         respond(1U, 4U);
-        return;
+        return 0U;
     }
-    if (sum16_flash_matches() == 0U)
-    {
-        respond(1U, 5U);
-        return;
-    }
-    if (Ota_HwSave(OTA_STATE_VALID, image_length, image_sum) == 0U)
-    {
-        respond(1U, 6U);
-        return;
-    }
-
 #else
-
     if (state != OTA_STATE_UPDATING || received_packets != total_packets ||
-        next_offset != image_length || sum16_flash_matches() == 0U ||
-        Ota_HwSave(OTA_STATE_VALID, image_length, image_sum) == 0U)
+        next_offset != image_length)
     {
         respond(1U, 0U);
-        return;
+        return 0U;
     }
 #endif
 
+    if (sum16_flash_matches() == 0U)
+    {
+        /* 保留升级中记录和原请求，复位后重新发送 C1，允许同一镜像从第 0 包重传。 */
+#if Debug_Order
+        respond(1U, 5U);
+#else
+        respond(1U, 0U);
+#endif
+        return 1U;
+    }
+    if (Ota_HwSave(OTA_STATE_VALID, image_length, image_sum) == 0U)
+    {
+#if Debug_Order
+        respond(1U, 6U);
+#else
+        respond(1U, 0U);
+#endif
+        return 0U;
+    }
     if (Ota_HwClearRequest() == 0U)
     {
         respond(1U, 0U);
-        return;
+        return 0U;
     }
     state = OTA_STATE_VALID;
     respond(1U, 1U);
+    return 1U;
 }
 
-/* 逐字节收帧：仅接收 C3、C4、C5 请求，长度低七位表示负载字节数。 */
-void Ota_Input(unsigned char value)
+/**
+ * 功能：逐字节解析并处理 C3、C4、C5 帧，将 C5 的复位请求交给主循环。
+ * 参数：value 为接收到的串口字节。
+ * 返回值：应答后需要复位返回 1，继续接收返回 0。
+ */
+unsigned char Ota_Input(unsigned char value)
 {
     unsigned char length;
+    unsigned char reset_requested = 0U;
     if (frame_used == 0U)
     {
         if (value != 0x55U)
         {
-            return;
+            return 0U;
         }
         frame[frame_used++] = value;
-        return;
+        return 0U;
     }
     if (frame_used == 1U)
     {
         if (value != 0x55U)
         {
             Ota_Timeout();
-            return;
+            return 0U;
         }
         frame[frame_used++] = value;
-        return;
+        return 0U;
     }
     frame[frame_used++] = value;
     if (frame_used == 4U)
@@ -337,13 +339,13 @@ void Ota_Input(unsigned char value)
             (frame[2] != 0xC3U && frame[2] != 0xC4U && frame[2] != 0xC5U))
         {
             Ota_Timeout();
-            return;
+            return 0U;
         }
         frame_total = (unsigned char)(4U + length);
     }
     if (frame_total == 0U || frame_used < frame_total)
     {
-        return;
+        return 0U;
     }
     if (frame[2] == 0xC3U)
     {
@@ -355,7 +357,8 @@ void Ota_Input(unsigned char value)
     }
     else
     {
-        handle_end();
+        reset_requested = handle_end();
     }
     Ota_Timeout();
+    return reset_requested;
 }
