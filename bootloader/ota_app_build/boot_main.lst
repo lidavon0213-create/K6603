@@ -1,4 +1,4 @@
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/12/2026 17:18:17 PAGE 1   
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 1   
 
 
 C51 COMPILER V9.52.0.0, COMPILATION OF MODULE BOOT_MAIN
@@ -38,163 +38,197 @@ line level    source
   28   1      }
   29          
   30          /**
-  31           * 功能：关闭 Boot 串口、中断和定时器后跳入 0x0800 应用入口。
+  31           * 功能：为 C5 成功应答预留完整的发送时间，再通过看门狗复位启动新应用。
   32           * 参数：无。
-  33           * 返回值：正常情况下不返回。
+  33           * 返回值：不返回。
   34           */
-  35          static void jump_application(void)
+  35          static void reset_after_upgrade(void)
   36          {
-  37   1          GIE_DIS;
-  38   1          UART0_RX0_INT_DIS;
-  39   1          INT5_DIS;
-  40   1          TMR2_DIS;
-  41   1          UART0_RXC = 0U;
-  42   1          UART0_TXC = 0U;
-  43   1          /* 跳转前撤销 Boot 串口复用，由应用重新配置 P12/P13。 */
-  44   1          P12_OUT_DIS;
-  45   1          P13_OUT_DIS;
-  46   1          P12_FUN_IO;
-  47   1          P13_FUN_IO;
-  48   1          ((void(code *)(void))0x0800U)();
-  49   1      }
-  50          
-  51          /**
-  52           * 功能：按 EEPROM 请求进入升级等待，未握手超时后启动有效应用。
-  53           * 参数：无。
-  54           * 返回值：不返回。
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/12/2026 17:18:17 PAGE 2   
+  37   1          unsigned char ticks;
+  38   1      
+  39   1          GIE_DIS;
+  40   1          /* 首个节拍可能马上到达。等到第二个节拍，至少留出一个完整的约 10 ms 周�
+             -�。 */
+  41   1          for (ticks = 0U; ticks < 2U; ++ticks)
+  42   1          {
+  43   2              TMR2_INT_IF_CLR;
+  44   2              while (TMR2_IF == 0U)
+  45   2              {
+  46   3                  /* 保持串口发送使能，定时器异常时由原看门狗复位。 */
+  47   3              }
+  48   2          }
+  49   1      
+  50   1          WDT_SYSCLK_1MS;
+  51   1          CLR_WDT;
+  52   1          for (;;)
+  53   1          {
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 2   
 
-  55           */
-  56          void main(void)
-  57          {
-  58   1          unsigned char send_ticks = 0U;
-  59   1          unsigned char frame_idle_ticks = 0U;
-  60   1          unsigned char value;
-  61   1          unsigned int wait_ticks = BOOT_START_WAIT_TICKS;
-  62   1      
-  63   1          GIE_DIS;
-  64   1          Boot_RxHead = 0U;
-  65   1          Boot_RxTail = 0U;
-  66   1          Boot_RxFault = 0U;
-  67   1          /* 内部 HRC 为 16 MHz，二分频后 Boot 主频为 8 MHz。 */
-  68   1          SYSCK_DIV2;
-  69   1          WDT_LRC_2560MS;
-  70   1          /* OTA 串口与应用共用 P12 TX/P13 RX，连接 SUM7876 IO0/IO1。 */
-  71   1          P13_OUT_DIS;
-  72   1          P13_IN_EN;
-  73   1          P13_PU_EN; // 接收脚与应用一致，开启上拉、关闭下拉
-  74   1          P13_PD_DIS;
-  75   1          P13_FUN_RX0;
-  76   1          P12_SET;
-  77   1          P12_IN_DIS;
-  78   1          P12_PU_DIS;
-  79   1          P12_PD_DIS;
-  80   1          P12_OUT_EN;
-  81   1          P12_FUN_TX0;
-  82   1          /* 与应用一致，8 MHz 下使用 BRR=69 配置 115200 标称档。 */
-  83   1          UART0_BRL = 69U;
-  84   1          UART0_BRH = 0U;
-  85   1          UART0_TX8_1S;
-  86   1          UART0_RX8;
-  87   1          UART0_RX0_IF_CLR;
-  88   1      
-  89   1          /* 约 10 ms 的独立 LRC 节拍，用于就绪通知和残帧超时。 */
-  90   1          TMR2_DIS;
-  91   1          TMR2_CY = 0U;
-  92   1          TMR2_LRC10MS;
-  93   1          TMR2_DIV8_DIS;
-  94   1          TMR2_PST_1;
-  95   1          TMR2_CLR;
-  96   1          TMR2_IF = 0U;
-  97   1      
-  98   1          /* 从 EEPROM 读取记录，并以应用 Flash 的 16 位累加和决定是否允许启动。 */
-  99   1          Ota_Init();
- 100   1          TMR2_CLR;
- 101   1          TMR2_IF = 0U;
- 102   1          TMR2_EN;
- 103   1          UART0_RX0_INT_EN;
- 104   1          INT5_EN;
- 105   1          GIE_EN;
- 106   1      
- 107   1          /* 有效应用且没有软件升级请求时直接启动；无效应用保留恢复入口。 */
- 108   1          if (Ota_AppValid() != 0U &&
- 109   1              Ota_HwRead(OTA_REQUEST_ADDRESS) != OTA_REQUEST_PENDING)
- 110   1          {
- 111   2              jump_application();
- 112   2          }
- 113   1      
- 114   1          for (;;)
- 115   1          {
- 116   2              CLR_WDT;
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/12/2026 17:18:17 PAGE 3   
+  54   2              /* 停止喂狗，复位后由 Boot 重新校验应用。 */
+  55   2          }
+  56   1      }
+  57          
+  58          /**
+  59           * 功能：关闭 Boot 串口、中断和定时器后跳入 0x0800 应用入口。
+  60           * 参数：无。
+  61           * 返回值：正常情况下不返回。
+  62           */
+  63          static void jump_application(void)
+  64          {
+  65   1          GIE_DIS;
+  66   1          UART0_RX0_INT_DIS;
+  67   1          INT5_DIS;
+  68   1          TMR2_DIS;
+  69   1          UART0_RXC = 0U;
+  70   1          UART0_TXC = 0U;
+  71   1          /* 跳转前撤销 Boot 串口复用，由应用重新配置 P12/P13。 */
+  72   1          P12_OUT_DIS;
+  73   1          P13_OUT_DIS;
+  74   1          P12_FUN_IO;
+  75   1          P13_FUN_IO;
+  76   1          ((void(code *)(void))0x0800U)();
+  77   1      }
+  78          
+  79          /**
+  80           * 功能：处理升级请求，未握手超时后启动有效应用，升级成功后自动复位。
+  81           * 参数：无。
+  82           * 返回值：不返回。
+  83           */
+  84          void main(void)
+  85          {
+  86   1          unsigned char send_ticks = 0U;
+  87   1          unsigned char frame_idle_ticks = 0U;
+  88   1          unsigned char value;
+  89   1          unsigned int wait_ticks = BOOT_START_WAIT_TICKS;
+  90   1      
+  91   1          GIE_DIS;
+  92   1          Boot_RxHead = 0U;
+  93   1          Boot_RxTail = 0U;
+  94   1          Boot_RxFault = 0U;
+  95   1          /* 内部 HRC 为 16 MHz，二分频后 Boot 主频为 8 MHz。 */
+  96   1          SYSCK_DIV2;
+  97   1          WDT_LRC_2560MS;
+  98   1          /* OTA 串口与应用共用 P12 TX/P13 RX，连接 SUM7876 IO0/IO1。 */
+  99   1          P13_OUT_DIS;
+ 100   1          P13_IN_EN;
+ 101   1          P13_PU_EN; // 接收脚与应用一致，开启上拉、关闭下拉
+ 102   1          P13_PD_DIS;
+ 103   1          P13_FUN_RX0;
+ 104   1          P12_SET;
+ 105   1          P12_IN_DIS;
+ 106   1          P12_PU_DIS;
+ 107   1          P12_PD_DIS;
+ 108   1          P12_OUT_EN;
+ 109   1          P12_FUN_TX0;
+ 110   1          /* 与应用一致，8 MHz 下使用 BRR=69 配置 115200 标称档。 */
+ 111   1          UART0_BRL = 69U;
+ 112   1          UART0_BRH = 0U;
+ 113   1          UART0_TX8_1S;
+ 114   1          UART0_RX8;
+ 115   1          UART0_RX0_IF_CLR;
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 3   
 
- 117   2      
- 118   2              if (Boot_RxFault != 0U)
- 119   2              {
- 120   3                  /* 接收错误或队列溢出后丢弃残帧，并安全地清空队列。 */
- 121   3                  UART0_RX0_INT_DIS;
- 122   3                  Boot_RxTail = Boot_RxHead;
- 123   3                  Boot_RxFault = 0U;
- 124   3                  UART0_RX0_IF_CLR;
- 125   3                  UART0_RX0_INT_EN;
- 126   3                  Ota_Timeout();
- 127   3              }
- 128   2              if (Boot_RxTail != Boot_RxHead)
- 129   2              {
- 130   3                  value = Boot_RxBuffer[Boot_RxTail];
- 131   3                  ++Boot_RxTail;
- 132   3                  Ota_Input(value);
- 133   3                  /* 收到字节后重新计算约 30 ms 的残帧空闲超时。 */
- 134   3                  frame_idle_ticks = 0U;
- 135   3              }
- 136   2      
- 137   2              /* 轮询定时标志，不使用定时器中断。 */
- 138   2              if (TMR2_IF != 0U)
- 139   2              {
- 140   3                  TMR2_IF = 0U;
- 141   3      
- 142   3                  /* 仅完整合法 C3 取消倒计时，噪声和残帧不延长等待。 */
- 143   3                  if (Ota_HandshakeSeen() == 0U && wait_ticks != 0U)
- 144   3                  {
- 145   4                      --wait_ticks;
- 146   4                      if (wait_ticks == 0U && Ota_AppValid() != 0U &&
- 147   4                          Ota_HwClearRequest() != 0U)
- 148   4                      {
- 149   5                          jump_application();
- 150   5                      }
- 151   4                  }
- 152   3      
- 153   3                  /* 按原间隔发送就绪通知，接收合法 C3 后停止通知。 */
- 154   3                  if (send_ticks < BOOT_SEND_TICKS)
- 155   3                  {
- 156   4                      ++send_ticks;
- 157   4                  }
- 158   3                  else
- 159   3                  {
- 160   4                      Ota_NotifyReady();
- 161   4                      send_ticks = 0U;
- 162   4                  }
- 163   3      
- 164   3                  if (frame_idle_ticks < BOOT_FRAME_GAP_TICKS)
- 165   3                  {
- 166   4                      ++frame_idle_ticks;
- 167   4      
- 168   4                      if (frame_idle_ticks == BOOT_FRAME_GAP_TICKS)
- 169   4                      {
- 170   5                          Ota_Timeout();
- 171   5                      }
- 172   4                  }
- 173   3              }
- 174   2      
- 175   2              /* 应用无效、升级已开始或清除请求失败时继续驻留。 */
- 176   2          }
- 177   1      }
+ 116   1      
+ 117   1          /* 约 10 ms 的独立 LRC 节拍，用于就绪通知和残帧超时。 */
+ 118   1          TMR2_DIS;
+ 119   1          TMR2_CY = 0U;
+ 120   1          TMR2_LRC10MS;
+ 121   1          TMR2_DIV8_DIS;
+ 122   1          TMR2_PST_1;
+ 123   1          TMR2_CLR;
+ 124   1          TMR2_IF = 0U;
+ 125   1      
+ 126   1          /* 从 EEPROM 读取记录，并以应用 Flash 的 16 位累加和决定是否允许启动。 */
+ 127   1          Ota_Init();
+ 128   1          TMR2_CLR;
+ 129   1          TMR2_IF = 0U;
+ 130   1          TMR2_EN;
+ 131   1          UART0_RX0_INT_EN;
+ 132   1          INT5_EN;
+ 133   1          GIE_EN;
+ 134   1      
+ 135   1          /* 有效应用且没有软件升级请求时直接启动；无效应用保留恢复入口。 */
+ 136   1          if (Ota_AppValid() != 0U &&
+ 137   1              Ota_HwRead(OTA_REQUEST_ADDRESS) != OTA_REQUEST_PENDING)
+ 138   1          {
+ 139   2              jump_application();
+ 140   2          }
+ 141   1      
+ 142   1          for (;;)
+ 143   1          {
+ 144   2              CLR_WDT;
+ 145   2      
+ 146   2              if (Boot_RxFault != 0U)
+ 147   2              {
+ 148   3                  /* 接收错误或队列溢出后丢弃残帧，并安全地清空队列。 */
+ 149   3                  UART0_RX0_INT_DIS;
+ 150   3                  Boot_RxTail = Boot_RxHead;
+ 151   3                  Boot_RxFault = 0U;
+ 152   3                  UART0_RX0_IF_CLR;
+ 153   3                  UART0_RX0_INT_EN;
+ 154   3                  Ota_Timeout();
+ 155   3              }
+ 156   2              if (Boot_RxTail != Boot_RxHead)
+ 157   2              {
+ 158   3                  value = Boot_RxBuffer[Boot_RxTail];
+ 159   3                  ++Boot_RxTail;
+ 160   3                  Ota_Input(value);
+ 161   3                  /* C3 握手后，只有 C5 提交镜像并清除请求成功才会恢复有效状态。 */
+ 162   3                  if (Ota_HandshakeSeen() != 0U && Ota_AppValid() != 0U)
+ 163   3                  {
+ 164   4                      reset_after_upgrade();
+ 165   4                  }
+ 166   3                  /* 收到字节后重新计算约 30 ms 的残帧空闲超时。 */
+ 167   3                  frame_idle_ticks = 0U;
+ 168   3              }
+ 169   2      
+ 170   2              /* 轮询定时标志，不使用定时器中断。 */
+ 171   2              if (TMR2_IF != 0U)
+ 172   2              {
+ 173   3                  TMR2_IF = 0U;
+ 174   3      
+ 175   3                  /* 仅完整合法 C3 取消倒计时，噪声和残帧不延长等待。 */
+ 176   3                  if (Ota_HandshakeSeen() == 0U && wait_ticks != 0U)
+ 177   3                  {
+C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/15/2026 11:36:43 PAGE 4   
 
-C51 COMPILER V9.52.0.0   BOOT_MAIN                                                         12/12/2026 17:18:17 PAGE 4   
+ 178   4                      --wait_ticks;
+ 179   4                      if (wait_ticks == 0U && Ota_AppValid() != 0U &&
+ 180   4                          Ota_HwClearRequest() != 0U)
+ 181   4                      {
+ 182   5                          jump_application();
+ 183   5                      }
+ 184   4                  }
+ 185   3      
+ 186   3                  /* 按原间隔发送就绪通知，接收合法 C3 后停止通知。 */
+ 187   3                  if (send_ticks < BOOT_SEND_TICKS)
+ 188   3                  {
+ 189   4                      ++send_ticks;
+ 190   4                  }
+ 191   3                  else
+ 192   3                  {
+ 193   4                      Ota_NotifyReady();
+ 194   4                      send_ticks = 0U;
+ 195   4                  }
+ 196   3      
+ 197   3                  if (frame_idle_ticks < BOOT_FRAME_GAP_TICKS)
+ 198   3                  {
+ 199   4                      ++frame_idle_ticks;
+ 200   4      
+ 201   4                      if (frame_idle_ticks == BOOT_FRAME_GAP_TICKS)
+ 202   4                      {
+ 203   5                          Ota_Timeout();
+ 204   5                      }
+ 205   4                  }
+ 206   3              }
+ 207   2      
+ 208   2              /* 应用无效、升级已开始或清除请求失败时继续驻留。 */
+ 209   2          }
+ 210   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    371    ----
+   CODE SIZE        =    410    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =    256    ----
    PDATA SIZE       =   ----    ----

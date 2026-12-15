@@ -28,6 +28,34 @@ void Ota_HwSend(unsigned char value)
 }
 
 /**
+ * 功能：为 C5 成功应答预留完整的发送时间，再通过看门狗复位启动新应用。
+ * 参数：无。
+ * 返回值：不返回。
+ */
+static void reset_after_upgrade(void)
+{
+    unsigned char ticks;
+
+    GIE_DIS;
+    /* 首个节拍可能马上到达。等到第二个节拍，至少留出一个完整的约 10 ms 周期。 */
+    for (ticks = 0U; ticks < 2U; ++ticks)
+    {
+        TMR2_INT_IF_CLR;
+        while (TMR2_IF == 0U)
+        {
+            /* 保持串口发送使能，定时器异常时由原看门狗复位。 */
+        }
+    }
+
+    WDT_SYSCLK_1MS;
+    CLR_WDT;
+    for (;;)
+    {
+        /* 停止喂狗，复位后由 Boot 重新校验应用。 */
+    }
+}
+
+/**
  * 功能：关闭 Boot 串口、中断和定时器后跳入 0x0800 应用入口。
  * 参数：无。
  * 返回值：正常情况下不返回。
@@ -49,7 +77,7 @@ static void jump_application(void)
 }
 
 /**
- * 功能：按 EEPROM 请求进入升级等待，未握手超时后启动有效应用。
+ * 功能：处理升级请求，未握手超时后启动有效应用，升级成功后自动复位。
  * 参数：无。
  * 返回值：不返回。
  */
@@ -130,6 +158,11 @@ void main(void)
             value = Boot_RxBuffer[Boot_RxTail];
             ++Boot_RxTail;
             Ota_Input(value);
+            /* C3 握手后，只有 C5 提交镜像并清除请求成功才会恢复有效状态。 */
+            if (Ota_HandshakeSeen() != 0U && Ota_AppValid() != 0U)
+            {
+                reset_after_upgrade();
+            }
             /* 收到字节后重新计算约 30 ms 的残帧空闲超时。 */
             frame_idle_ticks = 0U;
         }

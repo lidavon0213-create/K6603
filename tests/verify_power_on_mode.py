@@ -156,7 +156,8 @@ static void send_frame(const unsigned char *bytes)
  */
 static void expect_flash(void)
 {
-    assert(Rx_flag == 2U && mode == 1U);
+    assert(Rx_flag == 1U && mode == 5U);
+    assert((P0_OE & 0xC0U) == 0U && (P0_IE & 0xC0U) == 0xC0U);
     assert((TMR3_C0 & 0x80U) != 0U && (TMR1_C0 & 0x80U) == 0U);
     assert(!light_p15_mux && P15 == 1U && P20 == 1U);
     assert((P1_OE & 0x20U) != 0U && (P2_OE & 1U) != 0U);
@@ -170,7 +171,7 @@ int main(void)
 {
     static const unsigned char flash_command[5] =
     {
-        0x55U, 0x56U, 1U, 0U, 0xAAU
+        0x55U, 0xDDU, 1U, 0U, 0xAAU
     };
     static const unsigned char commands[6] =
     {
@@ -200,8 +201,28 @@ int main(void)
         INT2Interrupt();
         assert(P15 == 1U && P20 == 1U);
     }
+    /* 交替发送两条命令，检查所有参数组合，包括原闪灯帧 55 56 01 00 AA。 */
+    reset_application(0U);
+    memcpy(frame, flash_command, 5U);
+    for (value = 0U; value < 65536U; ++value)
+    {
+        frame[1] = 0xDDU;
+        frame[2] = (unsigned char)(value >> 8);
+        frame[3] = (unsigned char)value;
+        send_frame(frame);
+        expect_flash();
+        frame[1] = 0x56U;
+        send_frame(frame);
+        assert(Rx_flag == 1U && mode == 5U);
+        assert((TMR3_C0 & 0x80U) == 0U && Rx_data_buff[4] == 0U);
+    }
+    assert(reports == 131072U);
     for (position = 0U; position < 5U; ++position)
     {
+        if (position == 2U || position == 3U)
+        {
+            continue;
+        }
         for (value = 0U; value < 256U; ++value)
         {
             if (value == flash_command[position])
@@ -241,8 +262,8 @@ int main(void)
     memcpy(frame, flash_command, 5U);
     frame[1] = 0xEEU;
     send_frame(frame);
-    assert((TMR3_C0 & 0x80U) != 0U && mode == 1U && Rx_flag == 2U);
-    puts("串口闪灯检查通过：上电 MODE 不触发、完整帧精确匹配、同步闪灯、六种模式命令退出及重复进入。");
+    expect_flash();
+    puts("串口闪灯检查通过：上电 MODE 不触发、0x56 普通 PS3 和 0xDD 闪灯 PS3 全参数检查、同步翻转、六种命令退出及重复进入。");
     return 0;
 }
 '''

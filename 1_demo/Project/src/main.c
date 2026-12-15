@@ -43,13 +43,7 @@ void main()
 		CLR_WDT;
 		Reason_Rx_Data_Choose_Funtion();
 
-		/* 与 4.2 一致：收到模式命令后直接允许上报。 */
-		//check github mode
-		//check github mode two
-		//check github mode vs code text
-		//check github mode vs code text two
-		if(Rx_flag == 1)
-		//if (Rx_flag)
+		if (Rx_flag)
 		{
 			CLR_WDT;
 

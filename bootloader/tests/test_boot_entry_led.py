@@ -1,4 +1,4 @@
-"""执行当前 Boot 主循环，验证软件入口、六秒超时、升级完成清标记及无灯效。"""
+"""执行当前 Boot 主循环，验证软件入口、六秒超时、升级成功应答、自动复位及无灯效。"""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -8,6 +8,11 @@ source = (root / 'bootloader/boot_main.c').read_text(encoding='utf-8')
 source = source.replace('#include "Inc_mcu.h"', '')
 source = source.replace('((void(code *)(void))0x0800U)();', 'jumped = 1; longjmp(done, 1);')
 source = source.replace('void main(void)', 'static void run_boot(void)')
+# 保留看门狗配置和最后一次喂狗，模拟等待复位及定时器硬件置位。
+assert source.count('    for (;;)') == 2
+source = source.replace('    for (;;)', '    simulate_reset();', 1)
+source = source.replace('while (TMR2_IF == 0U)\n        {',
+                        'while (TMR2_IF == 0U)\n        {\n            advance_timer();')
 source = source.replace('    for (;;)', '    running = 1;\n    for (steps = 0; steps < 700; ++steps)')
 source = source.replace('UART0_TXB = value;', '''UART0_TXB = value;
     if (sent_count % 5U == 4U && sent[sent_count - 2U] == 0xC5U && value == 1U)
@@ -30,22 +35,61 @@ static unsigned int record_length;
 static unsigned char record_sum[2], flash_area[6144];
 static unsigned int steps, sent_count, clear_calls;
 static unsigned char sent[256];
+static unsigned char elapsed_ticks, watchdog_feeds, reset_seen;
 static void tick(void);
+static void advance_timer(void);
+static void simulate_reset(void);
 #undef CLR_WDT
 #define CLR_WDT tick()
 """
 suffix = r"""
-static const unsigned char c3[] = {0x55,0x55,0xC3,0x8A,1,0,3,0,0,0,0x8C,0,0,0x90};
+/* 02 34 56 的整包和为 0x008C，C3 的两个校验值均按高字节在前发送。 */
+static const unsigned char c3[] =
+{
+    0x55,0x55,0xC3,0x8A,1,0,3,0,0,0,0,0x8C,0,0x90
+};
 static const unsigned char c4[] = {0x55,0x55,0xC4,0x87,0,0,2,0x34,0x56,0,0x8C};
 static const unsigned char c5[] = {0x55,0x55,0xC5,0x80};
 /**
- * 功能：推进节拍并按场景注入完整、错误或残缺 C3。
+ * 功能：模拟应答写完后的定时器节拍，确认等待期间串口仍可发送。
+ * 参数：无。
+ * 返回值：无。
+ */
+static void advance_timer(void)
+{
+    assert(!GIE && (TMR2_C0 & 0x80U) && UART0_TXC == 0x02U);
+    assert(sent_count >= 5U && request == 0U && record == 0xA6U);
+    assert(memcmp(sent + sent_count - 5U, "\x55\x55\xC5\x01\x01", 5U) == 0);
+    assert(WDT_C == 0x10U && elapsed_ticks < 2U);
+    ++elapsed_ticks;
+    TMR2_IF = 1U;
+}
+/**
+ * 功能：验证成功应答和看门狗顺序，模拟芯片复位。
+ * 参数：无。
+ * 返回值：不返回。
+ */
+static void simulate_reset(void)
+{
+    assert(!GIE && WDT_C == 3U && watchdog_feeds == 1U && elapsed_ticks == 2U);
+    assert(Ota_AppValid() && Ota_HandshakeSeen());
+    reset_seen = 1U;
+    longjmp(done, 1);
+}
+/**
+ * 功能：推进节拍并按场景注入完整、错误或残缺升级帧。
  * 参数：无。
  * 返回值：无。
  */
 static void tick(void)
 {
     unsigned int begin_tick = send_c3 == 7U ? 586U : (send_c3 == 8U ? 587U : 100U);
+    if (WDT_C == 3U)
+    {
+        assert(!GIE && elapsed_ticks == 2U);
+        ++watchdog_feeds;
+        return;
+    }
     if (!running)
     {
         return;
@@ -56,7 +100,7 @@ static void tick(void)
     assert((P1_IE & 0x30U) == 0U && (P2_IE & 1U) == 0U);
     assert((P1_PUE & 0x30U) == 0x30U && (P1_PDE & 0x30U) == 0x30U);
     TMR2_IF = 1U;
-    if (send_c3 && send_c3 != 4U && steps >= begin_tick && steps < begin_tick + sizeof(c3))
+    if (send_c3 && send_c3 != 4U && send_c3 != 10U && steps >= begin_tick && steps < begin_tick + sizeof(c3))
     {
         unsigned char value = c3[steps - begin_tick];
         if (send_c3 == 2U && steps == begin_tick + 13U)
@@ -73,11 +117,15 @@ static void tick(void)
     {
         Boot_RxBuffer[Boot_RxHead++] = 0x55U;
     }
-    if (send_c3 == 5U || send_c3 == 9U)
+    if (send_c3 == 5U || send_c3 == 9U || send_c3 == 10U || send_c3 == 11U)
     {
-        if (steps >= 150U && steps < 150U + sizeof(c4))
+        if (send_c3 != 10U && steps >= 150U && steps < 150U + sizeof(c4))
         {
             Boot_RxBuffer[Boot_RxHead++] = c4[steps - 150U];
+        }
+        if (send_c3 == 11U && steps == 200U)
+        {
+            flash_area[1] ^= 1U;
         }
         if (steps >= 200U && steps < 200U + sizeof(c5))
         {
@@ -195,6 +243,7 @@ static void scenario(unsigned char pins, unsigned char valid, unsigned char kind
     P15 = P20 = 1U;
     P1_OE = P1_IE = P2_OE = P2_IE = 0U;
     running = jumped = 0U;
+    elapsed_ticks = watchdog_feeds = reset_seen = 0U;
     steps = sent_count = clear_calls = 0U;
     if (setjmp(done) == 0)
     {
@@ -252,10 +301,21 @@ int main(void)
     assert(!jumped && steps == 700U && Ota_HandshakeSeen());
     scenario(0U, 1U, 8U, 0xC1U, 1U);
     assert(jumped && steps == 599U && !Ota_HandshakeSeen());
+    /* 未握手时发送 C5 不触发复位，原有六秒回退仍生效。 */
+    scenario(0U, 1U, 10U, 0xC1U, 1U);
+    assert(!reset_seen && jumped && steps == 599U);
+    /* 固件校验失败或升级请求清除失败，继续驻留并允许重试。 */
+    scenario(0U, 1U, 11U, 0xC1U, 1U);
+    assert(!reset_seen && !jumped && steps == 700U && request == 0xC1U);
+    assert(record == 0x5BU && clear_calls == 0U);
+    scenario(0U, 1U, 5U, 0xC1U, 0U);
+    assert(!reset_seen && !jumped && steps == 700U && request == 0xC1U);
+    assert(record == 0xA6U && clear_calls == 1U);
     for (kind = 5U; kind <= 9U; kind += 4U)
     {
         scenario(0U, 1U, kind, 0xC1U, kind == 5U);
-        assert(!jumped && steps == 700U && Ota_AppValid() && request == 0U);
+        assert(reset_seen && !jumped && Ota_AppValid() && request == 0U);
+        assert(steps == (kind == 5U ? 203U : 303U));
         c5_successes = c5_failures = 0U;
         for (index = 0U; index < sent_count; index += 5U)
         {
@@ -266,15 +326,17 @@ int main(void)
             }
         }
         assert(c5_successes == 1U && c5_failures == (kind == 9U ? 1U : 0U));
-        running = jumped = 0U;
+        /* 模拟复位，只保留已写入的 Flash 和 EEPROM。 */
+        memset(test_regs, 0, sizeof(test_regs));
+        running = jumped = reset_seen = 0U;
         steps = sent_count = 0U;
         if (setjmp(done) == 0)
         {
             run_boot();
         }
-        assert(jumped && steps == 0U && sent_count == 0U);
+        assert(!reset_seen && jumped && steps == 0U && sent_count == 0U);
     }
-    puts("Boot 软件入口、六秒超时边界、合法 C3、C5 清标记及下次上电直跳检查通过。");
+    puts("Boot 软件入口、六秒超时边界、合法 C3、C5 失败驻留、重试、成功应答后看门狗复位及新应用直跳检查通过。");
     return 0;
 }
 """

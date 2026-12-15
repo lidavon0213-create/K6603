@@ -177,7 +177,7 @@ static void feed(const unsigned char *bytes, unsigned char count)
     }
 }
 /**
- * 功能：检查错误帧、写入重试、中断恢复和 MODE 模式下的复位。
+ * 功能：检查错误帧、写入重试、中断恢复和 PS3 闪灯状态下的复位。
  * 参数：无。
  * 返回值：检查通过返回零。
  */
@@ -268,10 +268,13 @@ int main(void)
         assert(mode == 1U && Rx_flag == 2U);
         if (mode_state != 0U)
         {
-            static const unsigned char flash_command[] = {0x55U,0x56U,1U,0U,0xAAU};
+            static const unsigned char flash_command[] =
+            {
+                0x55U, 0xDDU, 1U, 0U, 0xAAU
+            };
             feed(flash_command, 5U);
             app_iteration();
-            assert(mode == 1U && Rx_flag == 2U && (TMR3_C0 & 0x80U));
+            assert(mode == 5U && Rx_flag == 1U && (TMR3_C0 & 0x80U));
         }
         feed(command, 5U);
         assert(!attempts);

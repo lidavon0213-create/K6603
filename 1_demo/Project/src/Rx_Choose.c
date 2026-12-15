@@ -80,7 +80,7 @@ static unsigned char App_UpgradeWriteMarker(void)
 }
 
 /**
- * 功能：统一处理模式、串口闪灯和软件升级帧，升级标记写入成功后看门狗复位。
+ * 功能：解析模式和升级命令，0x56 进入普通 PS3，0xDD 进入 PS3 并同步闪灯。
  * 参数：无。
  * 返回值：无。
  */
@@ -117,38 +117,6 @@ void Reason_Rx_Data_Choose_Funtion(void)
                 /* 停止喂狗，等待硬件复位后由 Boot 检查升级请求。 */
             }
         }
-        return;
-    }
-
-    if (Rx_data_buff[0] == 0x55U &&
-        Rx_data_buff[1] == 0x56U &&
-        Rx_data_buff[2] == 0x01U &&
-        Rx_data_buff[3] == 0x00U &&
-        Rx_data_buff[4] == 0xAAU)
-    {
-        Rx_data_buff[4] = 0U;
-        if (interrupt_enabled != 0U)
-        {
-            GIE_EN;
-        }
-        else
-        {
-            GIE_DIS;
-        }
-
-        Rx_flag = 2;
-        mode = 0x01;
-        conmonct_wait_light_disable();
-
-        /* 复用原来的双灯脚同步翻转灯效，由后续模式命令退出。 */
-        P15_IN_DIS;
-        P15_SET;
-        P15_OUT_EN;
-        P20_IN_DIS;
-        P20_SET;
-        P20_OUT_EN;
-        TMR3_CLR;
-        TMR3_EN;
         return;
     }
 
@@ -214,5 +182,21 @@ void Reason_Rx_Data_Choose_Funtion(void)
         Rx_flag = 2;
         mode = 0x03;
         conmonct_wait_light_disable();
+    }
+    else if (command == 0xDDU) // PS3 同步闪灯
+    {
+        Rx_flag = 1;
+        mode = 0x05;
+        conmonct_wait_light_disable();
+
+        /* K6607 的灯脚为 P15、P20，P06、P07 保留为按键输入。 */
+        P15_IN_DIS;
+        P15_SET;
+        P15_OUT_EN;
+        P20_IN_DIS;
+        P20_SET;
+        P20_OUT_EN;
+        TMR3_CLR;
+        TMR3_EN;
     }
 }
